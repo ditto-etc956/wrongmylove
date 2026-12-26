@@ -6,15 +6,21 @@
   <title>For My Witch</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #F4EFE6;
-      --paper-dark: #EAE2D5;
-      --ink: #1F1C18;
-      --ink-muted: #665E53;
-      --rule: rgba(31, 28, 24, 0.14);
-      --accent: #8C3B32;
+      --paper: #F7F0E2;
+      --paper-card: #FFFBF2;
+      --paper-dark: #EDE2CC;
+      --ink: #2B231D;
+      --ink-muted: #6E5D4F;
+      --accent: #C85A4B;      /* warm berry / terracotta */
+      --sage: #7A9B76;        /* cozy pine / leaf green */
+      --butter: #E8B85B;      /* warm honey highlight */
+      --sky-top: #CFE1EA;
+      --sky-bottom: #EAF2F5;
+      --shadow: 4px 4px 0px #2B231D;
+      --shadow-sm: 3px 3px 0px #2B231D;
     }
 
     * {
@@ -30,16 +36,17 @@
 
     body {
       background-color: var(--paper);
+      background-image: radial-gradient(rgba(43, 35, 29, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
       color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 300;
-      line-height: 1.75;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 600;
+      line-height: 1.68;
       -webkit-font-smoothing: antialiased;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Ambient falling snow canvas behind everything */
     #snow-bg {
       position: fixed;
       inset: 0;
@@ -47,147 +54,163 @@
       z-index: 1;
     }
 
-    /* Subtle vintage paper grain */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.035;
-      z-index: 999;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
     .container {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
       position: relative;
       z-index: 2;
     }
 
+    /* Top bar */
     header {
-      padding: 28px 24px 0;
-      max-width: 960px;
+      padding: 22px 20px 0;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      letter-spacing: 0.18em;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--ink-muted);
+      color: var(--ink);
       position: relative;
       z-index: 2;
     }
 
+    .pill-tag {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      border-radius: 999px;
+      padding: 5px 14px;
+    }
+
     /* Hero */
     .hero {
-      min-height: 78vh;
+      min-height: 76vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 60px 24px 40px;
+      padding: 48px 20px 36px;
       position: relative;
       z-index: 2;
     }
 
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-    }
-
     .days-counter {
-      font-size: 11px;
-      letter-spacing: 0.18em;
+      display: inline-block;
+      background: var(--butter);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      padding: 6px 14px;
-      margin-bottom: 26px;
+      padding: 7px 18px;
+      margin-bottom: 24px;
+      transform: rotate(-1.5deg);
     }
 
     h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(3rem, 9vw, 5.2rem);
-      line-height: 1.02;
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 10vw, 5.2rem);
+      line-height: 1.04;
       letter-spacing: -0.02em;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      color: var(--ink);
+      text-shadow: 3px 3px 0px var(--paper-dark);
     }
 
     .subtitle {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Fraunces', Georgia, serif;
       font-style: italic;
-      font-size: 1.28rem;
+      font-weight: 500;
+      font-size: 1.24rem;
       color: var(--ink-muted);
-      max-width: 420px;
+      max-width: 440px;
     }
 
     .hero-actions {
-      margin-top: 38px;
+      margin-top: 34px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 18px;
     }
 
     .song-link {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      border: 1px solid var(--rule);
-      background: rgba(255, 255, 255, 0.35);
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--shadow);
+      border-radius: 999px;
       color: var(--ink);
       text-decoration: none;
-      padding: 10px 20px;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      transition: background 0.25s ease, border-color 0.25s ease;
+      padding: 12px 22px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
     }
 
     .song-link:hover {
-      background: var(--paper-dark);
-      border-color: var(--ink-muted);
+      background: var(--butter);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .song-link:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--ink);
     }
 
     .song-dot {
-      width: 6px;
-      height: 6px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--accent);
+      border: 1.5px solid var(--ink);
       display: inline-block;
     }
 
     .scroll-cue {
-      font-size: 11px;
-      letter-spacing: 0.2em;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
       text-decoration: none;
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 4px;
+      border-bottom: 2px dashed var(--ink-muted);
+      padding-bottom: 2px;
     }
 
     /* Sections */
     section {
-      padding: 80px 0;
-      border-top: 1px solid var(--rule);
+      padding: 58px 0;
       position: relative;
       z-index: 2;
     }
 
+    .section-card {
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+    }
+
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
 
     .reveal.visible {
@@ -196,37 +219,51 @@
     }
 
     .section-label {
+      display: inline-block;
+      background: var(--sage);
+      color: #FFFBF2;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
       font-size: 11px;
-      letter-spacing: 0.22em;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 24px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-label.berry {
+      background: var(--accent);
+    }
+
+    .section-label.butter {
+      background: var(--butter);
+      color: var(--ink);
     }
 
     h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(1.9rem, 4vw, 2.5rem);
-      line-height: 1.2;
-      margin-bottom: 20px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
     }
 
-    /* --- Interactive Snowman Sandbox --- */
+    /* --- Cartoon Snowman Sandbox --- */
     .snow-box-wrap {
-      background: #ECE6DB;
-      border: 1px solid var(--rule);
-      padding: 16px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     #snowman-canvas {
       width: 100%;
-      height: 280px;
-      background: linear-gradient(180deg, #E3DCD0 0%, #EFE9DF 100%);
+      height: 310px;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
       display: block;
       cursor: grab;
       touch-action: none;
-      border: 1px solid rgba(31,28,24,0.08);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: inset 0 -6px 0 rgba(43, 35, 29, 0.06);
     }
 
     #snowman-canvas:active {
@@ -239,45 +276,71 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-top: 12px;
-      font-size: 11px;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--ink-muted);
     }
 
-    .mini-btn {
-      background: transparent;
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      padding: 6px 14px;
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .mini-btn:hover, .mini-btn:active {
-      background: var(--ink);
-      color: var(--paper);
+    .mini-btn {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      border-radius: 999px;
+      color: var(--ink);
+      padding: 7px 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      background: var(--butter);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    .mini-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .mini-btn.accent {
+      background: var(--accent);
+      color: #FFFBF2;
+    }
+
+    .mini-btn.accent:hover {
+      background: #B44D3F;
     }
 
     /* --- Press-and-Hold Wax Seal Envelope --- */
     .envelope-container {
       background: var(--paper-dark);
-      border: 1px solid var(--rule);
-      padding: 40px 28px;
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 36px 24px;
       text-align: center;
-      transition: border-color 0.35s ease;
       position: relative;
       user-select: none;
+      margin-top: 10px;
     }
 
     .seal-btn-wrap {
       position: relative;
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 14px;
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -288,102 +351,118 @@
     .seal-ring {
       position: absolute;
       inset: 0;
-      width: 76px;
-      height: 76px;
+      width: 82px;
+      height: 82px;
       transform: rotate(-90deg);
       pointer-events: none;
     }
 
     .seal-ring circle {
       fill: none;
-      stroke-width: 2;
+      stroke-width: 4;
+      stroke-linecap: round;
     }
 
     .seal-ring .ring-track {
-      stroke: rgba(31, 28, 24, 0.12);
+      stroke: rgba(43, 35, 29, 0.14);
     }
 
     .seal-ring .ring-fill {
       stroke: var(--ink);
-      stroke-dasharray: 220;
-      stroke-dashoffset: 220;
+      stroke-dasharray: 232;
+      stroke-dashoffset: 232;
       transition: stroke-dashoffset 0.05s linear;
     }
 
     .wax-seal {
-      width: 54px;
-      height: 54px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: var(--accent);
-      color: var(--paper);
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      border: 2.5px solid var(--ink);
+      color: #FFFBF2;
+      font-family: 'Fraunces', Georgia, serif;
       font-style: italic;
-      font-size: 1.3rem;
+      font-weight: 700;
+      font-size: 1.5rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(140, 59, 50, 0.25);
-      transition: transform 0.2s ease;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.15s ease;
     }
 
     .seal-btn-wrap:active .wax-seal {
-      transform: scale(0.94);
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--ink);
     }
 
     .letter-body {
       display: none;
       text-align: left;
-      margin-top: 26px;
-      padding-top: 26px;
-      border-top: 1px dashed var(--rule);
-      animation: fadeIn 0.6s ease;
+      margin-top: 24px;
+      padding: 24px 20px;
+      background: var(--paper-card);
+      border: 2px dashed var(--ink-muted);
+      border-radius: 14px;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .letter-body p {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.3rem;
-      line-height: 1.8;
-      margin-bottom: 20px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 500;
+      font-size: 1.18rem;
+      line-height: 1.72;
+      margin-bottom: 16px;
     }
 
     .signature {
-      margin-top: 28px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      margin-top: 20px;
+      font-family: 'Fraunces', Georgia, serif;
       font-style: italic;
-      font-size: 1.35rem;
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--accent);
     }
 
     /* --- Timeline --- */
     .timeline-item {
       display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 20px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--rule);
+      grid-template-columns: 118px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 2px dashed rgba(43, 35, 29, 0.16);
     }
 
     .timeline-item:last-child {
       border-bottom: none;
+      padding-bottom: 0;
     }
 
     .timeline-date {
-      font-size: 12px;
-      letter-spacing: 0.12em;
+      display: inline-block;
+      align-self: start;
+      background: var(--paper-dark);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--ink-muted);
-      padding-top: 4px;
+      text-align: center;
     }
 
     .timeline-text h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 600;
-      font-size: 1.35rem;
-      margin-bottom: 6px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.28rem;
+      margin-bottom: 4px;
     }
 
     .timeline-text p {
@@ -393,9 +472,8 @@
 
     /* --- Flip-Back Polaroid Gallery --- */
     .gallery-hint {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--ink-muted);
       margin-bottom: 18px;
     }
@@ -403,8 +481,7 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 24px;
-      margin-top: 8px;
+      gap: 20px;
     }
 
     .flip-card {
@@ -412,14 +489,14 @@
       cursor: pointer;
     }
 
-    .flip-card:nth-child(1) .flip-inner { transform: rotate(-1.5deg); }
-    .flip-card:nth-child(2) .flip-inner { transform: rotate(1.2deg); }
-    .flip-card:nth-child(3) .flip-inner { transform: rotate(-0.8deg); }
+    .flip-card:nth-child(1) .flip-inner { transform: rotate(-2deg); }
+    .flip-card:nth-child(2) .flip-inner { transform: rotate(1.8deg); }
+    .flip-card:nth-child(3) .flip-inner { transform: rotate(-1.2deg); }
 
     .flip-inner {
       position: relative;
       width: 100%;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
     }
 
@@ -428,10 +505,11 @@
     }
 
     .frame-front, .frame-back {
-      background: var(--paper-dark);
-      padding: 12px;
-      border: 1px solid var(--rule);
-      box-shadow: 0 6px 18px rgba(31, 28, 24, 0.05);
+      background: var(--paper-card);
+      padding: 10px;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
@@ -445,34 +523,41 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 20px 18px;
-      background: #EFE9DF;
+      padding: 18px 16px;
+      background: #FFF3D6;
     }
 
     .back-date {
       font-size: 10px;
-      letter-spacing: 0.2em;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      padding: 2px 10px;
     }
 
     .back-note {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Fraunces', Georgia, serif;
       font-style: italic;
-      font-size: 1.18rem;
-      line-height: 1.5;
+      font-weight: 600;
+      font-size: 1.08rem;
+      line-height: 1.48;
       color: var(--ink);
     }
 
     .frame-img {
       aspect-ratio: 4 / 5;
-      background: #DFD6C7;
+      background: var(--paper-dark);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 12px;
-      letter-spacing: 0.08em;
+      font-weight: 700;
       color: var(--ink-muted);
       overflow: hidden;
     }
@@ -485,23 +570,25 @@
     }
 
     .frame-front figcaption {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Fraunces', Georgia, serif;
       font-style: italic;
-      font-size: 1.05rem;
-      color: var(--ink-muted);
-      margin-top: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-top: 8px;
       text-align: center;
     }
 
     /* --- Flower & Secret P.S. --- */
     .interactive-actions {
       text-align: center;
-      padding: 72px 0 96px;
-      border-top: 1px solid var(--rule);
+      padding: 36px 0 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
     }
 
     .btn-row {
@@ -512,40 +599,63 @@
     }
 
     .secret-btn {
-      background: transparent;
-      border: 1px solid var(--ink);
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--shadow);
+      border-radius: 999px;
       color: var(--ink);
-      padding: 12px 24px;
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.2em;
+      padding: 12px 26px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
     }
 
     .secret-btn:hover {
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--butter);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .secret-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .secret-btn.berry {
+      background: var(--accent);
+      color: #FFFBF2;
+    }
+
+    .secret-btn.berry:hover {
+      background: #B44D3F;
     }
 
     .secret-note {
       display: none;
-      margin-top: 12px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 14px 24px;
+      font-family: 'Fraunces', Georgia, serif;
       font-style: italic;
-      font-size: 1.4rem;
+      font-weight: 600;
+      font-size: 1.32rem;
       color: var(--ink);
       max-width: 480px;
+      animation: popIn 0.35s ease;
     }
 
-    /* Floating dropped flowers */
     .dropped-flower {
       position: fixed;
-      font-size: 22px;
+      font-size: 24px;
       pointer-events: none;
       z-index: 998;
-      animation: floatDown 3.5s ease-in forwards;
+      animation: floatDown 3.2s ease-in forwards;
     }
 
     @keyframes floatDown {
@@ -555,23 +665,25 @@
 
     footer {
       text-align: center;
-      padding: 36px 24px 52px;
-      font-size: 11px;
-      letter-spacing: 0.16em;
+      padding: 28px 20px 44px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      border-top: 1px solid var(--rule);
+      border-top: 2.5px dashed rgba(43, 35, 29, 0.2);
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     @media (max-width: 560px) {
-      .timeline-item { grid-template-columns: 1fr; gap: 6px; }
-      section { padding: 64px 0; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .section-card { padding: 22px 18px; }
+      section { padding: 40px 0; }
     }
   </style>
 </head>
@@ -580,16 +692,15 @@
   <canvas id="snow-bg"></canvas>
 
   <header>
-    <span>No. 01</span>
-    <span id="flower-counter">Archive</span>
+    <span class="pill-tag">No. 01</span>
+    <span class="pill-tag" id="flower-counter">Archive</span>
   </header>
 
   <main>
     <div class="hero">
-      <p class="eyebrow">A Quiet Archive</p>
       <p class="days-counter" id="days-counter">700+ days of knowing you</p>
       <h1>For My Witch</h1>
-      <p class="subtitle">Almost two years of knowing you, flowers every time we meet, and a little corner of the internet you can play with.</p>
+      <p class="subtitle">Almost two years of knowing you, flowers every time we meet, and one cozy corner of the internet you can play with.</p>
       <div class="hero-actions">
         <a
           class="song-link"
@@ -600,26 +711,28 @@
           <span class="song-dot"></span>
           Listen &middot; Tomar Priyo Ritu Borsha Tai
         </a>
-        <a href="#snow-play" class="scroll-cue">Scroll Down</a>
+        <a href="#snow-play" class="scroll-cue">Scroll Down ↓</a>
       </div>
     </div>
 
     <div class="container">
-      <!-- Interactive Snowman Sandbox -->
+      <!-- Interactive Cartoon Snowman Sandbox -->
       <section id="snow-play" class="reveal">
-        <p class="section-label">I. Build a Snowman</p>
-        <h2>Scoop &amp; stack the snow</h2>
-        <p style="font-size: 0.94rem; color: var(--ink-muted);">
-          Drag across the box to roll snowballs, or tap to stack them. Add a scarf when you're done.
-        </p>
+        <div class="section-card">
+          <span class="section-label">I. Build a Snowman</span>
+          <h2>Scoop, stack &amp; dress him up</h2>
+          <p style="font-size: 0.95rem; color: var(--ink-muted);">
+            Drag the snowballs around, tap the sky to plop extra snow, and switch his hat style.
+          </p>
 
-        <div class="snow-box-wrap">
-          <canvas id="snowman-canvas"></canvas>
-          <div class="snow-controls">
-            <span>Tip: Tap to drop snowballs &bull; Drag to move them</span>
-            <div style="display:flex; gap:8px;">
-              <button class="mini-btn" id="dressBtn">Add Hat &amp; Scarf</button>
-              <button class="mini-btn" id="resetSnowBtn">Shake Snow</button>
+          <div class="snow-box-wrap">
+            <canvas id="snowman-canvas"></canvas>
+            <div class="snow-controls">
+              <span>Tap sky for snow &bull; Drag to stack</span>
+              <div class="btn-group">
+                <button class="mini-btn accent" id="hatCycleBtn">Hat: Witch</button>
+                <button class="mini-btn" id="resetSnowBtn">Shake Snow</button>
+              </div>
             </div>
           </div>
         </div>
@@ -627,106 +740,112 @@
 
       <!-- Press-and-Hold Wax Seal Envelope -->
       <section id="note" class="reveal">
-        <p class="section-label">II. A Quiet Note</p>
-        <div class="envelope-container" id="envelope">
-          <div class="seal-btn-wrap" id="sealBtn" role="button" aria-label="Press and hold to open letter">
-            <svg class="seal-ring" viewBox="0 0 76 76">
-              <circle class="ring-track" cx="38" cy="38" r="35" />
-              <circle class="ring-fill" id="ringFill" cx="38" cy="38" r="35" />
-            </svg>
-            <div class="wax-seal">R</div>
-          </div>
-          <p id="envelope-prompt" style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted);">
-            Press &amp; hold the seal to open
-          </p>
-          <div class="letter-body" id="letter-body">
-            <h2>For Rong</h2>
-            <p>
-              I wanted to make something that didn't disappear in a chat history. Something simple, quiet, and built by hand—just like a note you'd actually want to keep inside a book.
+        <div class="section-card">
+          <span class="section-label berry">II. A Quiet Note</span>
+          <div class="envelope-container" id="envelope">
+            <div class="seal-btn-wrap" id="sealBtn" role="button" aria-label="Press and hold to open letter">
+              <svg class="seal-ring" viewBox="0 0 82 82">
+                <circle class="ring-track" cx="41" cy="41" r="37" />
+                <circle class="ring-fill" id="ringFill" cx="41" cy="41" r="37" />
+              </svg>
+              <div class="wax-seal">R</div>
+            </div>
+            <p id="envelope-prompt" style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted);">
+              Press &amp; hold the seal to open
             </p>
-            <p>
-              Almost two years of calling you Wrong, bringing you flowers whenever we meet, and still finding new reasons to make small things just for you.
-            </p>
-            <p class="signature">— Always yours, Dipta</p>
+            <div class="letter-body" id="letter-body">
+              <h2>For Rong</h2>
+              <p>
+                I wanted to make something that didn't disappear in a chat history. Something warm, a little goofy, and built by hand—just like a note tucked inside a favorite book.
+              </p>
+              <p>
+                Almost two years of calling you Wrong, bringing you flowers whenever we meet, and still finding new reasons to make small things just for you.
+              </p>
+              <p class="signature">— Always yours, Dipta</p>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- Timeline -->
       <section id="moments" class="reveal">
-        <p class="section-label">III. Small Moments</p>
-        <div class="timeline-item">
-          <div class="timeline-date">Beginning</div>
-          <div class="timeline-text">
-            <h3>The First Chapter</h3>
-            <p>Swap this line with how you two first met or started talking.</p>
+        <div class="section-card">
+          <span class="section-label butter">III. Small Moments</span>
+          <div class="timeline-item">
+            <div class="timeline-date">Beginning</div>
+            <div class="timeline-text">
+              <h3>The First Chapter</h3>
+              <p>Swap this line with how you two first met or started talking.</p>
+            </div>
           </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">Tradition</div>
-          <div class="timeline-text">
-            <h3>Flowers Every Time</h3>
-            <p>A small rule I never want to break whenever I get to see you.</p>
+          <div class="timeline-item">
+            <div class="timeline-date">Tradition</div>
+            <div class="timeline-text">
+              <h3>Flowers Every Time</h3>
+              <p>A small rule I never want to break whenever I get to see you.</p>
+            </div>
           </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">Dec 2026</div>
-          <div class="timeline-text">
-            <h3>Right Here</h3>
-            <p>Almost two years in, and I still wanted to build you a little world of your own.</p>
+          <div class="timeline-item">
+            <div class="timeline-date">Dec 2026</div>
+            <div class="timeline-text">
+              <h3>Right Here</h3>
+              <p>Almost two years in, and I still wanted to build you a little world of your own.</p>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- Flip-Back Polaroid Gallery -->
       <section id="gallery" class="reveal">
-        <p class="section-label">IV. Flowers &amp; Frames</p>
-        <p class="gallery-hint">Tap any photo to read the note on the back</p>
-        <div class="gallery-grid">
-          <div class="flip-card">
-            <div class="flip-inner">
-              <figure class="frame-front">
-                <div class="frame-img">
-                  <!-- Replace with: <img src="photo1.jpg" alt="Memory 1"> -->
-                  photo1.jpg
+        <div class="section-card">
+          <span class="section-label">IV. Flowers &amp; Frames</span>
+          <p class="gallery-hint">Tap any photo card to flip it over ✨</p>
+          <div class="gallery-grid">
+            <div class="flip-card">
+              <div class="flip-inner">
+                <figure class="frame-front">
+                  <div class="frame-img">
+                    <!-- Replace with: <img src="photo1.jpg" alt="Memory 1"> -->
+                    photo1.jpg
+                  </div>
+                  <figcaption>Caption one</figcaption>
+                </figure>
+                <div class="frame-back">
+                  <span class="back-date">Memory I</span>
+                  <p class="back-note">Swap this with a tiny note or date for photo one.</p>
                 </div>
-                <figcaption>Caption one</figcaption>
-              </figure>
-              <div class="frame-back">
-                <span class="back-date">Memory I</span>
-                <p class="back-note">Swap this with a tiny note or date for photo one.</p>
               </div>
             </div>
-          </div>
 
-          <div class="flip-card">
-            <div class="flip-inner">
-              <figure class="frame-front">
-                <div class="frame-img">
-                  <!-- Replace with: <img src="photo2.jpg" alt="Memory 2"> -->
-                  photo2.jpg
+            <div class="flip-card">
+              <div class="flip-inner">
+                <figure class="frame-front">
+                  <div class="frame-img">
+                    <!-- Replace with: <img src="photo2.jpg" alt="Memory 2"> -->
+                    photo2.jpg
+                  </div>
+                  <figcaption>Caption two</figcaption>
+                </figure>
+                <div class="frame-back">
+                  <span class="back-date">Memory II</span>
+                  <p class="back-note">Swap this with a tiny note or date for photo two.</p>
                 </div>
-                <figcaption>Caption two</figcaption>
-              </figure>
-              <div class="frame-back">
-                <span class="back-date">Memory II</span>
-                <p class="back-note">Swap this with a tiny note or date for photo two.</p>
               </div>
             </div>
-          </div>
 
-          <div class="flip-card">
-            <div class="flip-inner">
-              <figure class="frame-front">
-                <div class="frame-img">
-                  <!-- Replace with: <img src="photo3.jpg" alt="Memory 3"> -->
-                  photo3.jpg
+            <div class="flip-card">
+              <div class="flip-inner">
+                <figure class="frame-front">
+                  <div class="frame-img">
+                    <!-- Replace with: <img src="photo3.jpg" alt="Memory 3"> -->
+                    photo3.jpg
+                  </div>
+                  <figcaption>Caption three</figcaption>
+                </figure>
+                <div class="frame-back">
+                  <span class="back-date">Memory III</span>
+                  <p class="back-note">Swap this with a tiny note or date for photo three.</p>
                 </div>
-                <figcaption>Caption three</figcaption>
-              </figure>
-              <div class="frame-back">
-                <span class="back-date">Memory III</span>
-                <p class="back-note">Swap this with a tiny note or date for photo three.</p>
               </div>
             </div>
           </div>
@@ -736,7 +855,7 @@
       <!-- Flower & Secret P.S. -->
       <div class="interactive-actions reveal">
         <div class="btn-row">
-          <button class="secret-btn" id="flowerBtn">Leave a Flower</button>
+          <button class="secret-btn berry" id="flowerBtn">Leave a Flower</button>
           <button class="secret-btn" id="revealBtn">Open P.S.</button>
         </div>
         <p class="secret-note" id="secretNote">
@@ -752,7 +871,7 @@
   </footer>
 
   <script>
-    /* 0. Days Since Counter (change startDate to your exact date if you want) */
+    /* 0. Days Since Counter */
     const startDate = new Date('2025-01-01T00:00:00');
     const diffDays = Math.max(1, Math.floor((new Date() - startDate) / (1000 * 60 * 60 * 24)));
     document.getElementById('days-counter').textContent = `${diffDays} days of knowing you`;
@@ -769,19 +888,19 @@
     window.addEventListener('resize', resizeBg);
     resizeBg();
 
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 42; i++) {
       flakes.push({
         x: Math.random() * bgCanvas.width,
         y: Math.random() * bgCanvas.height,
-        r: Math.random() * 2.5 + 1,
-        d: Math.random() * 0.6 + 0.3,
+        r: Math.random() * 2.8 + 1.2,
+        d: Math.random() * 0.65 + 0.3,
         drift: Math.random() * 0.6 - 0.3
       });
     }
 
     function drawBgSnow() {
       bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-      bgCtx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+      bgCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
       bgCtx.beginPath();
       for (const f of flakes) {
         bgCtx.moveTo(f.x, f.y);
@@ -798,73 +917,227 @@
     }
     drawBgSnow();
 
-    /* 2. Interactive Snowman Builder Canvas */
+    /* 2. Interactive Cartoon Snowman Sandbox */
     const smCanvas = document.getElementById('snowman-canvas');
     const smCtx = smCanvas.getContext('2d');
+    const hatModes = ['witch', 'beanie', 'top', 'none'];
+    const hatLabels = { witch: 'Hat: Witch', beanie: 'Hat: Beanie', top: 'Hat: Top', none: 'Hat: None' };
+    let hatIndex = 0;
     let snowballs = [];
     let dragging = null;
-    let dressed = false;
 
     function initSnowman() {
       const rect = smCanvas.getBoundingClientRect();
       smCanvas.width = rect.width;
       smCanvas.height = rect.height;
+      const cx = smCanvas.width * 0.5;
       snowballs = [
-        { x: smCanvas.width * 0.5, y: smCanvas.height - 46, r: 34 },
-        { x: smCanvas.width * 0.5, y: smCanvas.height - 98, r: 24 },
-        { x: smCanvas.width * 0.5, y: smCanvas.height - 138, r: 17 }
+        { x: cx, y: smCanvas.height - 54, r: 38 },
+        { x: cx, y: smCanvas.height - 110, r: 27 },
+        { x: cx, y: smCanvas.height - 154, r: 20 }
       ];
       drawSnowmanScene();
     }
 
-    function drawSnowmanScene() {
-      smCtx.clearRect(0, 0, smCanvas.width, smCanvas.height);
+    function drawPineTree(x, groundY, scale) {
+      smCtx.save();
+      smCtx.translate(x, groundY);
+      smCtx.scale(scale, scale);
+      smCtx.strokeStyle = '#2B231D';
+      smCtx.lineWidth = 2;
 
-      smCtx.fillStyle = '#FBF9F5';
+      // Trunk
+      smCtx.fillStyle = '#7A543E';
+      smCtx.fillRect(-5, -14, 10, 16);
+      smCtx.strokeRect(-5, -14, 10, 16);
+
+      // Pine layers
+      smCtx.fillStyle = '#7A9B76';
+      [[0, -56, 22, -26], [0, -76, 17, -46]].forEach(([tx, ty, w, by]) => {
+        smCtx.beginPath();
+        smCtx.moveTo(tx, ty);
+        smCtx.lineTo(-w, by);
+        smCtx.lineTo(w, by);
+        smCtx.closePath();
+        smCtx.fill();
+        smCtx.stroke();
+      });
+      smCtx.restore();
+    }
+
+    function drawSnowmanScene() {
+      const w = smCanvas.width;
+      const h = smCanvas.height;
+      smCtx.clearRect(0, 0, w, h);
+
+      // Soft cartoon moon/sun
+      smCtx.fillStyle = '#FFF7DD';
+      smCtx.strokeStyle = 'rgba(43,35,29,0.25)';
+      smCtx.lineWidth = 2;
       smCtx.beginPath();
-      smCtx.moveTo(0, smCanvas.height - 22);
-      smCtx.quadraticCurveTo(smCanvas.width * 0.5, smCanvas.height - 38, smCanvas.width, smCanvas.height - 18);
-      smCtx.lineTo(smCanvas.width, smCanvas.height);
-      smCtx.lineTo(0, smCanvas.height);
+      smCtx.arc(w - 58, 52, 22, 0, Math.PI * 2);
+      smCtx.fill();
+      smCtx.stroke();
+
+      // Background pine trees
+      drawPineTree(w * 0.16, h - 24, 0.95);
+      drawPineTree(w * 0.85, h - 22, 1.1);
+
+      // Snow bank ground
+      smCtx.fillStyle = '#FFFDF9';
+      smCtx.strokeStyle = '#2B231D';
+      smCtx.lineWidth = 2.5;
+      smCtx.beginPath();
+      smCtx.moveTo(-4, h - 26);
+      smCtx.quadraticCurveTo(w * 0.5, h - 46, w + 4, h - 22);
+      smCtx.lineTo(w + 4, h + 4);
+      smCtx.lineTo(-4, h + 4);
       smCtx.closePath();
       smCtx.fill();
+      smCtx.stroke();
 
-      snowballs.forEach((b) => {
+      // Identify snowman body if at least 3 balls
+      const sorted = [...snowballs].sort((a, b) => a.y - b.y);
+      const head = sorted[0];
+      const mid = sorted[1];
+
+      // Stick arms on middle ball
+      if (snowballs.length >= 2 && mid) {
+        smCtx.strokeStyle = '#5C3D2E';
+        smCtx.lineWidth = 3.5;
+        smCtx.lineCap = 'round';
+        // Left arm
+        smCtx.beginPath();
+        smCtx.moveTo(mid.x - mid.r + 4, mid.y - 2);
+        smCtx.lineTo(mid.x - mid.r - 26, mid.y - 18);
+        smCtx.moveTo(mid.x - mid.r - 16, mid.y - 12);
+        smCtx.lineTo(mid.x - mid.r - 20, mid.y - 24);
+        smCtx.stroke();
+        // Right arm
+        smCtx.beginPath();
+        smCtx.moveTo(mid.x + mid.r - 4, mid.y - 2);
+        smCtx.lineTo(mid.x + mid.r + 26, mid.y - 18);
+        smCtx.moveTo(mid.x + mid.r + 16, mid.y - 12);
+        smCtx.lineTo(mid.x + mid.r + 22, mid.y - 23);
+        smCtx.stroke();
+      }
+
+      // Draw snowballs (bottom to top)
+      const drawOrder = [...snowballs].sort((a, b) => b.y - a.y);
+      drawOrder.forEach((b) => {
         smCtx.fillStyle = '#FFFFFF';
-        smCtx.strokeStyle = 'rgba(31,28,24,0.12)';
-        smCtx.lineWidth = 1;
+        smCtx.strokeStyle = '#2B231D';
+        smCtx.lineWidth = 2.5;
         smCtx.beginPath();
         smCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
         smCtx.fill();
         smCtx.stroke();
       });
 
-      if (dressed && snowballs.length >= 3) {
-        const sorted = [...snowballs].sort((a, b) => a.y - b.y);
-        const head = sorted[0];
-        const mid = sorted[1];
+      // Buttons on middle ball
+      if (snowballs.length >= 2 && mid) {
+        smCtx.fillStyle = '#2B231D';
+        [-6, 5].forEach(dy => {
+          smCtx.beginPath();
+          smCtx.arc(mid.x, mid.y + dy, 3, 0, Math.PI * 2);
+          smCtx.fill();
+        });
+      }
 
-        smCtx.fillStyle = '#1F1C18';
+      // Face, scarf & hat
+      const mode = hatModes[hatIndex];
+      if (snowballs.length >= 3 && head) {
+        // Rosy cheeks
+        smCtx.fillStyle = 'rgba(200, 90, 75, 0.38)';
         smCtx.beginPath();
-        smCtx.arc(head.x - 5, head.y - 3, 2, 0, Math.PI * 2);
-        smCtx.arc(head.x + 5, head.y - 3, 2, 0, Math.PI * 2);
+        smCtx.arc(head.x - 10, head.y + 3, 4.5, 0, Math.PI * 2);
+        smCtx.arc(head.x + 10, head.y + 3, 4.5, 0, Math.PI * 2);
         smCtx.fill();
 
-        smCtx.fillStyle = '#C96F3B';
+        // Eyes
+        smCtx.fillStyle = '#2B231D';
         smCtx.beginPath();
-        smCtx.moveTo(head.x, head.y);
-        smCtx.lineTo(head.x + 12, head.y + 3);
-        smCtx.lineTo(head.x, head.y + 5);
+        smCtx.arc(head.x - 6, head.y - 4, 2.6, 0, Math.PI * 2);
+        smCtx.arc(head.x + 6, head.y - 4, 2.6, 0, Math.PI * 2);
+        smCtx.fill();
+
+        // Carrot nose
+        smCtx.fillStyle = '#DF7A38';
+        smCtx.strokeStyle = '#2B231D';
+        smCtx.lineWidth = 1.6;
+        smCtx.beginPath();
+        smCtx.moveTo(head.x, head.y - 1);
+        smCtx.lineTo(head.x + 15, head.y + 3);
+        smCtx.lineTo(head.x, head.y + 6);
         smCtx.closePath();
         smCtx.fill();
+        smCtx.stroke();
 
-        smCtx.fillStyle = '#1F1C18';
-        smCtx.fillRect(head.x - 16, head.y - head.r - 2, 32, 4);
-        smCtx.fillRect(head.x - 10, head.y - head.r - 18, 20, 16);
+        // Cozy striped scarf
+        if (mid) {
+          smCtx.fillStyle = '#C85A4B';
+          smCtx.strokeStyle = '#2B231D';
+          smCtx.lineWidth = 2;
+          smCtx.beginPath();
+          smCtx.roundRect(head.x - head.r + 1, head.y + head.r - 5, head.r * 2 - 2, 9, 4);
+          smCtx.fill();
+          smCtx.stroke();
+          // Scarf tail
+          smCtx.beginPath();
+          smCtx.roundRect(head.x + 6, head.y + head.r + 1, 9, 20, 4);
+          smCtx.fill();
+          smCtx.stroke();
+        }
 
-        smCtx.fillStyle = '#8C3B32';
-        smCtx.fillRect(mid.x - mid.r + 2, mid.y - mid.r + 2, (mid.r - 2) * 2, 6);
-        smCtx.fillRect(mid.x + 4, mid.y - mid.r + 4, 6, 18);
+        // Hat variations
+        smCtx.strokeStyle = '#2B231D';
+        smCtx.lineWidth = 2.2;
+        if (mode === 'witch') {
+          smCtx.fillStyle = '#3C3245';
+          // Brim
+          smCtx.beginPath();
+          smCtx.ellipse(head.x, head.y - head.r + 3, 24, 6, -0.05, 0, Math.PI * 2);
+          smCtx.fill();
+          smCtx.stroke();
+          // Cone
+          smCtx.beginPath();
+          smCtx.moveTo(head.x - 14, head.y - head.r + 2);
+          smCtx.lineTo(head.x + 3, head.y - head.r - 36);
+          smCtx.lineTo(head.x + 15, head.y - head.r + 2);
+          smCtx.closePath();
+          smCtx.fill();
+          smCtx.stroke();
+          // Gold band
+          smCtx.fillStyle = '#E8B85B';
+          smCtx.fillRect(head.x - 12, head.y - head.r - 6, 25, 5);
+          smCtx.strokeRect(head.x - 12, head.y - head.r - 6, 25, 5);
+        } else if (mode === 'beanie') {
+          smCtx.fillStyle = '#C85A4B';
+          smCtx.beginPath();
+          smCtx.arc(head.x, head.y - head.r + 6, 17, Math.PI, 0);
+          smCtx.closePath();
+          smCtx.fill();
+          smCtx.stroke();
+          smCtx.fillStyle = '#FFFBF2';
+          smCtx.beginPath();
+          smCtx.roundRect(head.x - 19, head.y - head.r + 1, 38, 8, 4);
+          smCtx.fill();
+          smCtx.stroke();
+          smCtx.beginPath();
+          smCtx.arc(head.x, head.y - head.r - 13, 6, 0, Math.PI * 2);
+          smCtx.fill();
+          smCtx.stroke();
+        } else if (mode === 'top') {
+          smCtx.fillStyle = '#2B231D';
+          smCtx.beginPath();
+          smCtx.roundRect(head.x - 20, head.y - head.r - 2, 40, 6, 3);
+          smCtx.fill();
+          smCtx.beginPath();
+          smCtx.roundRect(head.x - 12, head.y - head.r - 22, 24, 22, 3);
+          smCtx.fill();
+          smCtx.fillStyle = '#C85A4B';
+          smCtx.fillRect(head.x - 12, head.y - head.r - 7, 24, 5);
+        }
       }
     }
 
@@ -879,13 +1152,13 @@
       const pos = getPos(e);
       for (let i = snowballs.length - 1; i >= 0; i--) {
         const b = snowballs[i];
-        if (Math.hypot(pos.x - b.x, pos.y - b.y) <= b.r + 8) {
+        if (Math.hypot(pos.x - b.x, pos.y - b.y) <= b.r + 10) {
           dragging = b;
           return;
         }
       }
       if (snowballs.length < 10) {
-        snowballs.push({ x: pos.x, y: pos.y, r: Math.floor(Math.random() * 14) + 14 });
+        snowballs.push({ x: pos.x, y: pos.y, r: Math.floor(Math.random() * 14) + 15 });
         drawSnowmanScene();
       }
     }
@@ -908,15 +1181,16 @@
     smCanvas.addEventListener('touchmove', onMove, { passive: false });
     window.addEventListener('touchend', onEnd);
 
-    document.getElementById('dressBtn').addEventListener('click', () => {
-      dressed = !dressed;
-      document.getElementById('dressBtn').textContent = dressed ? 'Remove Hat' : 'Add Hat & Scarf';
+    const hatCycleBtn = document.getElementById('hatCycleBtn');
+    hatCycleBtn.addEventListener('click', () => {
+      hatIndex = (hatIndex + 1) % hatModes.length;
+      hatCycleBtn.textContent = hatLabels[hatModes[hatIndex]];
       drawSnowmanScene();
     });
 
     document.getElementById('resetSnowBtn').addEventListener('click', () => {
-      dressed = false;
-      document.getElementById('dressBtn').textContent = 'Add Hat & Scarf';
+      hatIndex = 0;
+      hatCycleBtn.textContent = hatLabels[hatModes[hatIndex]];
       initSnowman();
     });
 
@@ -932,7 +1206,7 @@
     let holdStart = 0;
     let isOpen = false;
     const HOLD_MS = 600;
-    const CIRCUMFERENCE = 220;
+    const CIRCUMFERENCE = 232;
 
     function updateRing() {
       const elapsed = Date.now() - holdStart;
@@ -1026,3 +1300,4 @@
 
 </body>
 </html>
+
