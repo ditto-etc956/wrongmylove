@@ -14,25 +14,17 @@
       --paper-dark: #EDE2CC;
       --ink: #2B231D;
       --ink-muted: #6E5D4F;
-      --accent: #C85A4B;      /* warm berry / terracotta */
-      --sage: #7A9B76;        /* cozy pine / leaf green */
-      --butter: #E8B85B;      /* warm honey highlight */
+      --accent: #C85A4B;
+      --sage: #7A9B76;
+      --butter: #E8B85B;
       --sky-top: #CFE1EA;
       --sky-bottom: #EAF2F5;
       --shadow: 4px 4px 0px #2B231D;
       --shadow-sm: 3px 3px 0px #2B231D;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--paper);
@@ -47,22 +39,9 @@
       overflow-x: hidden;
     }
 
-    #snow-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
+    #weather-bg { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .container { max-width: 740px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
 
-    .container {
-      max-width: 740px;
-      margin: 0 auto;
-      padding: 0 20px;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Top bar */
     header {
       padding: 22px 20px 0;
       max-width: 920px;
@@ -87,7 +66,6 @@
       padding: 5px 14px;
     }
 
-    /* Hero */
     .hero {
       min-height: 76vh;
       display: flex;
@@ -101,20 +79,23 @@
     }
 
     .days-counter {
-      display: inline-block;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
       background: var(--butter);
       color: var(--ink);
       border: 2.5px solid var(--ink);
       box-shadow: var(--shadow-sm);
       border-radius: 999px;
-      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 7px 18px;
+      padding: 8px 22px;
       margin-bottom: 24px;
       transform: rotate(-1.5deg);
     }
+
+    .days-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+    .days-live { font-variant-numeric: tabular-nums; font-size: 13px; letter-spacing: 0.06em; }
 
     h1 {
       font-family: 'Fraunces', Georgia, serif;
@@ -136,13 +117,7 @@
       max-width: 440px;
     }
 
-    .hero-actions {
-      margin-top: 34px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
+    .hero-actions { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
 
     .song-link {
       display: inline-flex;
@@ -161,16 +136,8 @@
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
     }
 
-    .song-link:hover {
-      background: var(--butter);
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px var(--ink);
-    }
-
-    .song-link:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0px var(--ink);
-    }
+    .song-link:hover { background: var(--butter); transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--ink); }
+    .song-link:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--ink); }
 
     .song-dot {
       width: 10px;
@@ -192,12 +159,7 @@
       padding-bottom: 2px;
     }
 
-    /* Sections */
-    section {
-      padding: 58px 0;
-      position: relative;
-      z-index: 2;
-    }
+    section { padding: 58px 0; position: relative; z-index: 2; }
 
     .section-card {
       background: var(--paper-card);
@@ -207,15 +169,16 @@
       padding: 28px 24px;
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .section-label {
@@ -229,17 +192,11 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       padding: 4px 12px;
-      margin-bottom: 14px;
     }
 
-    .section-label.berry {
-      background: var(--accent);
-    }
-
-    .section-label.butter {
-      background: var(--butter);
-      color: var(--ink);
-    }
+    .section-label.berry { background: var(--accent); }
+    .section-label.butter { background: var(--butter); color: var(--ink); }
+    .section-label.ink { background: var(--ink); color: var(--butter); }
 
     h2 {
       font-family: 'Fraunces', Georgia, serif;
@@ -249,14 +206,11 @@
       margin-bottom: 10px;
     }
 
-    /* --- Cartoon Snowman Sandbox --- */
-    .snow-box-wrap {
-      margin-top: 16px;
-    }
+    .snow-box-wrap { margin-top: 16px; }
 
     #snowman-canvas {
       width: 100%;
-      height: 310px;
+      height: 315px;
       background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
       display: block;
       cursor: grab;
@@ -264,11 +218,12 @@
       border: 2.5px solid var(--ink);
       border-radius: 16px;
       box-shadow: inset 0 -6px 0 rgba(43, 35, 29, 0.06);
+      transition: background 0.45s ease;
     }
 
-    #snowman-canvas:active {
-      cursor: grabbing;
-    }
+    #snowman-canvas.weather-rain { background: linear-gradient(180deg, #9BB0BC 0%, #D3DFE5 100%); }
+    #snowman-canvas.weather-summer { background: linear-gradient(180deg, #F6D28B 0%, #FFF3CE 100%); }
+    #snowman-canvas:active { cursor: grabbing; }
 
     .snow-controls {
       display: flex;
@@ -282,11 +237,8 @@
       color: var(--ink-muted);
     }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .save-nudge { margin-top: 10px; font-size: 11px; font-weight: 600; color: var(--ink-muted); font-style: italic; text-align: right; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .mini-btn {
       background: var(--paper);
@@ -294,7 +246,7 @@
       box-shadow: 2px 2px 0px var(--ink);
       border-radius: 999px;
       color: var(--ink);
-      padding: 7px 14px;
+      padding: 7px 13px;
       font-family: 'Quicksand', sans-serif;
       font-size: 11px;
       font-weight: 700;
@@ -304,27 +256,14 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
     }
 
-    .mini-btn:hover {
-      background: var(--butter);
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px var(--ink);
-    }
+    .mini-btn:hover { background: var(--butter); transform: translate(-1px, -1px); box-shadow: 3px 3px 0px var(--ink); }
+    .mini-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--ink); }
+    .mini-btn.active { background: var(--ink); color: var(--paper-card); }
+    .mini-btn.accent { background: var(--accent); color: #FFFBF2; }
+    .mini-btn.accent:hover { background: #B44D3F; }
+    .mini-btn.sage { background: var(--sage); color: #FFFBF2; }
+    .mini-btn.sage:hover { background: #678763; }
 
-    .mini-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0px var(--ink);
-    }
-
-    .mini-btn.accent {
-      background: var(--accent);
-      color: #FFFBF2;
-    }
-
-    .mini-btn.accent:hover {
-      background: #B44D3F;
-    }
-
-    /* --- Press-and-Hold Wax Seal Envelope --- */
     .envelope-container {
       background: var(--paper-dark);
       border: 2.5px solid var(--ink);
@@ -334,7 +273,37 @@
       position: relative;
       user-select: none;
       margin-top: 10px;
+      overflow: hidden;
     }
+
+    .floral-stamp {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 68px;
+      height: 68px;
+      border: 2px dashed var(--accent);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      background: rgba(255, 251, 242, 0.8);
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      transform: rotate(12deg) scale(0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .floral-stamp .stamp-flower { font-size: 16px; margin-bottom: 1px; }
+    .envelope-container.opened .floral-stamp { opacity: 1; transform: rotate(12deg) scale(1); }
 
     .seal-btn-wrap {
       position: relative;
@@ -348,31 +317,10 @@
       touch-action: none;
     }
 
-    .seal-ring {
-      position: absolute;
-      inset: 0;
-      width: 82px;
-      height: 82px;
-      transform: rotate(-90deg);
-      pointer-events: none;
-    }
-
-    .seal-ring circle {
-      fill: none;
-      stroke-width: 4;
-      stroke-linecap: round;
-    }
-
-    .seal-ring .ring-track {
-      stroke: rgba(43, 35, 29, 0.14);
-    }
-
-    .seal-ring .ring-fill {
-      stroke: var(--ink);
-      stroke-dasharray: 232;
-      stroke-dashoffset: 232;
-      transition: stroke-dashoffset 0.05s linear;
-    }
+    .seal-ring { position: absolute; inset: 0; width: 82px; height: 82px; transform: rotate(-90deg); pointer-events: none; }
+    .seal-ring circle { fill: none; stroke-width: 4; stroke-linecap: round; }
+    .seal-ring .ring-track { stroke: rgba(43, 35, 29, 0.14); }
+    .seal-ring .ring-fill { stroke: var(--ink); stroke-dasharray: 232; stroke-dashoffset: 232; transition: stroke-dashoffset 0.05s linear; }
 
     .wax-seal {
       width: 58px;
@@ -392,10 +340,7 @@
       transition: transform 0.15s ease;
     }
 
-    .seal-btn-wrap:active .wax-seal {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 var(--ink);
-    }
+    .seal-btn-wrap:active .wax-seal { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
 
     .letter-body {
       display: none;
@@ -413,96 +358,23 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .letter-body p {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 500;
-      font-size: 1.18rem;
-      line-height: 1.72;
-      margin-bottom: 16px;
-    }
+    .letter-body p { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 1.18rem; line-height: 1.72; margin-bottom: 16px; }
+    .signature { margin-top: 20px; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.25rem; color: var(--accent); }
 
-    .signature {
-      margin-top: 20px;
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 1.25rem;
-      color: var(--accent);
-    }
+    .timeline-item { display: grid; grid-template-columns: 118px 1fr; gap: 16px; padding: 18px 0; border-bottom: 2px dashed rgba(43, 35, 29, 0.16); }
+    .timeline-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .timeline-date { display: inline-block; align-self: start; background: var(--paper-dark); border: 2px solid var(--ink); border-radius: 10px; padding: 4px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
+    .timeline-text h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.28rem; margin-bottom: 4px; }
+    .timeline-text p { font-size: 0.96rem; color: var(--ink-muted); }
 
-    /* --- Timeline --- */
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 118px 1fr;
-      gap: 16px;
-      padding: 18px 0;
-      border-bottom: 2px dashed rgba(43, 35, 29, 0.16);
-    }
-
-    .timeline-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .timeline-date {
-      display: inline-block;
-      align-self: start;
-      background: var(--paper-dark);
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .timeline-text h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 700;
-      font-size: 1.28rem;
-      margin-bottom: 4px;
-    }
-
-    .timeline-text p {
-      font-size: 0.96rem;
-      color: var(--ink-muted);
-    }
-
-    /* --- Flip-Back Polaroid Gallery --- */
-    .gallery-hint {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 18px;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 20px;
-    }
-
-    .flip-card {
-      perspective: 1000px;
-      cursor: pointer;
-    }
-
+    .gallery-hint { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 18px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
+    .flip-card { perspective: 1000px; cursor: pointer; }
     .flip-card:nth-child(1) .flip-inner { transform: rotate(-2deg); }
     .flip-card:nth-child(2) .flip-inner { transform: rotate(1.8deg); }
     .flip-card:nth-child(3) .flip-inner { transform: rotate(-1.2deg); }
-
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-
-    .flip-card.flipped .flip-inner {
-      transform: rotateY(180deg) rotate(0deg);
-    }
+    .flip-inner { position: relative; width: 100%; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg) rotate(0deg); }
 
     .frame-front, .frame-back {
       background: var(--paper-card);
@@ -527,76 +399,32 @@
       background: #FFF3D6;
     }
 
-    .back-date {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-      border: 1.5px solid var(--accent);
-      border-radius: 999px;
-      padding: 2px 10px;
-    }
+    .back-date { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; border: 1.5px solid var(--accent); border-radius: 999px; padding: 2px 10px; }
+    .back-note { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.08rem; line-height: 1.48; color: var(--ink); }
 
-    .back-note {
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 1.08rem;
-      line-height: 1.48;
-      color: var(--ink);
-    }
+    .frame-img { aspect-ratio: 4 / 5; background: var(--paper-dark); border: 2px solid var(--ink); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--ink-muted); overflow: hidden; }
+    .frame-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .frame-front figcaption { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1rem; color: var(--ink); margin-top: 8px; text-align: center; }
 
-    .frame-img {
-      aspect-ratio: 4 / 5;
-      background: var(--paper-dark);
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      overflow: hidden;
-    }
+    .chase-hud { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: 12px 0 12px; font-size: 12px; font-weight: 700; }
+    .chase-meter-wrap { flex: 1 1 200px; height: 14px; background: var(--paper-dark); border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
+    .chase-meter-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.12s linear; }
 
-    .frame-img img {
+    #feluda-canvas {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: 215px;
       display: block;
+      cursor: pointer;
+      touch-action: manipulation;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #E6DEC8 0%, #F7F0E2 62%, #E5D7BF 62%, #D7C5A8 100%);
     }
 
-    .frame-front figcaption {
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--ink);
-      margin-top: 8px;
-      text-align: center;
-    }
+    .chase-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--ink-muted); }
 
-    /* --- Flower & Secret P.S. --- */
-    .interactive-actions {
-      text-align: center;
-      padding: 36px 0 64px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
+    .interactive-actions { text-align: center; padding: 36px 0 64px; display: flex; flex-direction: column; align-items: center; gap: 18px; position: relative; z-index: 2; }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 
     .secret-btn {
       background: var(--paper-card);
@@ -604,7 +432,7 @@
       box-shadow: var(--shadow);
       border-radius: 999px;
       color: var(--ink);
-      padding: 12px 26px;
+      padding: 12px 24px;
       font-family: 'Quicksand', sans-serif;
       font-size: 12px;
       font-weight: 700;
@@ -614,54 +442,34 @@
       transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
     }
 
-    .secret-btn:hover {
-      background: var(--butter);
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px var(--ink);
-    }
+    .secret-btn:hover { background: var(--butter); transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--ink); }
+    .secret-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--ink); }
+    .secret-btn.berry { background: var(--accent); color: #FFFBF2; }
+    .secret-btn.berry:hover { background: #B44D3F; }
+    .secret-btn.muah { background: #E9A6A2; color: var(--ink); }
+    .secret-btn.muah:hover { background: #DF8D88; }
 
-    .secret-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0px var(--ink);
-    }
+    .secret-note { display: none; background: var(--paper-card); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: var(--shadow-sm); padding: 14px 24px; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.32rem; color: var(--ink); max-width: 480px; animation: popIn 0.35s ease; }
 
-    .secret-btn.berry {
-      background: var(--accent);
-      color: #FFFBF2;
-    }
+    .dropped-flower { position: fixed; top: -24px; font-size: 26px; pointer-events: none; z-index: 998; animation: floatDown 3.2s ease-in forwards; }
+    @keyframes floatDown { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(108vh) rotate(220deg); opacity: 0; } }
 
-    .secret-btn.berry:hover {
-      background: #B44D3F;
-    }
-
-    .secret-note {
-      display: none;
-      background: var(--paper-card);
-      border: 2.5px solid var(--ink);
-      border-radius: 16px;
-      box-shadow: var(--shadow-sm);
-      padding: 14px 24px;
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 1.32rem;
-      color: var(--ink);
-      max-width: 480px;
-      animation: popIn 0.35s ease;
-    }
-
-    .dropped-flower {
+    .muah-popup {
       position: fixed;
-      font-size: 24px;
+      font-size: 30px;
       pointer-events: none;
-      z-index: 998;
-      animation: floatDown 3.2s ease-in forwards;
+      z-index: 999;
+      animation: muahPop 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes muahPop {
+      0% { transform: translate(-50%, 0) scale(0.35) rotate(-12deg); opacity: 0; }
+      20% { transform: translate(-50%, -26px) scale(1.22) rotate(8deg); opacity: 1; }
+      75% { transform: translate(-50%, -68px) scale(1.05) rotate(-6deg); opacity: 0.95; }
+      100% { transform: translate(-50%, -105px) scale(0.75) rotate(12deg); opacity: 0; }
     }
 
-    @keyframes floatDown {
-      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(105vh) rotate(220deg); opacity: 0; }
-    }
+    .tap-sparkle { position: fixed; pointer-events: none; z-index: 999; font-size: 14px; color: var(--ink); transform: translate(-50%, -50%); animation: sparklePop 0.65s ease-out forwards; }
+    @keyframes sparklePop { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); } 100% { opacity: 0; transform: translate(-50%, -95%) scale(1.25) rotate(45deg); } }
 
     footer {
       text-align: center;
@@ -684,12 +492,13 @@
       .timeline-item { grid-template-columns: 1fr; gap: 8px; }
       .section-card { padding: 22px 18px; }
       section { padding: 40px 0; }
+      .save-nudge { text-align: left; }
     }
   </style>
 </head>
 <body>
 
-  <canvas id="snow-bg"></canvas>
+  <canvas id="weather-bg"></canvas>
 
   <header>
     <span class="pill-tag">No. 01</span>
@@ -698,7 +507,10 @@
 
   <main>
     <div class="hero">
-      <p class="days-counter" id="days-counter">700+ days of knowing you</p>
+      <div class="days-counter" id="days-counter">
+        <span class="days-label">Days together</span>
+        <span class="days-live" id="live-counter">000d &middot; 00h &middot; 00m &middot; 00s</span>
+      </div>
       <h1>For My Witch</h1>
       <p class="subtitle">Almost two years of knowing you, flowers every time we meet, and one cozy corner of the internet you can play with.</p>
       <div class="hero-actions">
@@ -716,33 +528,48 @@
     </div>
 
     <div class="container">
-      <!-- Interactive Cartoon Snowman Sandbox -->
+      <!-- I. Snowman & Weather Sandbox -->
       <section id="snow-play" class="reveal">
         <div class="section-card">
-          <span class="section-label">I. Build a Snowman</span>
-          <h2>Scoop, stack &amp; dress him up</h2>
-          <p style="font-size: 0.95rem; color: var(--ink-muted);">
-            Drag the snowballs around, tap the sky to plop extra snow, and switch his hat style.
+          <div class="section-top">
+            <span class="section-label">I. Weather Sandbox</span>
+            <div class="btn-group" role="group" aria-label="Weather selector">
+              <button class="mini-btn active" id="weatherWinterBtn" type="button">Winter</button>
+              <button class="mini-btn" id="weatherRainBtn" type="button">Rainy Day</button>
+              <button class="mini-btn" id="weatherSummerBtn" type="button">Summer</button>
+            </div>
+          </div>
+
+          <h2 id="weather-title">Scoop, stack &amp; dress him up</h2>
+          <p id="weather-desc" style="font-size: 0.95rem; color: var(--ink-muted);">
+            Drag the snowballs, tap the sky for extra snow, or tap his face to change his mood.
           </p>
 
           <div class="snow-box-wrap">
             <canvas id="snowman-canvas"></canvas>
             <div class="snow-controls">
-              <span>Tap sky for snow &bull; Drag to stack</span>
-              <div class="btn-group">
-                <button class="mini-btn accent" id="hatCycleBtn">Hat: Witch</button>
-                <button class="mini-btn" id="resetSnowBtn">Shake Snow</button>
+              <span id="weather-hint">Tap sky for snow &bull; Tap face for mood</span>
+              <div class="btn-group" id="snowman-controls-group">
+                <button class="mini-btn sage" id="moodCycleBtn" type="button">Mood: Cozy</button>
+                <button class="mini-btn accent" id="hatCycleBtn" type="button">Hat: Witch</button>
+                <button class="mini-btn" id="resetSnowBtn" type="button">Shake Snow</button>
               </div>
             </div>
+            <p class="save-nudge">Tip: Take a quick screenshot of your finished snowman before shaking the snow.</p>
           </div>
         </div>
       </section>
 
-      <!-- Press-and-Hold Wax Seal Envelope -->
+      <!-- II. Envelope -->
       <section id="note" class="reveal">
         <div class="section-card">
           <span class="section-label berry">II. A Quiet Note</span>
           <div class="envelope-container" id="envelope">
+            <div class="floral-stamp" aria-hidden="true">
+              <span class="stamp-flower">✿</span>
+              <span>Opened</span>
+              <span>&middot; Yours &middot;</span>
+            </div>
             <div class="seal-btn-wrap" id="sealBtn" role="button" aria-label="Press and hold to open letter">
               <svg class="seal-ring" viewBox="0 0 82 82">
                 <circle class="ring-track" cx="41" cy="41" r="37" />
@@ -767,7 +594,7 @@
         </div>
       </section>
 
-      <!-- Timeline -->
+      <!-- III. Timeline -->
       <section id="moments" class="reveal">
         <div class="section-card">
           <span class="section-label butter">III. Small Moments</span>
@@ -795,7 +622,7 @@
         </div>
       </section>
 
-      <!-- Flip-Back Polaroid Gallery -->
+      <!-- IV. Gallery -->
       <section id="gallery" class="reveal">
         <div class="section-card">
           <span class="section-label">IV. Flowers &amp; Frames</span>
@@ -804,10 +631,7 @@
             <div class="flip-card">
               <div class="flip-inner">
                 <figure class="frame-front">
-                  <div class="frame-img">
-                    <!-- Replace with: <img src="photo1.jpg" alt="Memory 1"> -->
-                    photo1.jpg
-                  </div>
+                  <div class="frame-img">photo1.jpg</div>
                   <figcaption>Caption one</figcaption>
                 </figure>
                 <div class="frame-back">
@@ -816,14 +640,10 @@
                 </div>
               </div>
             </div>
-
             <div class="flip-card">
               <div class="flip-inner">
                 <figure class="frame-front">
-                  <div class="frame-img">
-                    <!-- Replace with: <img src="photo2.jpg" alt="Memory 2"> -->
-                    photo2.jpg
-                  </div>
+                  <div class="frame-img">photo2.jpg</div>
                   <figcaption>Caption two</figcaption>
                 </figure>
                 <div class="frame-back">
@@ -832,14 +652,10 @@
                 </div>
               </div>
             </div>
-
             <div class="flip-card">
               <div class="flip-inner">
                 <figure class="frame-front">
-                  <div class="frame-img">
-                    <!-- Replace with: <img src="photo3.jpg" alt="Memory 3"> -->
-                    photo3.jpg
-                  </div>
+                  <div class="frame-img">photo3.jpg</div>
                   <figcaption>Caption three</figcaption>
                 </figure>
                 <div class="frame-back">
@@ -852,84 +668,164 @@
         </div>
       </section>
 
-      <!-- Flower & Secret P.S. -->
+      <!-- V. Feluda 3-Lane Chase (Dino-style stride, human runners) -->
+      <section id="feluda-game" class="reveal">
+        <div class="section-card">
+          <div class="section-top">
+            <span class="section-label ink">V. Feluda's Chase</span>
+            <button class="mini-btn" id="chaseAudioBtn" type="button">Theme: On</button>
+          </div>
+          <h2>Catch the suspect</h2>
+          <p style="font-size: 0.95rem; color: var(--ink-muted);">
+            Switch lanes (<strong>← / →</strong> or tap left/right) and hop crates (<strong>Space / ↑</strong>) to close the gap.
+          </p>
+
+          <div class="chase-hud">
+            <span id="chase-status">Status: Ready</span>
+            <div class="chase-meter-wrap" aria-hidden="true">
+              <div class="chase-meter-fill" id="chase-meter"></div>
+            </div>
+            <span id="chase-dist">Gap: 100m</span>
+          </div>
+
+          <canvas id="feluda-canvas"></canvas>
+
+          <div class="chase-footer">
+            <span>Tap Left/Right to lane-switch &bull; Tap Center/Space to hop</span>
+            <button class="mini-btn accent" id="chaseRestartBtn" type="button">Start / Reset Chase</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions -->
       <div class="interactive-actions reveal">
         <div class="btn-row">
-          <button class="secret-btn berry" id="flowerBtn">Leave a Flower</button>
-          <button class="secret-btn" id="revealBtn">Open P.S.</button>
+          <button class="secret-btn berry" id="flowerBtn" type="button">Leave a Flower</button>
+          <button class="secret-btn muah" id="muahBtn" type="button">Leave a muahhh</button>
+          <button class="secret-btn" id="revealBtn" type="button">Open P.S.</button>
         </div>
-        <p class="secret-note" id="secretNote">
-          You're still my favorite Wrong.
-        </p>
+        <p class="secret-note" id="secretNote">You're still my favorite Wrong.</p>
       </div>
     </div>
   </main>
 
   <footer>
     <span>Made by hand &middot; 2026</span>
-    <button class="mini-btn" id="copyLinkBtn">Keep this link</button>
+    <button class="mini-btn" id="copyLinkBtn" type="button">Keep this link</button>
   </footer>
 
   <script>
-    /* 0. Days Since Counter */
+    /* 0. Live Counter */
     const startDate = new Date('2025-01-01T00:00:00');
-    const diffDays = Math.max(1, Math.floor((new Date() - startDate) / (1000 * 60 * 60 * 24)));
-    document.getElementById('days-counter').textContent = `${diffDays} days of knowing you`;
-
-    /* 1. Ambient Falling Snow */
-    const bgCanvas = document.getElementById('snow-bg');
-    const bgCtx = bgCanvas.getContext('2d');
-    let flakes = [];
-
-    function resizeBg() {
-      bgCanvas.width = window.innerWidth;
-      bgCanvas.height = window.innerHeight;
+    const liveCounterEl = document.getElementById('live-counter');
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function updateLiveCounter() {
+      const totalSec = Math.max(0, Math.floor((new Date() - startDate) / 1000));
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      liveCounterEl.textContent = `${days}d · ${pad2(hours)}h · ${pad2(mins)}m · ${pad2(secs)}s`;
     }
+    updateLiveCounter();
+    setInterval(updateLiveCounter, 1000);
+
+    /* 1. Ambient Weather Canvas */
+    const bgCanvas = document.getElementById('weather-bg');
+    const bgCtx = bgCanvas.getContext('2d');
+    let weatherMode = 'winter';
+    let particles = [];
+    function resizeBg() { bgCanvas.width = window.innerWidth; bgCanvas.height = window.innerHeight; }
     window.addEventListener('resize', resizeBg);
     resizeBg();
-
-    for (let i = 0; i < 42; i++) {
-      flakes.push({
-        x: Math.random() * bgCanvas.width,
-        y: Math.random() * bgCanvas.height,
-        r: Math.random() * 2.8 + 1.2,
-        d: Math.random() * 0.65 + 0.3,
-        drift: Math.random() * 0.6 - 0.3
-      });
+    for (let i = 0; i < 48; i++) {
+      particles.push({ x: Math.random() * bgCanvas.width, y: Math.random() * bgCanvas.height, r: Math.random() * 2.8 + 1.2, d: Math.random() * 0.7 + 0.35, drift: Math.random() * 0.6 - 0.3, len: Math.random() * 14 + 10 });
     }
-
-    function drawBgSnow() {
+    function drawBgWeather() {
       bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-      bgCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      bgCtx.beginPath();
-      for (const f of flakes) {
-        bgCtx.moveTo(f.x, f.y);
-        bgCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        f.y += f.d;
-        f.x += f.drift;
-        if (f.y > bgCanvas.height) {
-          f.y = -5;
-          f.x = Math.random() * bgCanvas.width;
+      if (weatherMode === 'winter') {
+        bgCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        bgCtx.beginPath();
+        for (const p of particles) {
+          bgCtx.moveTo(p.x, p.y); bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          p.y += p.d; p.x += p.drift;
+          if (p.y > bgCanvas.height) { p.y = -6; p.x = Math.random() * bgCanvas.width; }
         }
+        bgCtx.fill();
+      } else if (weatherMode === 'rain') {
+        bgCtx.strokeStyle = 'rgba(92, 128, 152, 0.32)'; bgCtx.lineWidth = 1.4;
+        bgCtx.beginPath();
+        for (const p of particles) {
+          bgCtx.moveTo(p.x, p.y); bgCtx.lineTo(p.x - 3.5, p.y + p.len);
+          p.y += p.d * 10.5; p.x -= 2.4;
+          if (p.y > bgCanvas.height) { p.y = -20; p.x = Math.random() * (bgCanvas.width + 120); }
+        }
+        bgCtx.stroke();
+      } else {
+        bgCtx.fillStyle = 'rgba(232, 184, 91, 0.25)';
+        bgCtx.beginPath();
+        for (const p of particles) {
+          bgCtx.moveTo(p.x, p.y); bgCtx.arc(p.x, p.y, p.r * 1.15, 0, Math.PI * 2);
+          p.y -= p.d * 0.25; p.x += Math.sin(p.y * 0.02) * 0.4;
+          if (p.y < -10) { p.y = bgCanvas.height + 10; p.x = Math.random() * bgCanvas.width; }
+        }
+        bgCtx.fill();
       }
-      bgCtx.fill();
-      requestAnimationFrame(drawBgSnow);
+      requestAnimationFrame(drawBgWeather);
     }
-    drawBgSnow();
+    drawBgWeather();
 
-    /* 2. Interactive Cartoon Snowman Sandbox */
+    /* 2. Snowman & Weather Sandbox */
     const smCanvas = document.getElementById('snowman-canvas');
     const smCtx = smCanvas.getContext('2d');
     const hatModes = ['witch', 'beanie', 'top', 'none'];
     const hatLabels = { witch: 'Hat: Witch', beanie: 'Hat: Beanie', top: 'Hat: Top', none: 'Hat: None' };
-    let hatIndex = 0;
-    let snowballs = [];
-    let dragging = null;
+    const moodModes = ['cozy', 'wink', 'sleepy'];
+    const moodLabels = { cozy: 'Mood: Cozy', wink: 'Mood: Wink', sleepy: 'Mood: Sleepy' };
+    let hatIndex = 0, moodIndex = 0, snowballs = [], dragging = null, didDrag = false, downPos = null;
+
+    const weatherTitle = document.getElementById('weather-title');
+    const weatherDesc = document.getElementById('weather-desc');
+    const weatherHint = document.getElementById('weather-hint');
+    const snowmanControlsGroup = document.getElementById('snowman-controls-group');
+    const weatherWinterBtn = document.getElementById('weatherWinterBtn');
+    const weatherRainBtn = document.getElementById('weatherRainBtn');
+    const weatherSummerBtn = document.getElementById('weatherSummerBtn');
+
+    function setWeather(nextMode) {
+      weatherMode = nextMode;
+      weatherWinterBtn.classList.toggle('active', nextMode === 'winter');
+      weatherRainBtn.classList.toggle('active', nextMode === 'rain');
+      weatherSummerBtn.classList.toggle('active', nextMode === 'summer');
+      smCanvas.classList.remove('weather-rain', 'weather-summer');
+      if (nextMode === 'winter') {
+        weatherTitle.textContent = 'Scoop, stack & dress him up';
+        weatherDesc.textContent = 'Drag the snowballs, tap the sky for extra snow, or tap his face to change his mood.';
+        weatherHint.textContent = 'Tap sky for snow • Tap face for mood';
+        snowmanControlsGroup.style.display = 'flex';
+      } else if (nextMode === 'rain') {
+        smCanvas.classList.add('weather-rain');
+        weatherTitle.textContent = 'Borsha-day jacket check';
+        weatherDesc.textContent = 'He put on a cozy hooded raincoat so the monsoon does not wash him away.';
+        weatherHint.textContent = 'Switch back to Winter to roll snowballs';
+        snowmanControlsGroup.style.display = 'none';
+      } else {
+        smCanvas.classList.add('weather-summer');
+        weatherTitle.textContent = 'Heatwave alert';
+        weatherDesc.textContent = 'Too much sun for a snowman—toggle Winter or Rainy Day to save him.';
+        weatherHint.textContent = 'Switch to Winter or Rainy Day';
+        snowmanControlsGroup.style.display = 'none';
+      }
+      drawSnowmanScene();
+    }
+
+    weatherWinterBtn.addEventListener('click', () => setWeather('winter'));
+    weatherRainBtn.addEventListener('click', () => setWeather('rain'));
+    weatherSummerBtn.addEventListener('click', () => setWeather('summer'));
 
     function initSnowman() {
       const rect = smCanvas.getBoundingClientRect();
-      smCanvas.width = rect.width;
-      smCanvas.height = rect.height;
+      smCanvas.width = rect.width; smCanvas.height = rect.height;
       const cx = smCanvas.width * 0.5;
       snowballs = [
         { x: cx, y: smCanvas.height - 54, r: 38 },
@@ -940,364 +836,406 @@
     }
 
     function drawPineTree(x, groundY, scale) {
-      smCtx.save();
-      smCtx.translate(x, groundY);
-      smCtx.scale(scale, scale);
-      smCtx.strokeStyle = '#2B231D';
-      smCtx.lineWidth = 2;
-
-      // Trunk
-      smCtx.fillStyle = '#7A543E';
-      smCtx.fillRect(-5, -14, 10, 16);
-      smCtx.strokeRect(-5, -14, 10, 16);
-
-      // Pine layers
-      smCtx.fillStyle = '#7A9B76';
+      smCtx.save(); smCtx.translate(x, groundY); smCtx.scale(scale, scale);
+      smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2;
+      smCtx.fillStyle = '#7A543E'; smCtx.fillRect(-5, -14, 10, 16); smCtx.strokeRect(-5, -14, 10, 16);
+      smCtx.fillStyle = weatherMode === 'summer' ? '#6B8E5E' : '#7A9B76';
       [[0, -56, 22, -26], [0, -76, 17, -46]].forEach(([tx, ty, w, by]) => {
-        smCtx.beginPath();
-        smCtx.moveTo(tx, ty);
-        smCtx.lineTo(-w, by);
-        smCtx.lineTo(w, by);
-        smCtx.closePath();
-        smCtx.fill();
-        smCtx.stroke();
+        smCtx.beginPath(); smCtx.moveTo(tx, ty); smCtx.lineTo(-w, by); smCtx.lineTo(w, by); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
       });
       smCtx.restore();
     }
 
     function drawSnowmanScene() {
-      const w = smCanvas.width;
-      const h = smCanvas.height;
+      const w = smCanvas.width, h = smCanvas.height;
       smCtx.clearRect(0, 0, w, h);
+      smCtx.fillStyle = weatherMode === 'summer' ? '#F5A623' : '#FFF7DD';
+      smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2;
+      smCtx.beginPath(); smCtx.arc(w - 58, 52, weatherMode === 'summer' ? 26 : 22, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
+      drawPineTree(w * 0.16, h - 24, 0.95); drawPineTree(w * 0.85, h - 22, 1.1);
+      smCtx.fillStyle = weatherMode === 'summer' ? '#E9D6A7' : '#FFFDF9';
+      smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.5;
+      smCtx.beginPath(); smCtx.moveTo(-4, h - 26); smCtx.quadraticCurveTo(w * 0.5, h - 46, w + 4, h - 22);
+      smCtx.lineTo(w + 4, h + 4); smCtx.lineTo(-4, h + 4); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
 
-      // Soft cartoon moon/sun
-      smCtx.fillStyle = '#FFF7DD';
-      smCtx.strokeStyle = 'rgba(43,35,29,0.25)';
-      smCtx.lineWidth = 2;
-      smCtx.beginPath();
-      smCtx.arc(w - 58, 52, 22, 0, Math.PI * 2);
-      smCtx.fill();
-      smCtx.stroke();
+      const cx = w * 0.5;
+      if (weatherMode === 'summer') {
+        smCtx.fillStyle = '#DCEEF5'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.2;
+        smCtx.beginPath(); smCtx.ellipse(cx, h - 24, 66, 13, 0, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
+        smCtx.fillStyle = '#FFFFFF'; smCtx.beginPath(); smCtx.ellipse(cx, h - 40, 44, 18, 0, Math.PI, 0); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
+        smCtx.fillStyle = '#2B231D'; smCtx.beginPath(); smCtx.arc(cx - 12, h - 46, 2.4, 0, Math.PI * 2); smCtx.arc(cx + 10, h - 46, 2.4, 0, Math.PI * 2); smCtx.fill();
+        smCtx.fillStyle = '#DF7A38'; smCtx.beginPath(); smCtx.moveTo(cx - 2, h - 38); smCtx.lineTo(cx + 14, h - 35); smCtx.lineTo(cx + 2, h - 32); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
+        const bw = 228, bh = 38, bx = cx - bw * 0.5, by = h - 122;
+        smCtx.fillStyle = '#FFFBF2'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.2;
+        smCtx.beginPath(); smCtx.roundRect(bx, by, bw, bh, 12); smCtx.fill(); smCtx.stroke();
+        smCtx.fillStyle = '#2B231D'; smCtx.font = '700 12px Quicksand, sans-serif'; smCtx.textAlign = 'center';
+        smCtx.fillText('pls change the weather im melting', cx, by + 23); smCtx.textAlign = 'left';
+        return;
+      }
 
-      // Background pine trees
-      drawPineTree(w * 0.16, h - 24, 0.95);
-      drawPineTree(w * 0.85, h - 22, 1.1);
+      if (weatherMode === 'rain') {
+        const baseY = h - 50, midY = h - 102, headY = h - 148;
+        smCtx.fillStyle = '#FFFFFF'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.5;
+        smCtx.beginPath(); smCtx.arc(cx, baseY, 34, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
+        smCtx.fillStyle = '#E8B85B'; smCtx.beginPath(); smCtx.roundRect(cx - 32, midY - 22, 64, 52, 16); smCtx.fill(); smCtx.stroke();
+        smCtx.beginPath(); smCtx.moveTo(cx, midY - 20); smCtx.lineTo(cx, midY + 28); smCtx.stroke();
+        smCtx.fillStyle = '#E8B85B'; smCtx.beginPath(); smCtx.arc(cx, headY, 24, Math.PI * 0.95, Math.PI * 2.05); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
+        smCtx.fillStyle = '#FFFFFF'; smCtx.beginPath(); smCtx.arc(cx, headY + 2, 18, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
+        smCtx.fillStyle = '#2B231D'; smCtx.beginPath(); smCtx.arc(cx - 6, headY, 2.5, 0, Math.PI * 2); smCtx.arc(cx + 6, headY, 2.5, 0, Math.PI * 2); smCtx.fill();
+        smCtx.fillStyle = '#DF7A38'; smCtx.beginPath(); smCtx.moveTo(cx, headY + 2); smCtx.lineTo(cx + 13, headY + 5); smCtx.lineTo(cx, headY + 8); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
+        smCtx.strokeStyle = 'rgba(43, 35, 29, 0.25)'; smCtx.lineWidth = 1.5; smCtx.beginPath();
+        for (let i = 0; i < 24; i++) { const rx = ((i * 47) % (w - 20)) + 10, ry = ((i * 31) % (h - 60)) + 12; smCtx.moveTo(rx, ry); smCtx.lineTo(rx - 4, ry + 14); }
+        smCtx.stroke();
+        return;
+      }
 
-      // Snow bank ground
-      smCtx.fillStyle = '#FFFDF9';
-      smCtx.strokeStyle = '#2B231D';
-      smCtx.lineWidth = 2.5;
-      smCtx.beginPath();
-      smCtx.moveTo(-4, h - 26);
-      smCtx.quadraticCurveTo(w * 0.5, h - 46, w + 4, h - 22);
-      smCtx.lineTo(w + 4, h + 4);
-      smCtx.lineTo(-4, h + 4);
-      smCtx.closePath();
-      smCtx.fill();
-      smCtx.stroke();
-
-      // Identify snowman body if at least 3 balls
       const sorted = [...snowballs].sort((a, b) => a.y - b.y);
-      const head = sorted[0];
-      const mid = sorted[1];
-
-      // Stick arms on middle ball
+      const head = sorted[0], mid = sorted[1];
       if (snowballs.length >= 2 && mid) {
-        smCtx.strokeStyle = '#5C3D2E';
-        smCtx.lineWidth = 3.5;
-        smCtx.lineCap = 'round';
-        // Left arm
-        smCtx.beginPath();
-        smCtx.moveTo(mid.x - mid.r + 4, mid.y - 2);
-        smCtx.lineTo(mid.x - mid.r - 26, mid.y - 18);
-        smCtx.moveTo(mid.x - mid.r - 16, mid.y - 12);
-        smCtx.lineTo(mid.x - mid.r - 20, mid.y - 24);
-        smCtx.stroke();
-        // Right arm
-        smCtx.beginPath();
-        smCtx.moveTo(mid.x + mid.r - 4, mid.y - 2);
-        smCtx.lineTo(mid.x + mid.r + 26, mid.y - 18);
-        smCtx.moveTo(mid.x + mid.r + 16, mid.y - 12);
-        smCtx.lineTo(mid.x + mid.r + 22, mid.y - 23);
-        smCtx.stroke();
+        smCtx.strokeStyle = '#5C3D2E'; smCtx.lineWidth = 3.5; smCtx.lineCap = 'round'; smCtx.beginPath();
+        smCtx.moveTo(mid.x - mid.r + 4, mid.y - 2); smCtx.lineTo(mid.x - mid.r - 26, mid.y - 18);
+        smCtx.moveTo(mid.x - mid.r - 16, mid.y - 12); smCtx.lineTo(mid.x - mid.r - 20, mid.y - 24);
+        smCtx.moveTo(mid.x + mid.r - 4, mid.y - 2); smCtx.lineTo(mid.x + mid.r + 26, mid.y - 18);
+        smCtx.moveTo(mid.x + mid.r + 16, mid.y - 12); smCtx.lineTo(mid.x + mid.r + 22, mid.y - 23); smCtx.stroke();
       }
-
-      // Draw snowballs (bottom to top)
-      const drawOrder = [...snowballs].sort((a, b) => b.y - a.y);
-      drawOrder.forEach((b) => {
-        smCtx.fillStyle = '#FFFFFF';
-        smCtx.strokeStyle = '#2B231D';
-        smCtx.lineWidth = 2.5;
-        smCtx.beginPath();
-        smCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        smCtx.fill();
-        smCtx.stroke();
+      [...snowballs].sort((a, b) => b.y - a.y).forEach((b) => {
+        smCtx.fillStyle = '#FFFFFF'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.5;
+        smCtx.beginPath(); smCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
       });
-
-      // Buttons on middle ball
       if (snowballs.length >= 2 && mid) {
         smCtx.fillStyle = '#2B231D';
-        [-6, 5].forEach(dy => {
-          smCtx.beginPath();
-          smCtx.arc(mid.x, mid.y + dy, 3, 0, Math.PI * 2);
-          smCtx.fill();
-        });
+        [-6, 5].forEach(dy => { smCtx.beginPath(); smCtx.arc(mid.x, mid.y + dy, 3, 0, Math.PI * 2); smCtx.fill(); });
       }
-
-      // Face, scarf & hat
-      const mode = hatModes[hatIndex];
+      const hatMode = hatModes[hatIndex], mood = moodModes[moodIndex];
       if (snowballs.length >= 3 && head) {
-        // Rosy cheeks
         smCtx.fillStyle = 'rgba(200, 90, 75, 0.38)';
-        smCtx.beginPath();
-        smCtx.arc(head.x - 10, head.y + 3, 4.5, 0, Math.PI * 2);
-        smCtx.arc(head.x + 10, head.y + 3, 4.5, 0, Math.PI * 2);
-        smCtx.fill();
-
-        // Eyes
-        smCtx.fillStyle = '#2B231D';
-        smCtx.beginPath();
-        smCtx.arc(head.x - 6, head.y - 4, 2.6, 0, Math.PI * 2);
-        smCtx.arc(head.x + 6, head.y - 4, 2.6, 0, Math.PI * 2);
-        smCtx.fill();
-
-        // Carrot nose
-        smCtx.fillStyle = '#DF7A38';
-        smCtx.strokeStyle = '#2B231D';
-        smCtx.lineWidth = 1.6;
-        smCtx.beginPath();
-        smCtx.moveTo(head.x, head.y - 1);
-        smCtx.lineTo(head.x + 15, head.y + 3);
-        smCtx.lineTo(head.x, head.y + 6);
-        smCtx.closePath();
-        smCtx.fill();
-        smCtx.stroke();
-
-        // Cozy striped scarf
-        if (mid) {
-          smCtx.fillStyle = '#C85A4B';
-          smCtx.strokeStyle = '#2B231D';
-          smCtx.lineWidth = 2;
-          smCtx.beginPath();
-          smCtx.roundRect(head.x - head.r + 1, head.y + head.r - 5, head.r * 2 - 2, 9, 4);
-          smCtx.fill();
-          smCtx.stroke();
-          // Scarf tail
-          smCtx.beginPath();
-          smCtx.roundRect(head.x + 6, head.y + head.r + 1, 9, 20, 4);
-          smCtx.fill();
-          smCtx.stroke();
+        smCtx.beginPath(); smCtx.arc(head.x - 10, head.y + 3, 4.5, 0, Math.PI * 2); smCtx.arc(head.x + 10, head.y + 3, 4.5, 0, Math.PI * 2); smCtx.fill();
+        smCtx.fillStyle = '#2B231D'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.2; smCtx.lineCap = 'round';
+        if (mood === 'cozy') {
+          smCtx.beginPath(); smCtx.arc(head.x - 6, head.y - 4, 2.6, 0, Math.PI * 2); smCtx.arc(head.x + 6, head.y - 4, 2.6, 0, Math.PI * 2); smCtx.fill();
+        } else if (mood === 'wink') {
+          smCtx.beginPath(); smCtx.arc(head.x - 6, head.y - 4, 2.6, 0, Math.PI * 2); smCtx.fill();
+          smCtx.beginPath(); smCtx.arc(head.x + 6, head.y - 3, 3.2, Math.PI * 1.1, Math.PI * 1.9); smCtx.stroke();
+        } else {
+          smCtx.beginPath(); smCtx.arc(head.x - 6, head.y - 5, 3, 0.15 * Math.PI, 0.85 * Math.PI); smCtx.stroke();
+          smCtx.beginPath(); smCtx.arc(head.x + 6, head.y - 5, 3, 0.15 * Math.PI, 0.85 * Math.PI); smCtx.stroke();
+          smCtx.font = 'bold 11px Quicksand, sans-serif'; smCtx.fillStyle = '#6E5D4F'; smCtx.fillText('z', head.x + 18, head.y - 18);
+          smCtx.font = 'bold 9px Quicksand, sans-serif'; smCtx.fillText('z', head.x + 25, head.y - 25);
         }
-
-        // Hat variations
-        smCtx.strokeStyle = '#2B231D';
-        smCtx.lineWidth = 2.2;
-        if (mode === 'witch') {
+        smCtx.fillStyle = '#DF7A38'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 1.6;
+        smCtx.beginPath(); smCtx.moveTo(head.x, head.y - 1); smCtx.lineTo(head.x + 15, head.y + 3); smCtx.lineTo(head.x, head.y + 6); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
+        if (mid) {
+          smCtx.fillStyle = '#C85A4B'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2;
+          smCtx.beginPath(); smCtx.roundRect(head.x - head.r + 1, head.y + head.r - 5, head.r * 2 - 2, 9, 4); smCtx.fill(); smCtx.stroke();
+          smCtx.beginPath(); smCtx.roundRect(head.x + 6, head.y + head.r + 1, 9, 20, 4); smCtx.fill(); smCtx.stroke();
+        }
+        smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.2;
+        if (hatMode === 'witch') {
           smCtx.fillStyle = '#3C3245';
-          // Brim
-          smCtx.beginPath();
-          smCtx.ellipse(head.x, head.y - head.r + 3, 24, 6, -0.05, 0, Math.PI * 2);
-          smCtx.fill();
-          smCtx.stroke();
-          // Cone
-          smCtx.beginPath();
-          smCtx.moveTo(head.x - 14, head.y - head.r + 2);
-          smCtx.lineTo(head.x + 3, head.y - head.r - 36);
-          smCtx.lineTo(head.x + 15, head.y - head.r + 2);
-          smCtx.closePath();
-          smCtx.fill();
-          smCtx.stroke();
-          // Gold band
-          smCtx.fillStyle = '#E8B85B';
-          smCtx.fillRect(head.x - 12, head.y - head.r - 6, 25, 5);
-          smCtx.strokeRect(head.x - 12, head.y - head.r - 6, 25, 5);
-        } else if (mode === 'beanie') {
-          smCtx.fillStyle = '#C85A4B';
-          smCtx.beginPath();
-          smCtx.arc(head.x, head.y - head.r + 6, 17, Math.PI, 0);
-          smCtx.closePath();
-          smCtx.fill();
-          smCtx.stroke();
-          smCtx.fillStyle = '#FFFBF2';
-          smCtx.beginPath();
-          smCtx.roundRect(head.x - 19, head.y - head.r + 1, 38, 8, 4);
-          smCtx.fill();
-          smCtx.stroke();
-          smCtx.beginPath();
-          smCtx.arc(head.x, head.y - head.r - 13, 6, 0, Math.PI * 2);
-          smCtx.fill();
-          smCtx.stroke();
-        } else if (mode === 'top') {
-          smCtx.fillStyle = '#2B231D';
-          smCtx.beginPath();
-          smCtx.roundRect(head.x - 20, head.y - head.r - 2, 40, 6, 3);
-          smCtx.fill();
-          smCtx.beginPath();
-          smCtx.roundRect(head.x - 12, head.y - head.r - 22, 24, 22, 3);
-          smCtx.fill();
-          smCtx.fillStyle = '#C85A4B';
-          smCtx.fillRect(head.x - 12, head.y - head.r - 7, 24, 5);
+          smCtx.beginPath(); smCtx.ellipse(head.x, head.y - head.r + 3, 24, 6, -0.05, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
+          smCtx.beginPath(); smCtx.moveTo(head.x - 14, head.y - head.r + 2); smCtx.lineTo(head.x + 3, head.y - head.r - 36); smCtx.lineTo(head.x + 15, head.y - head.r + 2); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
+          smCtx.fillStyle = '#E8B85B'; smCtx.fillRect(head.x - 12, head.y - head.r - 6, 25, 5); smCtx.strokeRect(head.x - 12, head.y - head.r - 6, 25, 5);
+        } else if (hatMode === 'beanie') {
+          smCtx.fillStyle = '#C85A4B'; smCtx.beginPath(); smCtx.arc(head.x, head.y - head.r + 6, 17, Math.PI, 0); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
+          smCtx.fillStyle = '#FFFBF2'; smCtx.beginPath(); smCtx.roundRect(head.x - 19, head.y - head.r + 1, 38, 8, 4); smCtx.fill(); smCtx.stroke();
+          smCtx.beginPath(); smCtx.arc(head.x, head.y - head.r - 13, 6, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
+        } else if (hatMode === 'top') {
+          smCtx.fillStyle = '#2B231D'; smCtx.beginPath(); smCtx.roundRect(head.x - 20, head.y - head.r - 2, 40, 6, 3); smCtx.fill();
+          smCtx.beginPath(); smCtx.roundRect(head.x - 12, head.y - head.r - 22, 24, 22, 3); smCtx.fill();
+          smCtx.fillStyle = '#C85A4B'; smCtx.fillRect(head.x - 12, head.y - head.r - 7, 24, 5);
         }
       }
     }
 
-    function getPos(e) {
+    function getSmPos(e) {
       const rect = smCanvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
       return { x: clientX - rect.left, y: clientY - rect.top };
     }
-
-    function onStart(e) {
-      const pos = getPos(e);
+    const moodCycleBtn = document.getElementById('moodCycleBtn');
+    const hatCycleBtn = document.getElementById('hatCycleBtn');
+    function cycleMood() { moodIndex = (moodIndex + 1) % moodModes.length; moodCycleBtn.textContent = moodLabels[moodModes[moodIndex]]; drawSnowmanScene(); }
+    function onSmStart(e) {
+      if (weatherMode !== 'winter') return;
+      const pos = getSmPos(e); downPos = pos; didDrag = false;
       for (let i = snowballs.length - 1; i >= 0; i--) {
-        const b = snowballs[i];
-        if (Math.hypot(pos.x - b.x, pos.y - b.y) <= b.r + 10) {
-          dragging = b;
-          return;
-        }
+        if (Math.hypot(pos.x - snowballs[i].x, pos.y - snowballs[i].y) <= snowballs[i].r + 10) { dragging = snowballs[i]; return; }
       }
-      if (snowballs.length < 10) {
-        snowballs.push({ x: pos.x, y: pos.y, r: Math.floor(Math.random() * 14) + 15 });
-        drawSnowmanScene();
-      }
+      if (snowballs.length < 10) { snowballs.push({ x: pos.x, y: pos.y, r: Math.floor(Math.random() * 14) + 15 }); drawSnowmanScene(); }
     }
-
-    function onMove(e) {
-      if (!dragging) return;
-      e.preventDefault();
-      const pos = getPos(e);
+    function onSmMove(e) {
+      if (!dragging || weatherMode !== 'winter') return; e.preventDefault();
+      const pos = getSmPos(e);
+      if (downPos && Math.hypot(pos.x - downPos.x, pos.y - downPos.y) > 5) didDrag = true;
       dragging.x = Math.max(dragging.r, Math.min(smCanvas.width - dragging.r, pos.x));
       dragging.y = Math.max(dragging.r, Math.min(smCanvas.height - dragging.r, pos.y));
       drawSnowmanScene();
     }
+    function onSmEnd() {
+      if (dragging && !didDrag && snowballs.length >= 3 && dragging === [...snowballs].sort((a, b) => a.y - b.y)[0]) cycleMood();
+      dragging = null;
+    }
+    smCanvas.addEventListener('mousedown', onSmStart); smCanvas.addEventListener('mousemove', onSmMove); window.addEventListener('mouseup', onSmEnd);
+    smCanvas.addEventListener('touchstart', onSmStart, { passive: false }); smCanvas.addEventListener('touchmove', onSmMove, { passive: false }); window.addEventListener('touchend', onSmEnd);
+    moodCycleBtn.addEventListener('click', cycleMood);
+    hatCycleBtn.addEventListener('click', () => { hatIndex = (hatIndex + 1) % hatModes.length; hatCycleBtn.textContent = hatLabels[hatModes[hatIndex]]; drawSnowmanScene(); });
+    document.getElementById('resetSnowBtn').addEventListener('click', () => { hatIndex = 0; moodIndex = 0; hatCycleBtn.textContent = hatLabels[hatModes[0]]; moodCycleBtn.textContent = moodLabels[moodModes[0]]; initSnowman(); });
 
-    function onEnd() { dragging = null; }
-
-    smCanvas.addEventListener('mousedown', onStart);
-    smCanvas.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onEnd);
-    smCanvas.addEventListener('touchstart', onStart, { passive: false });
-    smCanvas.addEventListener('touchmove', onMove, { passive: false });
-    window.addEventListener('touchend', onEnd);
-
-    const hatCycleBtn = document.getElementById('hatCycleBtn');
-    hatCycleBtn.addEventListener('click', () => {
-      hatIndex = (hatIndex + 1) % hatModes.length;
-      hatCycleBtn.textContent = hatLabels[hatModes[hatIndex]];
-      drawSnowmanScene();
-    });
-
-    document.getElementById('resetSnowBtn').addEventListener('click', () => {
-      hatIndex = 0;
-      hatCycleBtn.textContent = hatLabels[hatModes[hatIndex]];
-      initSnowman();
-    });
-
-    window.addEventListener('load', initSnowman);
-    window.addEventListener('resize', initSnowman);
-
-    /* 3. Press-and-Hold Wax Seal */
-    const sealBtn = document.getElementById('sealBtn');
-    const ringFill = document.getElementById('ringFill');
-    const letterBody = document.getElementById('letter-body');
-    const envPrompt = document.getElementById('envelope-prompt');
-    let holdTimer = null;
-    let holdStart = 0;
-    let isOpen = false;
-    const HOLD_MS = 600;
-    const CIRCUMFERENCE = 232;
-
+    /* 3. Envelope */
+    const envelope = document.getElementById('envelope'), sealBtn = document.getElementById('sealBtn'), ringFill = document.getElementById('ringFill');
+    const letterBody = document.getElementById('letter-body'), envPrompt = document.getElementById('envelope-prompt');
+    let holdTimer = null, holdStart = 0, isOpen = false;
+    const HOLD_MS = 600, CIRCUMFERENCE = 232;
     function updateRing() {
-      const elapsed = Date.now() - holdStart;
-      const progress = Math.min(1, elapsed / HOLD_MS);
-      ringFill.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
-      if (progress >= 1) {
-        clearInterval(holdTimer);
-        holdTimer = null;
-        isOpen = !isOpen;
-        letterBody.style.display = isOpen ? 'block' : 'none';
+      const p = Math.min(1, (Date.now() - holdStart) / HOLD_MS);
+      ringFill.style.strokeDashoffset = CIRCUMFERENCE * (1 - p);
+      if (p >= 1) {
+        clearInterval(holdTimer); holdTimer = null; isOpen = !isOpen;
+        letterBody.style.display = isOpen ? 'block' : 'none'; envelope.classList.toggle('opened', isOpen);
         envPrompt.textContent = isOpen ? 'Press & hold to fold back' : 'Press & hold the seal to open';
         ringFill.style.strokeDashoffset = isOpen ? 0 : CIRCUMFERENCE;
       }
     }
+    function startHold(e) { if (e.cancelable) e.preventDefault(); holdStart = Date.now(); clearInterval(holdTimer); holdTimer = setInterval(updateRing, 16); }
+    function cancelHold() { if (holdTimer) { clearInterval(holdTimer); holdTimer = null; ringFill.style.strokeDashoffset = isOpen ? 0 : CIRCUMFERENCE; } }
+    sealBtn.addEventListener('mousedown', startHold); sealBtn.addEventListener('touchstart', startHold, { passive: false });
+    window.addEventListener('mouseup', cancelHold); window.addEventListener('touchend', cancelHold); sealBtn.addEventListener('mouseleave', cancelHold);
 
-    function startHold(e) {
-      if (e.cancelable) e.preventDefault();
-      holdStart = Date.now();
-      clearInterval(holdTimer);
-      holdTimer = setInterval(updateRing, 16);
+    /* 4. Polaroids */
+    document.querySelectorAll('.flip-card').forEach(card => card.addEventListener('click', () => card.classList.toggle('flipped')));
+
+    /* 5. Feluda 3-Lane Chase (Dino-style stride, human runners) + Web Audio Theme */
+    const CATCH_MESSAGE = 'Case closed — replace this line with your own catch text.';
+    const fc = document.getElementById('feluda-canvas');
+    const fctx = fc.getContext('2d');
+    const chaseStatusEl = document.getElementById('chase-status');
+    const chaseMeterEl = document.getElementById('chase-meter');
+    const chaseDistEl = document.getElementById('chase-dist');
+    const chaseRestartBtn = document.getElementById('chaseRestartBtn');
+    const chaseAudioBtn = document.getElementById('chaseAudioBtn');
+
+    let chaseState = 'idle', gapMeters = 100, feludaLane = 1, suspectLane = 1, suspectLaneTimer = 45;
+    let feludaZ = 0, feludaVz = 0, runTick = 0, stunTimer = 0, obstacles = [], spawnTimer = 36, lastFrame = 0;
+    let audioEnabled = true, audioCtx = null, bgmTimer = null, bgmStep = 0;
+    const feludaScale = [293.66, 349.23, 392.00, 440.00, 523.25, 587.33, 523.25, 440.00];
+
+    function startFeludaBgm() {
+      if (!audioEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (bgmTimer) return;
+        bgmTimer = setInterval(() => {
+          if (chaseState !== 'playing' || !audioEnabled || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(feludaScale[bgmStep % feludaScale.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.06, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+          osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.24);
+          if (bgmStep % 2 === 0) {
+            const bass = audioCtx.createOscillator(), bassGain = audioCtx.createGain();
+            bass.type = 'sine'; bass.frequency.setValueAtTime(146.83, now);
+            bassGain.gain.setValueAtTime(0.05, now); bassGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.18);
+            bass.connect(bassGain); bassGain.connect(audioCtx.destination); bass.start(now); bass.stop(now + 0.2);
+          }
+          bgmStep++;
+        }, 190);
+      } catch {}
     }
 
-    function cancelHold() {
-      if (holdTimer) {
-        clearInterval(holdTimer);
-        holdTimer = null;
-        ringFill.style.strokeDashoffset = isOpen ? 0 : CIRCUMFERENCE;
-      }
-    }
+    function stopFeludaBgm() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
 
-    sealBtn.addEventListener('mousedown', startHold);
-    sealBtn.addEventListener('touchstart', startHold, { passive: false });
-    window.addEventListener('mouseup', cancelHold);
-    window.addEventListener('touchend', cancelHold);
-    sealBtn.addEventListener('mouseleave', cancelHold);
-
-    /* 4. Polaroid Flip Backs */
-    document.querySelectorAll('.flip-card').forEach(card => {
-      card.addEventListener('click', () => {
-        card.classList.toggle('flipped');
-      });
+    chaseAudioBtn.addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      chaseAudioBtn.textContent = audioEnabled ? 'Theme: On' : 'Theme: Muted';
+      if (audioEnabled && chaseState === 'playing') startFeludaBgm(); else stopFeludaBgm();
     });
 
-    /* 5. Leave a Flower */
+    function resizeFeluda() { const rect = fc.getBoundingClientRect(); fc.width = rect.width; fc.height = rect.height; }
+    function getLaneY(lane) { const laneYs = [fc.height * 0.44, fc.height * 0.64, fc.height * 0.84]; return laneYs[lane] ?? fc.height * 0.64; }
+
+    function resetChase(autoStart = false) {
+      resizeFeluda(); gapMeters = 100; feludaLane = 1; suspectLane = 1; suspectLaneTimer = 45;
+      feludaZ = 0; feludaVz = 0; stunTimer = 0; obstacles = []; spawnTimer = 36; bgmStep = 0;
+      chaseState = autoStart ? 'playing' : 'idle';
+      chaseStatusEl.textContent = autoStart ? 'Status: Chasing!' : 'Status: Ready';
+      chaseMeterEl.style.width = '0%'; chaseDistEl.textContent = 'Gap: 100m';
+      if (autoStart) startFeludaBgm(); else stopFeludaBgm();
+    }
+
+    function shiftLane(delta) { if (chaseState !== 'playing') resetChase(true); feludaLane = Math.max(0, Math.min(2, feludaLane + delta)); }
+    function hopFeluda() { if (chaseState === 'idle' || chaseState === 'caught') resetChase(true); if (feludaZ <= 0.5) feludaVz = 8.4; }
+
+    // Human cartoon runners with Chrome-dino-style 2-frame stride & ground shadow
+    function drawHumanRunner(x, baseY, zHeight, isFeluda, frameFlag) {
+      const y = baseY - zHeight;
+      fctx.save();
+      fctx.fillStyle = 'rgba(43, 35, 29, 0.16)';
+      fctx.beginPath(); fctx.ellipse(x, baseY + 2, 14, 4.2, 0, 0, Math.PI * 2); fctx.fill();
+
+      fctx.strokeStyle = '#2B231D'; fctx.lineWidth = 2.2; fctx.lineCap = 'round';
+      const legA = zHeight > 2 ? -6 : (frameFlag ? -8 : 6);
+      const legB = zHeight > 2 ? 6 : (frameFlag ? 6 : -8);
+      fctx.beginPath();
+      fctx.moveTo(x - 3, y - 13); fctx.lineTo(x - 3 + legA, y);
+      fctx.moveTo(x + 3, y - 13); fctx.lineTo(x + 3 + legB, y);
+      fctx.stroke();
+
+      // Torso (Feluda: mustard panjabi, Suspect: berry coat)
+      fctx.fillStyle = isFeluda ? '#E8B85B' : '#C85A4B';
+      fctx.beginPath(); fctx.roundRect(x - 10, y - 31, 20, 19, 5); fctx.fill(); fctx.stroke();
+
+      // Head
+      fctx.fillStyle = '#FFF3DC';
+      fctx.beginPath(); fctx.arc(x + 1, y - 40, 8.5, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+
+      if (isFeluda) {
+        fctx.fillStyle = '#2B231D';
+        fctx.beginPath(); fctx.arc(x, y - 46, 8, Math.PI, 0); fctx.fill();
+        fctx.strokeRect(x + 4, y - 42, 6, 4.5);
+      } else {
+        fctx.fillStyle = '#3C3245';
+        fctx.beginPath(); fctx.ellipse(x + 1, y - 48, 11, 3.6, 0, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+      }
+      fctx.restore();
+    }
+
+    function loopChase(ts) {
+      const dt = lastFrame ? Math.min(2, (ts - lastFrame) / 16.67) : 1;
+      lastFrame = ts;
+      const w = fc.width, h = fc.height;
+      fctx.clearRect(0, 0, w, h);
+      [0, 1, 2].forEach((lane) => {
+        const ly = getLaneY(lane);
+        fctx.strokeStyle = 'rgba(43, 35, 29, 0.35)'; fctx.lineWidth = 2; fctx.setLineDash([10, 10]);
+        fctx.beginPath(); fctx.moveTo(0, ly); fctx.lineTo(w, ly); fctx.stroke(); fctx.setLineDash([]);
+      });
+      if (chaseState === 'playing') {
+        runTick += 0.22 * dt;
+        if (stunTimer > 0) stunTimer -= dt;
+        suspectLaneTimer -= dt;
+        if (suspectLaneTimer <= 0) { suspectLane = Math.floor(Math.random() * 3); suspectLaneTimer = 36 + Math.random() * 32; }
+        gapMeters = Math.max(0, gapMeters - (stunTimer > 0 ? 0.05 : 0.24) * dt);
+        if (feludaZ > 0 || feludaVz > 0) { feludaZ += feludaVz * dt; feludaVz -= 0.56 * dt; if (feludaZ <= 0) { feludaZ = 0; feludaVz = 0; } }
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) { obstacles.push({ x: w + 20, lane: Math.floor(Math.random() * 3), w: 18, h: 18 }); spawnTimer = 44 + Math.random() * 34; }
+        const feludaX = Math.min(w * 0.52, 66 + (100 - gapMeters) * (w * 0.0034));
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const ob = obstacles[i]; ob.x -= 5.6 * dt;
+          if (ob.lane === feludaLane && ob.x < feludaX + 14 && ob.x + ob.w > feludaX - 14 && feludaZ < ob.h) {
+            stunTimer = 26; gapMeters = Math.min(100, gapMeters + 8); obstacles.splice(i, 1); continue;
+          }
+          if (ob.x < -30) obstacles.splice(i, 1);
+        }
+        chaseMeterEl.style.width = `${100 - gapMeters}%`;
+        chaseDistEl.textContent = `Gap: ${Math.ceil(gapMeters)}m`;
+        if (gapMeters <= 0) { chaseState = 'caught'; chaseStatusEl.textContent = 'Status: Case Closed!'; stopFeludaBgm(); }
+      }
+      [0, 1, 2].forEach((lane) => {
+        const ly = getLaneY(lane);
+        obstacles.filter(ob => ob.lane === lane).forEach((ob) => {
+          fctx.fillStyle = '#C69C6D'; fctx.strokeStyle = '#2B231D'; fctx.lineWidth = 2;
+          fctx.fillRect(ob.x, ly - ob.h, ob.w, ob.h); fctx.strokeRect(ob.x, ly - ob.h, ob.w, ob.h);
+        });
+      });
+      const frameFlag = Math.floor(runTick) % 2 === 0;
+      const feludaX = chaseState === 'caught' ? w * 0.58 : Math.min(w * 0.52, 66 + (100 - gapMeters) * (w * 0.0034));
+      const suspectX = chaseState === 'caught' ? w * 0.68 : Math.min(w - 42, feludaX + 44 + gapMeters * 1.1);
+      drawHumanRunner(suspectX, getLaneY(suspectLane), 0, false, !frameFlag);
+      drawHumanRunner(feludaX, getLaneY(feludaLane), feludaZ, true, frameFlag);
+      if (chaseState === 'idle') {
+        fctx.fillStyle = '#2B231D'; fctx.font = '700 13px Quicksand, sans-serif';
+        fctx.fillText('Tap Left/Right to switch lanes • Center/Space to hop', 16, 24);
+      } else if (chaseState === 'caught') {
+        fctx.fillStyle = '#FFFBF2'; fctx.strokeStyle = '#2B231D'; fctx.lineWidth = 2;
+        fctx.beginPath(); fctx.roundRect(14, 10, Math.min(w - 28, 430), 34, 10); fctx.fill(); fctx.stroke();
+        fctx.fillStyle = '#C85A4B'; fctx.font = '700 14px Fraunces, serif'; fctx.fillText(CATCH_MESSAGE, 24, 32);
+      }
+      requestAnimationFrame(loopChase);
+    }
+
+    fc.addEventListener('pointerdown', (e) => {
+      const rect = fc.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      if (relX < 0.32) shiftLane(-1); else if (relX > 0.68) shiftLane(1); else hopFeluda();
+    });
+    chaseRestartBtn.addEventListener('click', () => resetChase(true));
+    document.addEventListener('keydown', (e) => {
+      const rect = fc.getBoundingClientRect();
+      if (!(rect.top < window.innerHeight && rect.bottom > 0) || document.activeElement?.tagName === 'BUTTON') return;
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') { e.preventDefault(); shiftLane(-1); }
+      else if (e.code === 'ArrowRight' || e.code === 'KeyD') { e.preventDefault(); shiftLane(1); }
+      else if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); hopFeluda(); }
+    });
+
+    /* 6. Flowers, Muahhh Burst, P.S., Copy Link, Sparkles, Reveal */
     let flowerCount = 0;
     const flowerEmojis = ['🌸', '🌷', '🌼', '🌹', '🤍'];
-    document.getElementById('flowerBtn').addEventListener('click', () => {
-      flowerCount++;
-      document.getElementById('flower-counter').textContent = `${flowerCount} Flower${flowerCount > 1 ? 's' : ''}`;
-      for (let i = 0; i < 4; i++) {
-        const el = document.createElement('div');
-        el.className = 'dropped-flower';
-        el.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
-        el.style.left = Math.random() * 90 + 'vw';
-        el.style.animationDuration = (Math.random() * 1.5 + 2.5) + 's';
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 4000);
-      }
-    });
+    const flowerBtn = document.getElementById('flowerBtn');
+    const flowerCounter = document.getElementById('flower-counter');
 
-    /* 6. Secret P.S. */
-    const btn = document.getElementById('revealBtn');
-    const note = document.getElementById('secretNote');
-    btn.addEventListener('click', () => {
-      const open = note.style.display === 'block';
-      note.style.display = open ? 'none' : 'block';
-      btn.textContent = open ? 'Open P.S.' : 'Close P.S.';
-    });
+    if (flowerBtn) {
+      flowerBtn.addEventListener('click', () => {
+        flowerCount += 1;
+        if (flowerCounter) flowerCounter.textContent = `${flowerCount} Flower${flowerCount > 1 ? 's' : ''}`;
+        for (let i = 0; i < 6; i++) {
+          const el = document.createElement('div');
+          el.className = 'dropped-flower';
+          el.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+          el.style.left = `${Math.random() * 88 + 2}vw`;
+          el.style.animationDuration = `${Math.random() * 1.4 + 2.4}s`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 4200);
+        }
+      });
+    }
 
-    /* 7. Copy Link Button */
+    const muahBtn = document.getElementById('muahBtn');
+    if (muahBtn) {
+      muahBtn.addEventListener('click', () => {
+        const rect = muahBtn.getBoundingClientRect();
+        for (let i = 0; i < 10; i++) {
+          const el = document.createElement('div');
+          el.className = 'muah-popup';
+          el.textContent = '💋';
+          const spreadX = (Math.random() - 0.5) * 190;
+          const spreadY = (Math.random() - 0.5) * 70;
+          el.style.left = `${Math.max(24, Math.min(window.innerWidth - 24, rect.left + rect.width * 0.5 + spreadX))}px`;
+          el.style.top = `${Math.max(40, rect.top + spreadY)}px`;
+          el.style.animationDuration = `${2.2 + Math.random() * 1.1}s`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3400);
+        }
+      });
+    }
+
+    const btn = document.getElementById('revealBtn'), note = document.getElementById('secretNote');
+    btn.addEventListener('click', () => { const open = note.style.display === 'block'; note.style.display = open ? 'none' : 'block'; btn.textContent = open ? 'Open P.S.' : 'Close P.S.'; });
     const copyLinkBtn = document.getElementById('copyLinkBtn');
     copyLinkBtn.addEventListener('click', async () => {
       const url = 'https://ditto-etc956.github.io/wrongmylove/';
-      try {
-        await navigator.clipboard.writeText(url);
-        copyLinkBtn.textContent = 'Copied!';
-      } catch {
-        copyLinkBtn.textContent = url;
-      }
+      try { await navigator.clipboard.writeText(url); copyLinkBtn.textContent = 'Copied!'; } catch { copyLinkBtn.textContent = url; }
       setTimeout(() => { copyLinkBtn.textContent = 'Keep this link'; }, 2000);
     });
-
-    /* 8. Scroll Reveal */
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.12 });
+    const sparkles = ['✦', '✧', '⋆'];
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, canvas, input, textarea, .seal-btn-wrap')) return;
+      const el = document.createElement('span');
+      el.className = 'tap-sparkle'; el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+      el.style.left = `${e.clientX}px`; el.style.top = `${e.clientY}px`;
+      document.body.appendChild(el); setTimeout(() => el.remove(), 650);
+    });
+    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    window.addEventListener('load', () => { initSnowman(); resetChase(false); requestAnimationFrame(loopChase); });
+    window.addEventListener('resize', () => { initSnowman(); resizeFeluda(); });
   </script>
 
 </body>
 </html>
-
