@@ -2,1440 +2,602 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For My Witch</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #F7F0E2;
-      --paper-card: #FFFBF2;
-      --paper-dark: #EDE2CC;
-      --ink: #2B231D;
-      --ink-muted: #6E5D4F;
-      --accent: #C85A4B;
-      --sage: #7A9B76;
-      --butter: #E8B85B;
-      --sky-top: #CFE1EA;
-      --sky-bottom: #EAF2F5;
-      --shadow: 4px 4px 0px #2B231D;
-      --shadow-sm: 3px 3px 0px #2B231D;
+      --bg: #0c0b10;
+      --panel: #15131c;
+      --ink: #f6f2eb;
+      --muted: #b6aec4;
+      --accent: #f2b880;
+      --accent-2: #e06d7b;
+      --line: rgba(255, 255, 255, 0.12);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
 
-    body {
-      background-color: var(--paper);
-      background-image: radial-gradient(rgba(43, 35, 29, 0.08) 1px, transparent 1px);
-      background-size: 22px 22px;
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #1d1829 0%, var(--bg) 62%);
       color: var(--ink);
-      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 600;
-      line-height: 1.68;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
-      overflow-x: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100%;
     }
 
-    #weather-bg { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
-    .container { max-width: 740px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
-
-    header {
-      padding: 22px 20px 0;
-      max-width: 920px;
+    .wrap {
+      max-width: 820px;
       margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-      position: relative;
-      z-index: 2;
-    }
-
-    .pill-tag {
-      background: var(--paper-card);
-      border: 2px solid var(--ink);
-      box-shadow: var(--shadow-sm);
-      border-radius: 999px;
-      padding: 5px 14px;
+      padding: 28px 18px 96px;
     }
 
     .hero {
-      min-height: 76vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
       text-align: center;
-      padding: 48px 20px 36px;
-      position: relative;
-      z-index: 2;
+      padding: 48px 18px 34px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
     }
 
-    .days-clock {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      margin-bottom: 22px;
-      background: none;
-      border: none;
-      box-shadow: none;
-    }
-
-    .days-label {
-      font-size: 11px;
-      font-weight: 700;
+    .eyebrow {
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .days-live {
-      font-family: 'Fraunces', Georgia, serif;
-      font-variant-numeric: tabular-nums;
-      font-size: clamp(1.65rem, 5.6vw, 2.85rem);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      line-height: 1.1;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 700;
-      font-size: clamp(3rem, 10vw, 5.2rem);
-      line-height: 1.04;
-      letter-spacing: -0.02em;
-      margin-bottom: 18px;
-      color: var(--ink);
-      text-shadow: 3px 3px 0px var(--paper-dark);
+      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      line-height: 1.08;
     }
 
     .subtitle {
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-weight: 500;
-      font-size: 1.24rem;
-      color: var(--ink-muted);
-      max-width: 440px;
+      margin: 0 auto 24px;
+      max-width: 540px;
+      color: var(--muted);
+      line-height: 1.6;
     }
 
-    .hero-actions { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-
-    .song-link {
-      display: inline-flex;
-      align-items: center;
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
-      background: var(--paper-card);
-      border: 2.5px solid var(--ink);
-      box-shadow: var(--shadow);
-      border-radius: 999px;
-      color: var(--ink);
-      text-decoration: none;
-      padding: 12px 22px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+      max-width: 560px;
+      margin: 0 auto 26px;
     }
 
-    .song-link:hover { background: var(--butter); transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--ink); }
-    .song-link:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--ink); }
+    .counter-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 8px;
+    }
 
-    .song-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 1.5px solid var(--ink); display: inline-block; }
+    .counter-num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .counter-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
 
     .scroll-cue {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 2px dashed var(--accent);
-      padding-bottom: 3px;
-      transition: transform 0.15s ease, color 0.15s ease;
-    }
-
-    .scroll-cue:hover { color: var(--accent); transform: translateY(-1px); }
-
-    section { padding: 54px 0; position: relative; z-index: 2; }
-
-    .section-card {
-      background: var(--paper-card);
-      border: 2.5px solid var(--ink);
-      border-radius: 22px;
-      box-shadow: var(--shadow);
-      padding: 28px 24px;
-    }
-
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    .section-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-
-    .section-label {
       display: inline-block;
-      background: var(--sage);
-      color: #FFFBF2;
-      border: 2px solid var(--ink);
+      margin-top: 6px;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 11px;
+      border: 1px solid rgba(242, 184, 128, 0.4);
+      color: var(--accent);
+      text-decoration: none;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 4px 12px;
+      letter-spacing: 0.18em;
+      font-size: 0.85rem;
     }
 
-    .section-label.berry { background: var(--accent); }
-    .section-label.butter { background: var(--butter); color: var(--ink); }
-    .section-label.ink { background: var(--ink); color: var(--butter); }
-
-    h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: clamp(1.75rem, 4.5vw, 2.35rem); line-height: 1.15; margin-bottom: 10px; }
-
-    .snow-box-wrap { margin-top: 16px; }
-
-    #snowman-canvas {
-      width: 100%;
-      height: 325px;
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
-      display: block;
-      cursor: grab;
-      touch-action: none;
-      border: 2.5px solid var(--ink);
-      border-radius: 16px;
-      box-shadow: inset 0 -6px 0 rgba(43, 35, 29, 0.06);
-      transition: background 0.45s ease;
+    section.card {
+      margin-top: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
     }
 
-    #snowman-canvas.weather-rain { background: linear-gradient(180deg, #9BB0BC 0%, #D3DFE5 100%); }
-    #snowman-canvas.weather-summer { background: linear-gradient(180deg, #F6D28B 0%, #FFF3CE 100%); }
-    #snowman-canvas:active { cursor: grabbing; }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
 
-    .snow-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; font-size: 12px; font-weight: 600; color: var(--ink-muted); }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
 
-    .mini-btn {
-      background: var(--paper);
-      border: 2px solid var(--ink);
-      box-shadow: 2px 2px 0px var(--ink);
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
       border-radius: 999px;
+      padding: 6px 12px;
       color: var(--ink);
-      padding: 7px 13px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 11px;
+    }
+
+    canvas#chaseCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #100e17;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ink);
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 18px;
+      background: rgba(12, 11, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .camera-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #141016;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      box-shadow: 0 10px 28px rgba(224, 109, 123, 0.28);
+    }
+
+    .polaroid-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .polaroid-modal.open { display: flex; }
+
+    .polaroid-card {
+      background: #fbf8f1;
+      color: #1b181f;
+      width: min(360px, 100%);
+      padding: 16px 16px 22px;
+      border-radius: 6px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .polaroid-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 3px;
+      background: #222;
+    }
+
+    .polaroid-caption {
+      margin: 12px 0 14px;
       font-weight: 700;
       letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
     }
 
-    .mini-btn:hover { background: var(--butter); transform: translate(-1px, -1px); box-shadow: 3px 3px 0px var(--ink); }
-    .mini-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--ink); }
-    .mini-btn.active { background: var(--ink); color: var(--paper-card); }
-    .mini-btn.accent { background: var(--accent); color: #FFFBF2; }
-    .mini-btn.accent:hover { background: #B44D3F; }
-    .mini-btn.sage { background: var(--sage); color: #FFFBF2; }
-    .mini-btn.sage:hover { background: #678763; }
-
-    .envelope-shell {
-      background: var(--paper-dark);
-      border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 26px 22px 32px;
-      text-align: center;
-      position: relative;
-      user-select: none;
-      margin-top: 10px;
-      overflow: hidden;
-    }
-
-    .envelope-flap-svg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 128px;
-      pointer-events: none;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-      transform-origin: top center;
-    }
-
-    .envelope-shell.opened .envelope-flap-svg { transform: rotateX(180deg); opacity: 0.25; }
-
-    .floral-stamp {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 68px;
-      height: 68px;
-      border: 2px dashed var(--accent);
-      border-radius: 50%;
+    .polaroid-actions {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      background: rgba(255, 251, 242, 0.88);
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      line-height: 1.15;
-      transform: rotate(12deg) scale(0.4);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-      z-index: 3;
-    }
-
-    .floral-stamp .stamp-flower { font-size: 16px; margin-bottom: 1px; }
-    .envelope-shell.opened .floral-stamp { opacity: 1; transform: rotate(12deg) scale(1); }
-
-    .seal-btn-wrap {
-      position: relative;
-      width: 92px;
-      height: 92px;
-      margin: 46px auto 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      touch-action: none;
-      z-index: 2;
-    }
-
-    .seal-ring { position: absolute; inset: 0; width: 92px; height: 92px; transform: rotate(-90deg); pointer-events: none; }
-    .seal-ring circle { fill: none; stroke-width: 3.5; stroke-linecap: round; }
-    .seal-ring .ring-track { stroke: rgba(43, 35, 29, 0.16); }
-    .seal-ring .ring-fill { stroke: var(--ink); stroke-dasharray: 258; stroke-dashoffset: 258; transition: stroke-dashoffset 0.05s linear; }
-
-    .wax-seal-svg { width: 72px; height: 72px; filter: drop-shadow(0 3px 0 #2B231D); transition: transform 0.15s ease; }
-    .seal-btn-wrap:active .wax-seal-svg { transform: translateY(2px); }
-
-    .letter-body {
-      display: none;
-      text-align: left;
-      margin-top: 22px;
-      padding: 24px 20px;
-      background: var(--paper-card);
-      border: 2px dashed var(--ink-muted);
-      border-radius: 12px;
-      position: relative;
-      z-index: 2;
-      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .letter-body p { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 1.18rem; line-height: 1.72; margin-bottom: 16px; }
-    .signature { margin-top: 20px; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.25rem; color: var(--accent); }
-
-    .timeline-item { display: grid; grid-template-columns: 118px 1fr; gap: 16px; padding: 18px 0; border-bottom: 2px dashed rgba(43, 35, 29, 0.16); }
-    .timeline-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .timeline-date { display: inline-block; align-self: start; background: var(--paper-dark); border: 2px solid var(--ink); border-radius: 10px; padding: 4px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
-    .timeline-text h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.28rem; margin-bottom: 4px; }
-    .timeline-text p { font-size: 0.96rem; color: var(--ink-muted); }
-
-    .gallery-hint { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 18px; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
-    .flip-card { perspective: 1000px; cursor: pointer; }
-    .flip-card:nth-child(1) .flip-inner { transform: rotate(-2deg); }
-    .flip-card:nth-child(2) .flip-inner { transform: rotate(1.8deg); }
-    .flip-card:nth-child(3) .flip-inner { transform: rotate(-1.2deg); }
-    .flip-inner { position: relative; width: 100%; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
-    .flip-card.flipped .flip-inner { transform: rotateY(180deg) rotate(0deg); }
-
-    .frame-front, .frame-back {
-      background: var(--paper-card);
-      padding: 10px;
-      border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: var(--shadow-sm);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-
-    .frame-back {
-      position: absolute;
-      inset: 0;
-      transform: rotateY(180deg);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 18px 16px;
-      background: #FFF3D6;
-    }
-
-    .back-date { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; border: 1.5px solid var(--accent); border-radius: 999px; padding: 2px 10px; }
-    .back-note { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.08rem; line-height: 1.48; color: var(--ink); }
-
-    .frame-img { aspect-ratio: 4 / 5; background: var(--paper-dark); border: 2px solid var(--ink); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--ink-muted); overflow: hidden; }
-    .frame-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .frame-front figcaption { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1rem; color: var(--ink); margin-top: 8px; text-align: center; }
-
-    .chase-hud { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: 12px 0 12px; font-size: 12px; font-weight: 700; }
-    .chase-meter-wrap { flex: 1 1 200px; height: 14px; background: var(--paper-dark); border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
-    .chase-meter-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.12s linear; }
-
-    #feluda-canvas {
-      width: 100%;
-      height: 205px;
-      display: block;
-      cursor: pointer;
-      touch-action: manipulation;
-      border: 2.5px solid var(--ink);
-      border-radius: 16px;
-      background: linear-gradient(180deg, #E6DEC8 0%, #F7F0E2 78%, #E5D7BF 78%, #D7C5A8 100%);
-    }
-
-    .chase-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--ink-muted); }
-
-    .interactive-actions { text-align: center; padding: 36px 0 64px; display: flex; flex-direction: column; align-items: center; gap: 18px; position: relative; z-index: 2; }
-    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
-
-    .secret-btn {
-      background: var(--paper-card);
-      border: 2.5px solid var(--ink);
-      box-shadow: var(--shadow);
-      border-radius: 999px;
-      color: var(--ink);
-      padding: 12px 22px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
-    }
-
-    .secret-btn:hover { background: var(--butter); transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--ink); }
-    .secret-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--ink); }
-    .secret-btn.berry { background: var(--accent); color: #FFFBF2; }
-    .secret-btn.berry:hover { background: #B44D3F; }
-    .secret-btn.muah { background: #E9A6A2; color: var(--ink); }
-    .secret-btn.muah:hover { background: #DF8D88; }
-
-    .secret-btn.photo-main {
-      background: var(--butter);
-      color: var(--ink);
-      padding: 16px 30px;
-      font-size: 13px;
-      letter-spacing: 0.09em;
-      box-shadow: 5px 5px 0px var(--ink);
-      display: inline-flex;
-      align-items: center;
       gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
-    .secret-btn.photo-main:hover { background: #F0C46B; transform: translate(-2px, -2px); box-shadow: 7px 7px 0px var(--ink); }
-
-    .photo-preview-card {
-      display: none;
-      background: var(--paper-card);
-      border: 2.5px solid var(--ink);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      padding: 16px 16px 20px;
-      max-width: 320px;
-      width: 100%;
-      text-align: center;
-      animation: popIn 0.35s ease;
-    }
-
-    .photo-preview-card img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      display: block;
-      margin-bottom: 12px;
-      background: var(--paper-dark);
-    }
-
-    .photo-preview-caption {
-      font-family: 'Fraunces', Georgia, serif;
-      font-style: italic;
-      font-size: 1.05rem;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-    }
-
-    .photo-preview-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-
-    .secret-note { display: none; background: var(--paper-card); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: var(--shadow-sm); padding: 14px 24px; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.32rem; color: var(--ink); max-width: 480px; animation: popIn 0.35s ease; }
-
-    .dropped-flower { position: fixed; top: -24px; font-size: 26px; pointer-events: none; z-index: 998; animation: floatDown 3.2s ease-in forwards; }
-    @keyframes floatDown { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(108vh) rotate(220deg); opacity: 0; } }
-
-    .muah-popup { position: fixed; font-size: 30px; pointer-events: none; z-index: 999; animation: muahPop 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes muahPop {
-      0% { transform: translate(-50%, 0) scale(0.35) rotate(-12deg); opacity: 0; }
-      20% { transform: translate(-50%, -26px) scale(1.22) rotate(8deg); opacity: 1; }
-      75% { transform: translate(-50%, -68px) scale(1.05) rotate(-6deg); opacity: 0.95; }
-      100% { transform: translate(-50%, -105px) scale(0.75) rotate(12deg); opacity: 0; }
-    }
-
-    .tap-sparkle { position: fixed; pointer-events: none; z-index: 999; font-size: 14px; color: var(--ink); transform: translate(-50%, -50%); animation: sparklePop 0.65s ease-out forwards; }
-    @keyframes sparklePop { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); } 100% { opacity: 0; transform: translate(-50%, -95%) scale(1.25) rotate(45deg); } }
-
-    footer {
-      text-align: center;
-      padding: 28px 20px 44px;
-      font-size: 12px;
+    .polaroid-actions button,
+    .polaroid-actions a {
+      text-decoration: none;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      border-top: 2.5px dashed rgba(43, 35, 29, 0.2);
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    @media (max-width: 560px) {
-      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
-      .section-card { padding: 22px 18px; }
-      section { padding: 40px 0; }
+      background: #1b181f;
+      color: #fbf8f1;
     }
   </style>
 </head>
 <body>
-
-  <canvas id="weather-bg"></canvas>
-
-  <header>
-    <span class="pill-tag">No. 01</span>
-    <span class="pill-tag" id="flower-counter">Archive</span>
-  </header>
-
-  <main>
-    <div class="hero">
-      <div class="days-clock" id="days-counter">
-        <span class="days-label">Days together</span>
-        <span class="days-live" id="live-counter">000d : 00h : 00m : 00s</span>
-      </div>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Since May 31, 2025 · 8:53 PM Dhaka</div>
       <h1>For My Witch</h1>
-      <p class="subtitle">Almost two years of knowing you, flowers every time we meet, and one cozy corner of the internet you can play with.</p>
-      <div class="hero-actions">
-        <a
-          class="song-link"
-          href="https://open.spotify.com/search/Tomar%20Priyo%20Ritu%20Borsha%20Tai"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="song-dot"></span>
-          Listen &middot; Tomar Priyo Ritu Borsha Tai
-        </a>
-        <a href="#snow-play" class="scroll-cue">SODOBABUUUUU</a>
+      <p class="subtitle">
+        Every minute still counts. Tap or press Space to hop crates while Feluda chases both Ditto and Wrong down the lane.
+      </p>
+      <div class="counter-grid" aria-live="polite">
+        <div class="counter-box"><div class="counter-num" id="days">0</div><div class="counter-label">Days</div></div>
+        <div class="counter-box"><div class="counter-num" id="hours">00</div><div class="counter-label">Hours</div></div>
+        <div class="counter-box"><div class="counter-num" id="minutes">00</div><div class="counter-label">Minutes</div></div>
+        <div class="counter-box"><div class="counter-num" id="seconds">00</div><div class="counter-label">Seconds</div></div>
+      </div>
+      <a class="scroll-cue" href="#chase">SODOBABUUUUU</a>
+    </header>
+
+    <section class="card" id="chase">
+      <h2>V. Feluda's Chase</h2>
+      <p>Feluda is hot on the trail of both <strong>Ditto</strong> and <strong>Wrong</strong>. Clear the crates to keep the chase going.</p>
+      <div class="hud">
+        <span class="pill" id="statusPill">Status: Feluda chasing Ditto &amp; Wrong</span>
+        <span class="pill" id="scorePill">Score: 0 · Best: 0</span>
+      </div>
+      <canvas id="chaseCanvas" width="760" height="270"></canvas>
+      <div class="controls">
+        <button class="btn-secondary" id="jumpBtn" type="button">Hop (Space / Tap)</button>
+        <button class="btn-secondary" id="restartBtn" type="button">Restart Chase</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="bottom-bar">
+    <input id="photoInput" type="file" accept="image/*" capture="user" hidden />
+    <button class="camera-btn" id="openCameraBtn" type="button">Leave a photo for him</button>
+  </div>
+
+  <div class="polaroid-modal" id="polaroidModal" role="dialog" aria-modal="true" aria-label="Polaroid preview">
+    <div class="polaroid-card">
+      <img id="polaroidImg" alt="Captured Polaroid preview" />
+      <div class="polaroid-caption">FOR MY WITCH · POLAROID</div>
+      <div class="polaroid-actions">
+        <a id="savePolaroidLink" download="for-my-witch-polaroid.jpg">Save</a>
+        <button id="sharePolaroidBtn" type="button">Share</button>
+        <button id="retakePolaroidBtn" type="button">Retake</button>
+        <button id="closePolaroidBtn" type="button">Close</button>
       </div>
     </div>
-
-    <div class="container">
-      <!-- I. Snowman & Weather Sandbox -->
-      <section id="snow-play" class="reveal">
-        <div class="section-card">
-          <div class="section-top">
-            <span class="section-label">I. Weather Sandbox</span>
-            <div class="btn-group" role="group" aria-label="Weather selector">
-              <button class="mini-btn active" id="weatherWinterBtn" type="button">Winter</button>
-              <button class="mini-btn" id="weatherRainBtn" type="button">Rainy Day</button>
-              <button class="mini-btn" id="weatherSummerBtn" type="button">Summer</button>
-            </div>
-          </div>
-
-          <h2 id="weather-title">Scoop, stack &amp; dress them up</h2>
-          <p id="weather-desc" style="font-size: 0.95rem; color: var(--ink-muted);">
-            Live animated snowfalls inside the box—drag the slightly irregular snowballs, stamp more snowmen, or tap a face.
-          </p>
-
-          <div class="snow-box-wrap">
-            <canvas id="snowman-canvas"></canvas>
-            <div class="snow-controls">
-              <span id="weather-hint">Snow always drifting &bull; Tap face for mood</span>
-              <div class="btn-group" id="snowman-controls-group">
-                <button class="mini-btn" id="addSnowmanBtn" type="button">+ New Snowman</button>
-                <button class="mini-btn sage" id="moodCycleBtn" type="button">Mood: Cozy</button>
-                <button class="mini-btn accent" id="hatCycleBtn" type="button">Hat: Witch</button>
-                <button class="mini-btn" id="saveSnowBtn" type="button">Save PNG</button>
-                <button class="mini-btn" id="resetSnowBtn" type="button">Shake Snow</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- II. Envelope -->
-      <section id="note" class="reveal">
-        <div class="section-card">
-          <span class="section-label berry">II. A Quiet Note</span>
-          <div class="envelope-shell" id="envelope">
-            <svg class="envelope-flap-svg" viewBox="0 0 600 128" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 0 L600 0 L300 116 Z" fill="#E3D4B7" stroke="#2B231D" stroke-width="5" stroke-linejoin="round" />
-            </svg>
-            <div class="floral-stamp" aria-hidden="true">
-              <span class="stamp-flower">✿</span>
-              <span>Opened</span>
-              <span>&middot; Yours &middot;</span>
-            </div>
-            <div class="seal-btn-wrap" id="sealBtn" role="button" aria-label="Press and hold to open letter">
-              <svg class="seal-ring" viewBox="0 0 92 92">
-                <circle class="ring-track" cx="46" cy="46" r="41" />
-                <circle class="ring-fill" id="ringFill" cx="46" cy="46" r="41" />
-              </svg>
-              <svg class="wax-seal-svg" viewBox="0 0 80 80" aria-hidden="true">
-                <path
-                  d="M40 5 L47 11 L56 8 L60 17 L70 19 L69 29 L77 35 L72 44 L76 53 L67 58 L67 68 L57 68 L52 76 L43 72 L34 76 L29 68 L19 68 L19 58 L10 53 L14 44 L9 35 L17 29 L16 19 L26 17 L30 8 L39 11 Z"
-                  fill="#B84437"
-                  stroke="#2B231D"
-                  stroke-width="2.5"
-                  stroke-linejoin="round"
-                />
-                <circle cx="40" cy="40" r="22" fill="none" stroke="#F4D5CC" stroke-width="1.5" stroke-dasharray="3 2" />
-                <text x="40" y="48" text-anchor="middle" fill="#FFFBF2" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700" font-size="28">R</text>
-              </svg>
-            </div>
-            <p id="envelope-prompt" style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted);">
-              Press &amp; hold the seal to open
-            </p>
-            <div class="letter-body" id="letter-body">
-              <h2>For Rong</h2>
-              <p>
-                I wanted to make something that didn't disappear in a chat history. Something warm, a little goofy, and built by hand—just like a note tucked inside a favorite book.
-              </p>
-              <p>
-                Almost two years of calling you Wrong, bringing you flowers whenever we meet, and still finding new reasons to make small things just for you.
-              </p>
-              <p class="signature">— Always yours, Dipta</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- III. Timeline -->
-      <section id="moments" class="reveal">
-        <div class="section-card">
-          <span class="section-label butter">III. Small Moments</span>
-          <div class="timeline-item">
-            <div class="timeline-date">May 31, 2025</div>
-            <div class="timeline-text">
-              <h3>The First Chapter</h3>
-              <p>8:53 p.m. — where the live clock at the top started counting.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">Tradition</div>
-            <div class="timeline-text">
-              <h3>Flowers Every Time</h3>
-              <p>A small rule I never want to break whenever I get to see you.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">Dec 2026</div>
-            <div class="timeline-text">
-              <h3>Right Here</h3>
-              <p>Almost two years in, and I still wanted to build you a little world of your own.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- IV. Gallery -->
-      <section id="gallery" class="reveal">
-        <div class="section-card">
-          <span class="section-label">IV. Flowers &amp; Frames</span>
-          <p class="gallery-hint">Tap any photo card to flip it over ✨</p>
-          <div class="gallery-grid">
-            <div class="flip-card">
-              <div class="flip-inner">
-                <figure class="frame-front">
-                  <div class="frame-img">photo1.jpg</div>
-                  <figcaption>Caption one</figcaption>
-                </figure>
-                <div class="frame-back">
-                  <span class="back-date">Memory I</span>
-                  <p class="back-note">Swap this with a tiny note or date for photo one.</p>
-                </div>
-              </div>
-            </div>
-            <div class="flip-card">
-              <div class="flip-inner">
-                <figure class="frame-front">
-                  <div class="frame-img">photo2.jpg</div>
-                  <figcaption>Caption two</figcaption>
-                </figure>
-                <div class="frame-back">
-                  <span class="back-date">Memory II</span>
-                  <p class="back-note">Swap this with a tiny note or date for photo two.</p>
-                </div>
-              </div>
-            </div>
-            <div class="flip-card">
-              <div class="flip-inner">
-                <figure class="frame-front">
-                  <div class="frame-img">photo3.jpg</div>
-                  <figcaption>Caption three</figcaption>
-                </figure>
-                <div class="frame-back">
-                  <span class="back-date">Memory III</span>
-                  <p class="back-note">Swap this with a tiny note or date for photo three.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- V. Feluda Single-Lane Dino-Style Chase -->
-      <section id="feluda-game" class="reveal">
-        <div class="section-card">
-          <div class="section-top">
-            <span class="section-label ink">V. Feluda's Chase</span>
-            <button class="mini-btn" id="chaseAudioBtn" type="button">Theme: On</button>
-          </div>
-          <h2>Catch the suspect</h2>
-          <p style="font-size: 0.95rem; color: var(--ink-muted);">
-            One lane, Chrome-dino style: tap or press <strong>Space / ↑</strong> to hop crates. Hit a crate and the chase ends.
-          </p>
-
-          <div class="chase-hud">
-            <span id="chase-status">Status: Ready</span>
-            <div class="chase-meter-wrap" aria-hidden="true">
-              <div class="chase-meter-fill" id="chase-meter"></div>
-            </div>
-            <span id="chase-dist">Gap: 100m</span>
-          </div>
-
-          <canvas id="feluda-canvas"></canvas>
-
-          <div class="chase-footer">
-            <span>Tap or Space to jump &bull; Crate hit = Game Over</span>
-            <button class="mini-btn accent" id="chaseRestartBtn" type="button">Start / Reset Chase</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Actions -->
-      <div class="interactive-actions reveal">
-        <input type="file" id="cameraInput" accept="image/*" capture="user" style="display: none;" />
-        <div class="btn-row">
-          <button class="secret-btn berry" id="flowerBtn" type="button">Leave a Flower</button>
-          <button class="secret-btn photo-main" id="photoBtn" type="button">📷 Leave a photo for him</button>
-          <button class="secret-btn muah" id="muahBtn" type="button">Leave a muahhh</button>
-          <button class="secret-btn" id="revealBtn" type="button">Open P.S.</button>
-        </div>
-
-        <div class="photo-preview-card" id="photoPreviewCard">
-          <img id="photoPreviewImg" alt="Your photo for him" />
-          <p class="photo-preview-caption">Saved for your phone — send it whenever you want.</p>
-          <div class="photo-preview-actions">
-            <button class="mini-btn accent" id="savePhotoBtn" type="button">Save to Phone</button>
-            <button class="mini-btn sage" id="sharePhotoBtn" type="button">Share / Send</button>
-            <button class="mini-btn" id="retakePhotoBtn" type="button">Retake</button>
-          </div>
-        </div>
-
-        <p class="secret-note" id="secretNote">You're still my favorite Wrong.</p>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <span>Made by hand &middot; 2026</span>
-    <button class="mini-btn" id="copyLinkBtn" type="button">Keep this link</button>
-  </footer>
+  </div>
 
   <script>
-    /* 0. Live Big Digital Clock Counter (May 31, 2025, 8:53 PM +06:00) */
-    const startDate = new Date('2025-05-31T20:53:00+06:00');
-    const liveCounterEl = document.getElementById('live-counter');
-    function pad2(n) { return String(n).padStart(2, '0'); }
-    function updateLiveCounter() {
-      const totalSec = Math.max(0, Math.floor((new Date() - startDate) / 1000));
-      const days = Math.floor(totalSec / 86400);
-      const hours = Math.floor((totalSec % 86400) / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
-      liveCounterEl.textContent = `${days}d : ${pad2(hours)}h : ${pad2(mins)}m : ${pad2(secs)}s`;
+    // 1. Live Counter (May 31, 2025 20:53:00+06:00)
+    const START_MS = Date.parse('2025-05-31T20:53:00+06:00');
+    const els = {
+      d: document.getElementById('days'),
+      h: document.getElementById('hours'),
+      m: document.getElementById('minutes'),
+      s: document.getElementById('seconds'),
+    };
+    function updateCounter() {
+      const diff = Math.max(0, Date.now() - START_MS);
+      const totalSec = Math.floor(diff / 1000);
+      els.d.textContent = String(Math.floor(totalSec / 86400));
+      els.h.textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, '0');
+      els.m.textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      els.s.textContent = String(totalSec % 60).padStart(2, '0');
     }
-    updateLiveCounter();
-    setInterval(updateLiveCounter, 1000);
+    updateCounter();
+    setInterval(updateCounter, 1000);
 
-    /* 1. Ambient Weather Canvas */
-    const bgCanvas = document.getElementById('weather-bg');
-    const bgCtx = bgCanvas.getContext('2d');
-    let weatherMode = 'winter';
-    let particles = [];
-    function resizeBg() { bgCanvas.width = window.innerWidth; bgCanvas.height = window.innerHeight; }
-    window.addEventListener('resize', resizeBg);
-    resizeBg();
-    for (let i = 0; i < 48; i++) {
-      particles.push({ x: Math.random() * bgCanvas.width, y: Math.random() * bgCanvas.height, r: Math.random() * 2.8 + 1.2, d: Math.random() * 0.7 + 0.35, drift: Math.random() * 0.6 - 0.3, len: Math.random() * 14 + 10 });
-    }
-    function drawBgWeather() {
-      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-      if (weatherMode === 'winter') {
-        bgCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-        bgCtx.beginPath();
-        for (const p of particles) {
-          bgCtx.moveTo(p.x, p.y); bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          p.y += p.d; p.x += p.drift;
-          if (p.y > bgCanvas.height) { p.y = -6; p.x = Math.random() * bgCanvas.width; }
-        }
-        bgCtx.fill();
-      } else if (weatherMode === 'rain') {
-        bgCtx.strokeStyle = 'rgba(92, 128, 152, 0.32)'; bgCtx.lineWidth = 1.4;
-        bgCtx.beginPath();
-        for (const p of particles) {
-          bgCtx.moveTo(p.x, p.y); bgCtx.lineTo(p.x - 3.5, p.y + p.len);
-          p.y += p.d * 10.5; p.x -= 2.4;
-          if (p.y > bgCanvas.height) { p.y = -20; p.x = Math.random() * (bgCanvas.width + 120); }
-        }
-        bgCtx.stroke();
-      } else {
-        bgCtx.fillStyle = 'rgba(232, 184, 91, 0.25)';
-        bgCtx.beginPath();
-        for (const p of particles) {
-          bgCtx.moveTo(p.x, p.y); bgCtx.arc(p.x, p.y, p.r * 1.15, 0, Math.PI * 2);
-          p.y -= p.d * 0.25; p.x += Math.sin(p.y * 0.02) * 0.4;
-          if (p.y < -10) { p.y = bgCanvas.height + 10; p.x = Math.random() * bgCanvas.width; }
-        }
-        bgCtx.fill();
-      }
-      requestAnimationFrame(drawBgWeather);
-    }
-    drawBgWeather();
-
-    /* 2. Live-Animated Multi-Snowman Sandbox */
-    const smCanvas = document.getElementById('snowman-canvas');
-    const smCtx = smCanvas.getContext('2d');
-    const hatModes = ['witch', 'beanie', 'top', 'none'];
-    const hatLabels = { witch: 'Hat: Witch', beanie: 'Hat: Beanie', top: 'Hat: Top', none: 'Hat: None' };
-    const moodModes = ['cozy', 'wink', 'sleepy'];
-    const moodLabels = { cozy: 'Mood: Cozy', wink: 'Mood: Wink', sleepy: 'Mood: Sleepy' };
-    let hatIndex = 0, moodIndex = 0;
-    let snowmen = [], extraBalls = [], boxSnow = [];
-    let dragging = null, didDrag = false, downPos = null, animTime = 0;
-
-    const weatherTitle = document.getElementById('weather-title');
-    const weatherDesc = document.getElementById('weather-desc');
-    const weatherHint = document.getElementById('weather-hint');
-    const snowmanControlsGroup = document.getElementById('snowman-controls-group');
-    const weatherWinterBtn = document.getElementById('weatherWinterBtn');
-    const weatherRainBtn = document.getElementById('weatherRainBtn');
-    const weatherSummerBtn = document.getElementById('weatherSummerBtn');
-
-    function makeWobble(seed) {
-      return Array.from({ length: 14 }, (_, i) => {
-        const a = i * 1.35 + seed;
-        return 0.95 + 0.06 * Math.sin(a * 2.0) + 0.03 * Math.cos(a * 3.1);
-      });
-    }
-
-    function drawIrregularBall(x, y, r, wobble) {
-      const steps = wobble.length;
-      smCtx.beginPath();
-      for (let i = 0; i <= steps; i++) {
-        const idx = i % steps;
-        const angle = (idx / steps) * Math.PI * 2;
-        const rad = r * wobble[idx];
-        const px = x + Math.cos(angle) * rad;
-        const py = y + Math.sin(angle) * rad * 0.97;
-        if (i === 0) smCtx.moveTo(px, py);
-        else smCtx.lineTo(px, py);
-      }
-      smCtx.closePath();
-      smCtx.fill();
-      smCtx.stroke();
-    }
-
-    function createSnowman(cx, groundY, scale = 1) {
-      return {
-        scale,
-        balls: [
-          { x: cx, y: groundY - 30 * scale, r: 36 * scale, wobble: makeWobble(Math.random() * 10), role: 'base' },
-          { x: cx, y: groundY - 82 * scale, r: 26 * scale, wobble: makeWobble(Math.random() * 10), role: 'mid' },
-          { x: cx, y: groundY - 124 * scale, r: 19 * scale, wobble: makeWobble(Math.random() * 10), role: 'head' }
-        ]
+    // 2. Uncropped Sprite Loader + Dark-Background Keying with Safe Fallback
+    function createSprite(src) {
+      const state = {
+        img: new Image(),
+        cleanCanvas: null,
+        ready: false,
+        failed: false,
       };
-    }
-
-    function initBoxSnow() {
-      boxSnow = Array.from({ length: 34 }, () => ({
-        x: Math.random() * (smCanvas.width || 600),
-        y: Math.random() * (smCanvas.height || 325),
-        r: Math.random() * 2.2 + 1.1,
-        vy: Math.random() * 0.65 + 0.45,
-        sway: Math.random() * Math.PI * 2
-      }));
-    }
-
-    function initSnowman() {
-      const rect = smCanvas.getBoundingClientRect();
-      smCanvas.width = rect.width;
-      smCanvas.height = rect.height;
-      extraBalls = [];
-      snowmen = [createSnowman(smCanvas.width * 0.5, smCanvas.height - 24, 1)];
-      initBoxSnow();
-    }
-
-    function setWeather(nextMode) {
-      weatherMode = nextMode;
-      weatherWinterBtn.classList.toggle('active', nextMode === 'winter');
-      weatherRainBtn.classList.toggle('active', nextMode === 'rain');
-      weatherSummerBtn.classList.toggle('active', nextMode === 'summer');
-      smCanvas.classList.remove('weather-rain', 'weather-summer');
-      if (nextMode === 'winter') {
-        weatherTitle.textContent = 'Scoop, stack & dress them up';
-        weatherDesc.textContent = 'Live animated snowfalls inside the box—drag the slightly irregular snowballs, stamp more snowmen, or tap a face.';
-        weatherHint.textContent = 'Snow always drifting • Tap face for mood';
-        snowmanControlsGroup.style.display = 'flex';
-      } else if (nextMode === 'rain') {
-        smCanvas.classList.add('weather-rain');
-        weatherTitle.textContent = 'Borsha-day jacket check';
-        weatherDesc.textContent = 'They put on cozy hooded raincoats while snow still drifts through the clouds.';
-        weatherHint.textContent = 'Switch back to Winter to roll snowballs';
-        snowmanControlsGroup.style.display = 'none';
-      } else {
-        smCanvas.classList.add('weather-summer');
-        weatherTitle.textContent = 'Heatwave alert';
-        weatherDesc.textContent = 'Too much sun for snowmen, yet a few stray flurries still drift by.';
-        weatherHint.textContent = 'Switch to Winter or Rainy Day';
-        snowmanControlsGroup.style.display = 'none';
-      }
-    }
-
-    weatherWinterBtn.addEventListener('click', () => setWeather('winter'));
-    weatherRainBtn.addEventListener('click', () => setWeather('rain'));
-    weatherSummerBtn.addEventListener('click', () => setWeather('summer'));
-
-    function drawPineTree(x, groundY, scale) {
-      smCtx.save(); smCtx.translate(x, groundY); smCtx.scale(scale, scale);
-      smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2;
-      smCtx.fillStyle = '#7A543E'; smCtx.fillRect(-5, -14, 10, 16); smCtx.strokeRect(-5, -14, 10, 16);
-      smCtx.fillStyle = weatherMode === 'summer' ? '#6B8E5E' : '#7A9B76';
-      [[0, -56, 22, -26], [0, -76, 17, -46]].forEach(([tx, ty, w, by]) => {
-        smCtx.beginPath(); smCtx.moveTo(tx, ty); smCtx.lineTo(-w, by); smCtx.lineTo(w, by); smCtx.closePath();
-        smCtx.fill(); smCtx.stroke();
-      });
-      smCtx.restore();
-    }
-
-    function drawSnowmanScene() {
-      animTime += 0.025;
-      const w = smCanvas.width, h = smCanvas.height;
-      smCtx.clearRect(0, 0, w, h);
-
-      const orbY = 52 + Math.sin(animTime * 0.8) * 4;
-      smCtx.fillStyle = weatherMode === 'summer' ? '#F5A623' : '#FFF7DD';
-      smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2;
-      smCtx.beginPath(); smCtx.arc(w - 58, orbY, weatherMode === 'summer' ? 26 : 22, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
-
-      smCtx.fillStyle = 'rgba(255, 251, 242, 0.72)';
-      const cloudX = ((animTime * 14) % (w + 140)) - 70;
-      smCtx.beginPath(); smCtx.ellipse(cloudX, 42, 34, 11, 0, 0, Math.PI * 2); smCtx.fill();
-
-      drawPineTree(w * 0.12, h - 24, 0.9); drawPineTree(w * 0.88, h - 22, 1.05);
-      smCtx.fillStyle = weatherMode === 'summer' ? '#E9D6A7' : '#FFFDF9';
-      smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.5;
-      smCtx.beginPath(); smCtx.moveTo(-4, h - 26); smCtx.quadraticCurveTo(w * 0.5, h - 46, w + 4, h - 22);
-      smCtx.lineTo(w + 4, h + 4); smCtx.lineTo(-4, h + 4); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
-
-      const cx = w * 0.5;
-      if (weatherMode === 'summer') {
-        smCtx.fillStyle = '#DCEEF5'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.2;
-        smCtx.beginPath(); smCtx.ellipse(cx, h - 24, 72, 13, 0, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
-        smCtx.fillStyle = '#FFFFFF'; smCtx.beginPath(); smCtx.ellipse(cx, h - 40, 46, 18, 0, Math.PI, 0); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
-        smCtx.fillStyle = '#2B231D'; smCtx.beginPath(); smCtx.arc(cx - 12, h - 46, 2.4, 0, Math.PI * 2); smCtx.arc(cx + 10, h - 46, 2.4, 0, Math.PI * 2); smCtx.fill();
-        const bw = 236, bh = 38, bx = cx - bw * 0.5, by = h - 122;
-        smCtx.fillStyle = '#FFFBF2'; smCtx.beginPath(); smCtx.roundRect(bx, by, bw, bh, 12); smCtx.fill(); smCtx.stroke();
-        smCtx.fillStyle = '#2B231D'; smCtx.font = '700 12px Quicksand, sans-serif'; smCtx.textAlign = 'center';
-        smCtx.fillText('pls change the weather im melting', cx, by + 23); smCtx.textAlign = 'left';
-      } else if (weatherMode === 'rain') {
-        snowmen.forEach((sm) => {
-          const base = sm.balls[0], mid = sm.balls[1], head = sm.balls[2];
-          if (!base || !mid || !head) return;
-          smCtx.fillStyle = '#FFFFFF'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.4;
-          drawIrregularBall(base.x, base.y, base.r * 0.92, base.wobble);
-          smCtx.fillStyle = '#E8B85B';
-          smCtx.beginPath(); smCtx.roundRect(mid.x - mid.r * 1.15, mid.y - mid.r * 0.85, mid.r * 2.3, mid.r * 1.9, 14); smCtx.fill(); smCtx.stroke();
-          smCtx.fillStyle = '#E8B85B';
-          smCtx.beginPath(); smCtx.arc(head.x, head.y, head.r * 1.22, Math.PI * 0.95, Math.PI * 2.05); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
-          smCtx.fillStyle = '#FFFFFF';
-          drawIrregularBall(head.x, head.y + 2, head.r * 0.88, head.wobble);
-          smCtx.fillStyle = '#2B231D';
-          smCtx.beginPath(); smCtx.arc(head.x - 5, head.y, 2.3, 0, Math.PI * 2); smCtx.arc(head.x + 5, head.y, 2.3, 0, Math.PI * 2); smCtx.fill();
-        });
-      } else {
-        extraBalls.forEach((b) => {
-          smCtx.fillStyle = '#FFFFFF'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.2;
-          drawIrregularBall(b.x, b.y, b.r, b.wobble);
-        });
-        const hatMode = hatModes[hatIndex], mood = moodModes[moodIndex];
-        snowmen.forEach((sm) => {
-          const base = sm.balls[0], mid = sm.balls[1], head = sm.balls[2];
-          if (mid) {
-            smCtx.strokeStyle = '#5C3D2E'; smCtx.lineWidth = 3.2; smCtx.lineCap = 'round';
-            smCtx.beginPath();
-            smCtx.moveTo(mid.x - mid.r + 3, mid.y); smCtx.lineTo(mid.x - mid.r - 22 * sm.scale, mid.y - 15 * sm.scale);
-            smCtx.moveTo(mid.x + mid.r - 3, mid.y); smCtx.lineTo(mid.x + mid.r + 22 * sm.scale, mid.y - 15 * sm.scale);
-            smCtx.stroke();
-          }
-          [base, mid, head].forEach((b) => {
-            if (!b) return;
-            smCtx.fillStyle = '#FFFFFF'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.4;
-            drawIrregularBall(b.x, b.y, b.r, b.wobble);
-          });
-          if (mid) {
-            smCtx.fillStyle = '#2B231D';
-            [-5, 5].forEach(dy => { smCtx.beginPath(); smCtx.arc(mid.x, mid.y + dy * sm.scale, 2.6 * sm.scale, 0, Math.PI * 2); smCtx.fill(); });
-          }
-          if (head) {
-            smCtx.fillStyle = '#2B231D'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2; smCtx.lineCap = 'round';
-            if (mood === 'cozy') {
-              smCtx.beginPath(); smCtx.arc(head.x - 5.5 * sm.scale, head.y - 3, 2.4, 0, Math.PI * 2); smCtx.arc(head.x + 5.5 * sm.scale, head.y - 3, 2.4, 0, Math.PI * 2); smCtx.fill();
-            } else if (mood === 'wink') {
-              smCtx.beginPath(); smCtx.arc(head.x - 5.5 * sm.scale, head.y - 3, 2.4, 0, Math.PI * 2); smCtx.fill();
-              smCtx.beginPath(); smCtx.arc(head.x + 5.5 * sm.scale, head.y - 2, 3, Math.PI * 1.1, Math.PI * 1.9); smCtx.stroke();
-            } else {
-              smCtx.beginPath(); smCtx.arc(head.x - 5.5 * sm.scale, head.y - 4, 3, 0.15 * Math.PI, 0.85 * Math.PI); smCtx.stroke();
-              smCtx.beginPath(); smCtx.arc(head.x + 5.5 * sm.scale, head.y - 4, 3, 0.15 * Math.PI, 0.85 * Math.PI); smCtx.stroke();
-            }
-            smCtx.fillStyle = '#DF7A38';
-            smCtx.beginPath(); smCtx.moveTo(head.x, head.y - 1); smCtx.lineTo(head.x + 13 * sm.scale, head.y + 2); smCtx.lineTo(head.x, head.y + 5); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
-            if (hatMode === 'witch') {
-              smCtx.fillStyle = '#3C3245';
-              smCtx.beginPath(); smCtx.ellipse(head.x, head.y - head.r + 3, 22 * sm.scale, 5.5, -0.05, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
-              smCtx.beginPath(); smCtx.moveTo(head.x - 13 * sm.scale, head.y - head.r + 2); smCtx.lineTo(head.x + 2, head.y - head.r - 32 * sm.scale); smCtx.lineTo(head.x + 14 * sm.scale, head.y - head.r + 2); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
-            } else if (hatMode === 'beanie') {
-              smCtx.fillStyle = '#C85A4B'; smCtx.beginPath(); smCtx.arc(head.x, head.y - head.r + 5, 16 * sm.scale, Math.PI, 0); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
-            } else if (hatMode === 'top') {
-              smCtx.fillStyle = '#2B231D'; smCtx.beginPath(); smCtx.roundRect(head.x - 12 * sm.scale, head.y - head.r - 19 * sm.scale, 24 * sm.scale, 20 * sm.scale, 3); smCtx.fill(); smCtx.stroke();
+      state.img.crossOrigin = 'anonymous';
+      state.img.onload = () => {
+        const w = state.img.naturalWidth || 1;
+        const h = state.img.naturalHeight || 1;
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const octx = off.getContext('2d');
+        octx.drawImage(state.img, 0, 0, w, h);
+        try {
+          const imgData = octx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i] < 24 && data[i + 1] < 24 && data[i + 2] < 24) {
+              data[i + 3] = 0;
             }
           }
-        });
-      }
-
-      smCtx.fillStyle = weatherMode === 'rain' ? 'rgba(255,255,255,0.65)' : 'rgba(255,255,255,0.92)';
-      smCtx.beginPath();
-      for (const p of boxSnow) {
-        p.y += p.vy;
-        p.x += Math.sin(animTime * 1.4 + p.sway) * 0.45;
-        if (p.y > h - 14) { p.y = -4; p.x = Math.random() * w; }
-        smCtx.moveTo(p.x, p.y); smCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      }
-      smCtx.fill();
-
-      requestAnimationFrame(drawSnowmanScene);
-    }
-
-    function getSmPos(e) {
-      const rect = smCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: clientX - rect.left, y: clientY - rect.top };
-    }
-    const moodCycleBtn = document.getElementById('moodCycleBtn');
-    const hatCycleBtn = document.getElementById('hatCycleBtn');
-    function cycleMood() { moodIndex = (moodIndex + 1) % moodModes.length; moodCycleBtn.textContent = moodLabels[moodModes[moodIndex]]; }
-
-    function onSmStart(e) {
-      if (weatherMode !== 'winter') return;
-      const pos = getSmPos(e); downPos = pos; didDrag = false;
-      for (let s = snowmen.length - 1; s >= 0; s--) {
-        const balls = snowmen[s].balls;
-        for (let i = balls.length - 1; i >= 0; i--) {
-          if (Math.hypot(pos.x - balls[i].x, pos.y - balls[i].y) <= balls[i].r + 10) {
-            dragging = { ball: balls[i], snowman: snowmen[s] };
-            return;
-          }
+          octx.putImageData(imgData, 0, 0);
+          state.cleanCanvas = off;
+        } catch {
+          state.cleanCanvas = null;
         }
-      }
-      for (let i = extraBalls.length - 1; i >= 0; i--) {
-        if (Math.hypot(pos.x - extraBalls[i].x, pos.y - extraBalls[i].y) <= extraBalls[i].r + 10) {
-          dragging = { ball: extraBalls[i], snowman: null };
-          return;
-        }
-      }
-      if (extraBalls.length < 10) {
-        extraBalls.push({ x: pos.x, y: pos.y, r: Math.floor(Math.random() * 12) + 14, wobble: makeWobble(Math.random() * 20) });
-      }
+        state.ready = true;
+      };
+      state.img.onerror = () => {
+        state.failed = true;
+      };
+      state.img.src = src;
+      return state;
     }
 
-    function onSmMove(e) {
-      if (!dragging || weatherMode !== 'winter') return; e.preventDefault();
-      const pos = getSmPos(e);
-      if (downPos && Math.hypot(pos.x - downPos.x, pos.y - downPos.y) > 5) didDrag = true;
-      const b = dragging.ball;
-      b.x = Math.max(b.r, Math.min(smCanvas.width - b.r, pos.x));
-      b.y = Math.max(b.r, Math.min(smCanvas.height - b.r, pos.y));
-    }
-
-    function onSmEnd() {
-      if (dragging && !didDrag && dragging.ball.role === 'head') cycleMood();
-      dragging = null;
-    }
-
-    smCanvas.addEventListener('mousedown', onSmStart); smCanvas.addEventListener('mousemove', onSmMove); window.addEventListener('mouseup', onSmEnd);
-    smCanvas.addEventListener('touchstart', onSmStart, { passive: false }); smCanvas.addEventListener('touchmove', onSmMove, { passive: false }); window.addEventListener('touchend', onSmEnd);
-
-    document.getElementById('addSnowmanBtn').addEventListener('click', () => {
-      if (snowmen.length >= 4) snowmen.shift();
-      const slot = Math.random() * (smCanvas.width - 140) + 70;
-      const sc = 0.78 + Math.random() * 0.24;
-      snowmen.push(createSnowman(slot, smCanvas.height - 24, sc));
-    });
-
-    document.getElementById('saveSnowBtn').addEventListener('click', () => {
-      const link = document.createElement('a');
-      link.download = 'our-snowman.png';
-      link.href = smCanvas.toDataURL('image/png');
-      link.click();
-    });
-
-    moodCycleBtn.addEventListener('click', cycleMood);
-    hatCycleBtn.addEventListener('click', () => { hatIndex = (hatIndex + 1) % hatModes.length; hatCycleBtn.textContent = hatLabels[hatModes[hatIndex]]; });
-    document.getElementById('resetSnowBtn').addEventListener('click', () => { hatIndex = 0; moodIndex = 0; hatCycleBtn.textContent = hatLabels[hatModes[0]]; moodCycleBtn.textContent = moodLabels[moodModes[0]]; initSnowman(); });
-
-    /* 3. Envelope */
-    const envelope = document.getElementById('envelope'), sealBtn = document.getElementById('sealBtn'), ringFill = document.getElementById('ringFill');
-    const letterBody = document.getElementById('letter-body'), envPrompt = document.getElementById('envelope-prompt');
-    let holdTimer = null, holdStart = 0, isOpen = false;
-    const HOLD_MS = 600, CIRCUMFERENCE = 258;
-    function updateRing() {
-      const p = Math.min(1, (Date.now() - holdStart) / HOLD_MS);
-      ringFill.style.strokeDashoffset = CIRCUMFERENCE * (1 - p);
-      if (p >= 1) {
-        clearInterval(holdTimer); holdTimer = null; isOpen = !isOpen;
-        letterBody.style.display = isOpen ? 'block' : 'none'; envelope.classList.toggle('opened', isOpen);
-        envPrompt.textContent = isOpen ? 'Press & hold to fold back' : 'Press & hold the seal to open';
-        ringFill.style.strokeDashoffset = isOpen ? 0 : CIRCUMFERENCE;
-      }
-    }
-    function startHold(e) { if (e.cancelable) e.preventDefault(); holdStart = Date.now(); clearInterval(holdTimer); holdTimer = setInterval(updateRing, 16); }
-    function cancelHold() { if (holdTimer) { clearInterval(holdTimer); holdTimer = null; ringFill.style.strokeDashoffset = isOpen ? 0 : CIRCUMFERENCE; } }
-    sealBtn.addEventListener('mousedown', startHold); sealBtn.addEventListener('touchstart', startHold, { passive: false });
-    window.addEventListener('mouseup', cancelHold); window.addEventListener('touchend', cancelHold); sealBtn.addEventListener('mouseleave', cancelHold);
-
-    /* 4. Polaroids */
-    document.querySelectorAll('.flip-card').forEach(card => card.addEventListener('click', () => card.classList.toggle('flipped')));
-
-    /* 5. Feluda Single-Lane Dino-Style Chase (PNG Crop + Black-Key Hook) */
-    const CATCH_MESSAGE = 'Case closed — replace this line with your own catch text.';
-    const feludaSprite = new Image();
-    feludaSprite.crossOrigin = 'anonymous';
-    feludaSprite.src = 'feluda.png';
-    let feludaSpriteReady = false;
-    let feludaCleanCanvas = null;
-
-    feludaSprite.onload = () => {
-      const srcX = 0;
-      const srcY = Math.floor(feludaSprite.naturalHeight * 0.18);
-      const srcW = feludaSprite.naturalWidth;
-      const srcH = Math.max(1, feludaSprite.naturalHeight - srcY);
-
-      const off = document.createElement('canvas');
-      off.width = srcW;
-      off.height = srcH;
-      const octx = off.getContext('2d');
-      octx.drawImage(feludaSprite, srcX, srcY, srcW, srcH, 0, 0, srcW, srcH);
-
-      try {
-        const imgData = octx.getImageData(0, 0, srcW, srcH);
-        const d = imgData.data;
-        for (let i = 0; i < d.length; i += 4) {
-          if (d[i] < 24 && d[i + 1] < 24 && d[i + 2] < 24) {
-            d[i + 3] = 0;
-          }
-        }
-        octx.putImageData(imgData, 0, 0);
-      } catch {
-        // Fallback to raw cropped image if canvas pixel read is restricted
-      }
-
-      feludaCleanCanvas = off;
-      feludaSpriteReady = true;
+    const sprites = {
+      feluda: createSprite('feluda.png'),
+      ditto: createSprite('ditto.png'),
+      wrong: createSprite('wrong.png'),
     };
 
-    const fc = document.getElementById('feluda-canvas');
-    const fctx = fc.getContext('2d');
-    const chaseStatusEl = document.getElementById('chase-status');
-    const chaseMeterEl = document.getElementById('chase-meter');
-    const chaseDistEl = document.getElementById('chase-dist');
-    const chaseRestartBtn = document.getElementById('chaseRestartBtn');
-    const chaseAudioBtn = document.getElementById('chaseAudioBtn');
+    function drawUncroppedSprite(ctx, sprite, centerX, bottomY, maxHeight, fallbackColor, label, bobOffset) {
+      const yBottom = bottomY + bobOffset;
+      if (sprite.ready) {
+        const source = sprite.cleanCanvas || sprite.img;
+        const natW = sprite.img.naturalWidth || 1;
+        const natH = sprite.img.naturalHeight || 1;
+        const aspect = natW / natH;
+        const drawH = maxHeight;
+        const drawW = Math.min(120, Math.max(36, drawH * aspect));
+        ctx.drawImage(source, 0, 0, natW, natH, centerX - drawW / 2, yBottom - drawH, drawW, drawH);
+      } else {
+        ctx.fillStyle = fallbackColor;
+        ctx.fillRect(centerX - 18, yBottom - 54, 36, 54);
+      }
 
-    let chaseState = 'idle', gapMeters = 100, feludaY = 0, feludaVy = 0, onGround = true, runTick = 0;
-    let crates = [], spawnTimer = 42, lastFrame = 0;
-    let audioEnabled = true, audioCtx = null, bgmTimer = null, bgmStep = 0;
-    const feludaMotif = [293.66, 440.00, 392.00, 349.23, 293.66, 466.16, 440.00, 392.00];
-
-    function startFeludaBgm() {
-      if (!audioEnabled) return;
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        if (bgmTimer) return;
-        bgmTimer = setInterval(() => {
-          if (chaseState !== 'playing' || !audioEnabled || !audioCtx) return;
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(feludaMotif[bgmStep % feludaMotif.length], now);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(0.06, now + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
-          osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.26);
-          bgmStep++;
-        }, 210);
-      } catch {}
+      ctx.font = '600 11px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(246, 242, 235, 0.85)';
+      ctx.fillText(label, centerX, yBottom + 14);
     }
 
-    function stopFeludaBgm() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+    // 3. Feluda Chasing Both Ditto & Wrong
+    const canvas = document.getElementById('chaseCanvas');
+    const ctx = canvas.getContext('2d');
+    const statusPill = document.getElementById('statusPill');
+    const scorePill = document.getElementById('scorePill');
 
-    chaseAudioBtn.addEventListener('click', () => {
-      audioEnabled = !audioEnabled;
-      chaseAudioBtn.textContent = audioEnabled ? 'Theme: On' : 'Theme: Muted';
-      if (audioEnabled && chaseState === 'playing') startFeludaBgm(); else stopFeludaBgm();
-    });
+    const GROUND_Y = 224;
+    let bestScore = Number(localStorage.getItem('witch_chase_best') || 0);
 
-    function resizeFeluda() {
-      const rect = fc.getBoundingClientRect();
-      fc.width = rect.width; fc.height = rect.height;
-      if (onGround) feludaY = fc.height * 0.78;
+    const game = {
+      score: 0,
+      speed: 4.6,
+      gameOver: false,
+      tick: 0,
+      runnersY: 0,
+      runnersVy: 0,
+      obstacles: [],
+      spawnTimer: 45,
+    };
+
+    function resetGame() {
+      game.score = 0;
+      game.speed = 4.6;
+      game.gameOver = false;
+      game.tick = 0;
+      game.runnersY = 0;
+      game.runnersVy = 0;
+      game.obstacles = [];
+      game.spawnTimer = 42;
+      statusPill.textContent = 'Status: Feluda chasing Ditto & Wrong';
+      scorePill.textContent = `Score: 0 · Best: ${bestScore}`;
     }
 
-    function resetChase(autoStart = false) {
-      resizeFeluda(); gapMeters = 100; feludaY = fc.height * 0.78; feludaVy = 0; onGround = true;
-      crates = []; spawnTimer = 42; bgmStep = 0;
-      chaseState = autoStart ? 'playing' : 'idle';
-      chaseStatusEl.textContent = autoStart ? 'Status: Chasing!' : 'Status: Ready';
-      chaseMeterEl.style.width = '0%'; chaseDistEl.textContent = 'Gap: 100m';
-      if (autoStart) startFeludaBgm(); else stopFeludaBgm();
-    }
-
-    function hopFeluda() {
-      if (chaseState === 'idle' || chaseState === 'caught' || chaseState === 'gameover') resetChase(true);
-      if (onGround) { feludaVy = -10.2; onGround = false; }
-    }
-
-    function drawRunner(x, y, isFeluda, frameFlag) {
-      if (isFeluda && feludaSpriteReady && feludaCleanCanvas) {
-        const drawH = 74;
-        const ratio = feludaCleanCanvas.width / feludaCleanCanvas.height;
-        const drawW = drawH * ratio;
-        const bob = onGround ? (frameFlag ? -2.5 : 0) : -4;
-        fctx.save();
-        fctx.fillStyle = 'rgba(43, 35, 29, 0.16)';
-        fctx.beginPath();
-        fctx.ellipse(x, y + 2, drawW * 0.36, 4.5, 0, 0, Math.PI * 2);
-        fctx.fill();
-        fctx.drawImage(feludaCleanCanvas, x - drawW / 2, y - drawH + 3 + bob, drawW, drawH);
-        fctx.restore();
+    function hopRunners() {
+      if (game.gameOver) {
+        resetGame();
         return;
       }
-      fctx.save(); fctx.translate(x, y); fctx.strokeStyle = '#2B231D'; fctx.lineWidth = 2.2; fctx.lineCap = 'round';
-      const legA = !onGround ? -6 : (frameFlag ? -8 : 6);
-      const legB = !onGround ? 6 : (frameFlag ? 6 : -8);
-      fctx.beginPath(); fctx.moveTo(-3, -13); fctx.lineTo(-3 + legA, 0); fctx.moveTo(3, -13); fctx.lineTo(3 + legB, 0); fctx.stroke();
-      fctx.fillStyle = isFeluda ? '#E8B85B' : '#C85A4B';
-      fctx.beginPath(); fctx.roundRect(-10, -31, 20, 19, 5); fctx.fill(); fctx.stroke();
-      fctx.fillStyle = '#FFF3DC'; fctx.beginPath(); fctx.arc(1, -40, 8.5, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
-      if (isFeluda) {
-        fctx.fillStyle = '#2B231D'; fctx.beginPath(); fctx.arc(0, -46, 8, Math.PI, 0); fctx.fill(); fctx.strokeRect(4, -42, 6, 4.5);
-      } else {
-        fctx.fillStyle = '#3C3245'; fctx.beginPath(); fctx.ellipse(1, -48, 11, 3.6, 0, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+      if (game.runnersY === 0) {
+        game.runnersVy = -12.4;
       }
-      fctx.restore();
     }
 
-    function loopChase(ts) {
-      const dt = lastFrame ? Math.min(2, (ts - lastFrame) / 16.67) : 1;
-      lastFrame = ts;
-      const w = fc.width, h = fc.height, groundY = h * 0.78;
-      fctx.clearRect(0, 0, w, h);
-      fctx.strokeStyle = '#2B231D'; fctx.lineWidth = 2.5;
-      fctx.beginPath(); fctx.moveTo(0, groundY); fctx.lineTo(w, groundY); fctx.stroke();
-
-      if (chaseState === 'playing') {
-        runTick += 0.24 * dt;
-        gapMeters = Math.max(0, gapMeters - 0.22 * dt);
-        if (!onGround) { feludaVy += 0.58 * dt; feludaY += feludaVy * dt; if (feludaY >= groundY) { feludaY = groundY; feludaVy = 0; onGround = true; } }
-        spawnTimer -= dt;
-        if (spawnTimer <= 0) { crates.push({ x: w + 20, w: 20, h: 22 }); spawnTimer = 56 + Math.random() * 44; }
-        const feludaX = Math.min(w * 0.56, 70 + (100 - gapMeters) * (w * 0.0036));
-        for (let i = crates.length - 1; i >= 0; i--) {
-          const c = crates[i]; c.x -= 5.8 * dt;
-          if (c.x < feludaX + 12 && c.x + c.w > feludaX - 12 && feludaY > groundY - c.h) {
-            chaseState = 'gameover';
-            chaseStatusEl.textContent = 'Status: Game Over!';
-            stopFeludaBgm();
-            break;
-          }
-          if (c.x < -30) crates.splice(i, 1);
-        }
-        chaseMeterEl.style.width = `${100 - gapMeters}%`;
-        chaseDistEl.textContent = `Gap: ${Math.ceil(gapMeters)}m`;
-        if (chaseState === 'playing' && gapMeters <= 0) {
-          chaseState = 'caught';
-          chaseStatusEl.textContent = 'Status: Case Closed!';
-          stopFeludaBgm();
-        }
-      }
-
-      crates.forEach(c => { fctx.fillStyle = '#C69C6D'; fctx.strokeStyle = '#2B231D'; fctx.lineWidth = 2; fctx.fillRect(c.x, groundY - c.h, c.w, c.h); fctx.strokeRect(c.x, groundY - c.h, c.w, c.h); });
-      const frameFlag = Math.floor(runTick) % 2 === 0;
-      const feludaX = chaseState === 'caught' ? w * 0.62 : Math.min(w * 0.56, 70 + (100 - gapMeters) * (w * 0.0036));
-      const suspectX = chaseState === 'caught' ? w * 0.72 : Math.min(w - 44, feludaX + 46 + gapMeters * 1.15);
-      drawRunner(suspectX, groundY, false, !frameFlag);
-      drawRunner(feludaX, feludaY, true, frameFlag);
-
-      if (chaseState === 'idle') {
-        fctx.fillStyle = '#2B231D'; fctx.font = '700 13px Quicksand, sans-serif';
-        fctx.fillText('Tap lane or press Space to hop crates', 16, 28);
-      } else if (chaseState === 'gameover') {
-        fctx.fillStyle = '#2B231D'; fctx.font = '700 15px Fraunces, serif';
-        fctx.fillText('Game Over — hit a crate! Tap to try again.', 16, 30);
-      } else if (chaseState === 'caught') {
-        fctx.fillStyle = '#C85A4B'; fctx.font = '700 15px Fraunces, serif';
-        fctx.fillText(CATCH_MESSAGE, 16, 30);
-      }
-      requestAnimationFrame(loopChase);
-    }
-
-    fc.addEventListener('pointerdown', hopFeluda);
-    chaseRestartBtn.addEventListener('click', () => resetChase(true));
-    document.addEventListener('keydown', (e) => {
+    document.getElementById('jumpBtn').addEventListener('click', hopRunners);
+    document.getElementById('restartBtn').addEventListener('click', resetGame);
+    canvas.addEventListener('pointerdown', hopRunners);
+    window.addEventListener('keydown', (e) => {
       if (e.code === 'Space' || e.code === 'ArrowUp') {
-        const rect = fc.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0 && document.activeElement?.tagName !== 'BUTTON') {
-          e.preventDefault(); hopFeluda();
+        if (document.activeElement !== document.getElementById('restartBtn')) {
+          e.preventDefault();
+          hopRunners();
         }
       }
     });
 
-    /* 6. Flowers, Leave a Photo for Him, Muahhh Burst, P.S., Copy Link, Sparkles, Reveal */
-    let flowerCount = 0;
-    const flowerEmojis = ['🌸', '🌷', '🌼', '🌹', '🤍'];
-    const flowerBtn = document.getElementById('flowerBtn');
-    const flowerCounter = document.getElementById('flower-counter');
-    if (flowerBtn) {
-      flowerBtn.addEventListener('click', () => {
-        flowerCount += 1;
-        if (flowerCounter) flowerCounter.textContent = `${flowerCount} Flower${flowerCount > 1 ? 's' : ''}`;
-        for (let i = 0; i < 6; i++) {
-          const el = document.createElement('div');
-          el.className = 'dropped-flower';
-          el.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
-          el.style.left = `${Math.random() * 88 + 2}vw`;
-          el.style.animationDuration = `${Math.random() * 1.4 + 2.4}s`;
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 4200);
+    function stepGame() {
+      game.tick += 1;
+
+      if (!game.gameOver) {
+        game.speed = Math.min(9.5, 4.6 + game.score * 0.015);
+        game.runnersVy += 0.68;
+        game.runnersY += game.runnersVy;
+        if (game.runnersY >= 0) {
+          game.runnersY = 0;
+          game.runnersVy = 0;
         }
-      });
+
+        game.spawnTimer -= 1;
+        if (game.spawnTimer <= 0) {
+          const h = 24 + Math.floor(Math.random() * 18);
+          game.obstacles.push({ x: canvas.width + 24, w: 26, h });
+          game.spawnTimer = Math.floor(72 + Math.random() * 58);
+        }
+
+        // Ditto & Wrong sit ahead with a clean gap between them
+        const dittoX = 435;
+        const wrongX = 565;
+        const runnerTop = GROUND_Y + game.runnersY - 46;
+        const runnerBottom = GROUND_Y + game.runnersY;
+
+        for (const obs of game.obstacles) {
+          obs.x -= game.speed;
+          const hitDitto = dittoX + 14 > obs.x && dittoX - 14 < obs.x + obs.w && runnerBottom > GROUND_Y - obs.h + 6;
+          const hitWrong = wrongX + 14 > obs.x && wrongX - 14 < obs.x + obs.w && runnerBottom > GROUND_Y - obs.h + 6;
+          if ((hitDitto || hitWrong) && runnerTop < GROUND_Y) {
+            game.gameOver = true;
+            bestScore = Math.max(bestScore, Math.floor(game.score));
+            localStorage.setItem('witch_chase_best', String(bestScore));
+            statusPill.textContent = 'Status: Caught! Tap or Restart to run again';
+          }
+        }
+
+        game.obstacles = game.obstacles.filter((o) => o.x + o.w > -40);
+        game.score += 0.25;
+        const currentScore = Math.floor(game.score);
+        if (currentScore > bestScore) bestScore = currentScore;
+        scorePill.textContent = `Score: ${currentScore} · Best: ${bestScore}`;
+      }
+
+      // Render scene
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Lane ground
+      ctx.fillStyle = '#1b1726';
+      ctx.fillRect(0, GROUND_Y, canvas.width, canvas.height - GROUND_Y);
+      ctx.strokeStyle = 'rgba(242, 184, 128, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, GROUND_Y);
+      ctx.lineTo(canvas.width, GROUND_Y);
+      ctx.stroke();
+
+      // Crates
+      for (const obs of game.obstacles) {
+        ctx.fillStyle = '#c97a4b';
+        ctx.fillRect(obs.x, GROUND_Y - obs.h, obs.w, obs.h);
+        ctx.strokeStyle = '#ffd8b5';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(obs.x + 2, GROUND_Y - obs.h + 2, obs.w - 4, obs.h - 4);
+      }
+
+      const feludaBob = Math.sin(game.tick * 0.24) * 4;
+      const dittoBob = game.runnersY + Math.sin(game.tick * 0.28 + 1.1) * 3;
+      const wrongBob = game.runnersY + Math.sin(game.tick * 0.28 + 2.4) * 3;
+
+      // Feluda chasing behind, with a clear horizontal gap between Ditto and Wrong
+      drawUncroppedSprite(ctx, sprites.feluda, 145, GROUND_Y, 132, '#e06d7b', 'FELUDA', feludaBob);
+      drawUncroppedSprite(ctx, sprites.ditto, 435, GROUND_Y, 118, '#7cc6fe', 'DITTO', dittoBob);
+      drawUncroppedSprite(ctx, sprites.wrong, 575, GROUND_Y, 118, '#f2b880', 'WRONG', wrongBob);
+
+      if (game.gameOver) {
+        ctx.fillStyle = 'rgba(12, 11, 16, 0.65)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#f6f2eb';
+        ctx.font = '700 24px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Feluda caught up! Tap to run again.', canvas.width / 2, canvas.height / 2);
+      }
+
+      requestAnimationFrame(stepGame);
     }
 
-    const cameraInput = document.getElementById('cameraInput');
-    const photoBtn = document.getElementById('photoBtn');
-    const photoPreviewCard = document.getElementById('photoPreviewCard');
-    const photoPreviewImg = document.getElementById('photoPreviewImg');
-    const savePhotoBtn = document.getElementById('savePhotoBtn');
-    const sharePhotoBtn = document.getElementById('sharePhotoBtn');
-    const retakePhotoBtn = document.getElementById('retakePhotoBtn');
-    let lastPhotoFile = null;
-    let lastPhotoUrl = null;
+    resetGame();
+    requestAnimationFrame(stepGame);
 
-    if (photoBtn && cameraInput) {
-      photoBtn.addEventListener('click', () => cameraInput.click());
-      retakePhotoBtn.addEventListener('click', () => cameraInput.click());
-      cameraInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        lastPhotoFile = file;
-        if (lastPhotoUrl) URL.revokeObjectURL(lastPhotoUrl);
-        lastPhotoUrl = URL.createObjectURL(file);
-        photoPreviewImg.src = lastPhotoUrl;
-        photoPreviewCard.style.display = 'block';
-      });
-      savePhotoBtn.addEventListener('click', () => {
-        if (!lastPhotoUrl) return;
-        const a = document.createElement('a');
-        a.href = lastPhotoUrl;
-        a.download = `for-him-${Date.now()}.jpg`;
-        a.click();
-      });
-      sharePhotoBtn.addEventListener('click', async () => {
-        if (!lastPhotoFile) return;
-        if (navigator.canShare && navigator.canShare({ files: [lastPhotoFile] })) {
-          try {
-            await navigator.share({ files: [lastPhotoFile], title: 'A photo for you' });
-          } catch {}
-        } else {
-          savePhotoBtn.click();
-        }
-      });
-    }
+    // 4. Polaroid Front-Camera Flow
+    const photoInput = document.getElementById('photoInput');
+    const openCameraBtn = document.getElementById('openCameraBtn');
+    const polaroidModal = document.getElementById('polaroidModal');
+    const polaroidImg = document.getElementById('polaroidImg');
+    const savePolaroidLink = document.getElementById('savePolaroidLink');
+    const sharePolaroidBtn = document.getElementById('sharePolaroidBtn');
+    const retakePolaroidBtn = document.getElementById('retakePolaroidBtn');
+    const closePolaroidBtn = document.getElementById('closePolaroidBtn');
 
-    const muahBtn = document.getElementById('muahBtn');
-    if (muahBtn) {
-      muahBtn.addEventListener('click', () => {
-        const rect = muahBtn.getBoundingClientRect();
-        for (let i = 0; i < 10; i++) {
-          const el = document.createElement('div');
-          el.className = 'muah-popup';
-          el.textContent = '💋';
-          const spreadX = (Math.random() - 0.5) * 190;
-          const spreadY = (Math.random() - 0.5) * 70;
-          el.style.left = `${Math.max(24, Math.min(window.innerWidth - 24, rect.left + rect.width * 0.5 + spreadX))}px`;
-          el.style.top = `${Math.max(40, rect.top + spreadY)}px`;
-          el.style.animationDuration = `${2.2 + Math.random() * 1.1}s`;
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 3400);
-        }
-      });
-    }
+    let latestBlob = null;
 
-    const btn = document.getElementById('revealBtn'), note = document.getElementById('secretNote');
-    btn.addEventListener('click', () => { const open = note.style.display === 'block'; note.style.display = open ? 'none' : 'block'; btn.textContent = open ? 'Open P.S.' : 'Close P.S.'; });
-    const copyLinkBtn = document.getElementById('copyLinkBtn');
-    copyLinkBtn.addEventListener('click', async () => {
-      const url = 'https://ditto-etc956.github.io/wrongmylove/';
-      try { await navigator.clipboard.writeText(url); copyLinkBtn.textContent = 'Copied!'; } catch { copyLinkBtn.textContent = url; }
-      setTimeout(() => { copyLinkBtn.textContent = 'Keep this link'; }, 2000);
+    openCameraBtn.addEventListener('click', () => photoInput.click());
+    retakePolaroidBtn.addEventListener('click', () => photoInput.click());
+    closePolaroidBtn.addEventListener('click', () => polaroidModal.classList.remove('open'));
+
+    photoInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const bitmap = await createImageBitmap(file);
+      const out = document.createElement('canvas');
+      out.width = 800;
+      out.height = 1000;
+      const octx = out.getContext('2d');
+      octx.fillStyle = '#fbf8f1';
+      octx.fillRect(0, 0, out.width, out.height);
+
+      const frameX = 48, frameY = 48, frameW = 704, frameH = 780;
+      const scale = Math.max(frameW / bitmap.width, frameH / bitmap.height);
+      const drawW = bitmap.width * scale;
+      const drawH = bitmap.height * scale;
+      const drawX = frameX + (frameW - drawW) / 2;
+      const drawY = frameY + (frameH - drawH) / 2;
+
+      octx.save();
+      octx.beginPath();
+      octx.rect(frameX, frameY, frameW, frameH);
+      octx.clip();
+      octx.drawImage(bitmap, drawX, drawY, drawW, drawH);
+      octx.restore();
+
+      octx.fillStyle = '#1b181f';
+      octx.font = '700 28px system-ui, sans-serif';
+      octx.textAlign = 'center';
+      octx.fillText('FOR MY WITCH', out.width / 2, 905);
+
+      const dataUrl = out.toDataURL('image/jpeg', 0.92);
+      polaroidImg.src = dataUrl;
+      savePolaroidLink.href = dataUrl;
+      latestBlob = await new Promise((resolve) => out.toBlob(resolve, 'image/jpeg', 0.92));
+      polaroidModal.classList.add('open');
+      photoInput.value = '';
     });
-    const sparkles = ['✦', '✧', '⋆'];
-    document.addEventListener('click', (e) => {
-      if (e.target.closest('button, a, canvas, input, textarea, .seal-btn-wrap')) return;
-      const el = document.createElement('span');
-      el.className = 'tap-sparkle'; el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
-      el.style.left = `${e.clientX}px`; el.style.top = `${e.clientY}px`;
-      document.body.appendChild(el); setTimeout(() => el.remove(), 650);
-    });
-    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    window.addEventListener('load', () => { initSnowman(); requestAnimationFrame(drawSnowmanScene); resetChase(false); requestAnimationFrame(loopChase); });
-    window.addEventListener('resize', () => { initSnowman(); resizeFeluda(); });
+    sharePolaroidBtn.addEventListener('click', async () => {
+      if (!latestBlob || !navigator.share) return;
+      const file = new File([latestBlob], 'for-my-witch-polaroid.jpg', { type: 'image/jpeg' });
+      try {
+        await navigator.share({ title: 'For My Witch', files: [file] });
+      } catch {
+        // User cancelled share sheet
+      }
+    });
   </script>
-
 </body>
 </html>
