@@ -393,13 +393,13 @@
 
     #feluda-canvas {
       width: 100%;
-      height: 215px;
+      height: 245px;
       display: block;
       cursor: pointer;
       touch-action: manipulation;
       border: 2.5px solid var(--ink);
       border-radius: 16px;
-      background: linear-gradient(180deg, #E6DEC8 0%, #F7F0E2 78%, #E5D7BF 78%, #D7C5A8 100%);
+      background: linear-gradient(180deg, #1F242D 0%, #2E3440 76%, #3B3632 76%, #26221F 100%);
     }
 
     .chase-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--ink-muted); }
@@ -1141,7 +1141,7 @@
     /* 5. Feluda Single-Lane Dino-Style Chase (feluda.png, ditto.png, wrong.png) */
     const CATCH_MESSAGE = 'Case closed — Feluda caught both Ditto & Wrong!';
 
-    function loadKeyedSprite(src, cropTopRatio = 0.18) {
+    function loadKeyedSprite(src, cropTopRatio = 0) {
       const sprite = { img: new Image(), cleanCanvas: null, ready: false };
       sprite.img.crossOrigin = 'anonymous';
       sprite.img.onload = () => {
@@ -1160,8 +1160,11 @@
           const imgData = octx.getImageData(0, 0, srcW, srcH);
           const d = imgData.data;
           for (let i = 0; i < d.length; i += 4) {
-            if (d[i] < 24 && d[i + 1] < 24 && d[i + 2] < 24) {
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            if (r < 20 && g < 20 && b < 20) {
               d[i + 3] = 0;
+            } else if (r < 36 && g < 36 && b < 36) {
+              d[i + 3] = Math.round(d[i + 3] * 0.35);
             }
           }
           octx.putImageData(imgData, 0, 0);
@@ -1177,7 +1180,7 @@
     }
 
     const sprites = {
-      feluda: loadKeyedSprite('feluda.png', 0.18),
+      feluda: loadKeyedSprite('feluda.png', 0.24),
       ditto: loadKeyedSprite('ditto.png', 0),
       wrong: loadKeyedSprite('wrong.png', 0)
     };
@@ -1231,7 +1234,7 @@
     function resizeFeluda() {
       const rect = fc.getBoundingClientRect();
       fc.width = rect.width; fc.height = rect.height;
-      const g = fc.height * 0.79;
+      const g = fc.height * 0.76;
       if (feludaOnGround) feludaY = g;
       if (dittoOnGround) dittoY = g;
       if (wrongOnGround) wrongY = g;
@@ -1239,7 +1242,7 @@
 
     function resetChase(autoStart = false) {
       resizeFeluda();
-      const g = fc.height * 0.79;
+      const g = fc.height * 0.76;
       gapMeters = 100;
       feludaY = g; feludaVy = 0; feludaOnGround = true;
       dittoY = g; dittoVy = 0; dittoOnGround = true;
@@ -1253,26 +1256,27 @@
 
     function hopFeluda() {
       if (chaseState === 'idle' || chaseState === 'caught' || chaseState === 'gameover') resetChase(true);
-      if (feludaOnGround) { feludaVy = -10.4; feludaOnGround = false; }
+      if (feludaOnGround) { feludaVy = -8.6; feludaOnGround = false; }
     }
 
     function drawRunner(x, y, role, frameFlag, isGrounded) {
       const sp = sprites[role];
       if (sp && sp.ready && sp.cleanCanvas) {
-        const drawH = role === 'feluda' ? 68 : 62;
+        const drawH = role === 'feluda' ? 86 : 74;
         const ratio = sp.cleanCanvas.width / sp.cleanCanvas.height;
-        const drawW = Math.min(62, Math.max(24, drawH * ratio));
-        const bob = isGrounded ? (frameFlag ? -2.2 : 0) : -3.5;
+        const drawW = Math.min(82, Math.max(30, drawH * ratio));
+        const bob = isGrounded ? (frameFlag ? -2.2 : 0) : -3;
+        const topY = Math.max(36, y - drawH + 3 + bob);
         fctx.save();
-        fctx.fillStyle = 'rgba(43, 35, 29, 0.16)';
+        fctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
         fctx.beginPath();
-        fctx.ellipse(x, y + 2, drawW * 0.34, 4, 0, 0, Math.PI * 2);
+        fctx.ellipse(x, y + 3, drawW * 0.34, 4.5, 0, 0, Math.PI * 2);
         fctx.fill();
-        fctx.drawImage(sp.cleanCanvas, x - drawW / 2, y - drawH + 3 + bob, drawW, drawH);
+        fctx.drawImage(sp.cleanCanvas, x - drawW / 2, topY, drawW, drawH);
         fctx.restore();
         return;
       }
-      fctx.save(); fctx.translate(x, y); fctx.strokeStyle = '#2B231D'; fctx.lineWidth = 2.2; fctx.lineCap = 'round';
+      fctx.save(); fctx.translate(x, y); fctx.strokeStyle = '#FFFBF2'; fctx.lineWidth = 2.2; fctx.lineCap = 'round';
       const legA = !isGrounded ? -6 : (frameFlag ? -8 : 6);
       const legB = !isGrounded ? 6 : (frameFlag ? 6 : -8);
       fctx.beginPath(); fctx.moveTo(-3, -13); fctx.lineTo(-3 + legA, 0); fctx.moveTo(3, -13); fctx.lineTo(3 + legB, 0); fctx.stroke();
@@ -1284,7 +1288,7 @@
 
     function stepRunnerPhysics(runner, groundY, dt) {
       if (!runner.onGround) {
-        runner.vy += 0.58 * dt;
+        runner.vy += 0.56 * dt;
         runner.y += runner.vy * dt;
         if (runner.y >= groundY) {
           runner.y = groundY;
@@ -1297,17 +1301,17 @@
     function loopChase(ts) {
       const dt = lastFrame ? Math.min(2, (ts - lastFrame) / 16.67) : 1;
       lastFrame = ts;
-      const w = fc.width, h = fc.height, groundY = h * 0.79;
+      const w = fc.width, h = fc.height, groundY = h * 0.76;
       fctx.clearRect(0, 0, w, h);
-      fctx.strokeStyle = '#2B231D'; fctx.lineWidth = 2.5;
+      fctx.strokeStyle = '#E8B85B'; fctx.lineWidth = 2.5;
       fctx.beginPath(); fctx.moveTo(0, groundY); fctx.lineTo(w, groundY); fctx.stroke();
 
       const feludaX = chaseState === 'caught'
-        ? Math.max(44, w * 0.44)
-        : Math.min(w * 0.42, 54 + (100 - gapMeters) * (w * 0.0024));
-      const span = Math.max(85, (w - 36) - (feludaX + 54));
-      const wrongX = chaseState === 'caught' ? feludaX + 34 : feludaX + 38 + (gapMeters / 100) * (span * 0.62);
-      const dittoX = chaseState === 'caught' ? feludaX + 64 : feludaX + 70 + (gapMeters / 100) * span;
+        ? Math.max(48, w * 0.44)
+        : Math.min(w * 0.42, 58 + (100 - gapMeters) * (w * 0.0024));
+      const span = Math.max(85, (w - 40) - (feludaX + 58));
+      const wrongX = chaseState === 'caught' ? feludaX + 36 : feludaX + 40 + (gapMeters / 100) * (span * 0.62);
+      const dittoX = chaseState === 'caught' ? feludaX + 68 : feludaX + 74 + (gapMeters / 100) * span;
 
       if (chaseState === 'playing') {
         runTick += 0.24 * dt;
@@ -1319,15 +1323,14 @@
           spawnTimer = 60 + Math.random() * 44;
         }
 
-        // Auto-hop Ditto and Wrong when approaching a crate
         for (const c of crates) {
           const distWrong = c.x - wrongX;
           if (wrongOnGround && distWrong > 0 && distWrong < 46) {
-            wrongVy = -10.0; wrongOnGround = false;
+            wrongVy = -8.4; wrongOnGround = false;
           }
           const distDitto = c.x - dittoX;
           if (dittoOnGround && distDitto > 0 && distDitto < 46) {
-            dittoVy = -10.2; dittoOnGround = false;
+            dittoVy = -8.6; dittoOnGround = false;
           }
         }
 
@@ -1362,7 +1365,7 @@
       }
 
       crates.forEach(c => {
-        fctx.fillStyle = '#C69C6D'; fctx.strokeStyle = '#2B231D'; fctx.lineWidth = 2;
+        fctx.fillStyle = '#C69C6D'; fctx.strokeStyle = '#FFFBF2'; fctx.lineWidth = 1.8;
         fctx.fillRect(c.x, groundY - c.h, c.w, c.h); fctx.strokeRect(c.x, groundY - c.h, c.w, c.h);
       });
 
@@ -1372,14 +1375,14 @@
       drawRunner(feludaX, feludaY, 'feluda', frameFlag, feludaOnGround);
 
       if (chaseState === 'idle') {
-        fctx.fillStyle = '#2B231D'; fctx.font = '700 13px Quicksand, sans-serif';
-        fctx.fillText('Tap lane or press Space to jump Feluda', 16, 28);
+        fctx.fillStyle = '#FFFBF2'; fctx.font = '700 13px Quicksand, sans-serif';
+        fctx.fillText('Tap lane or press Space to jump Feluda', 16, 26);
       } else if (chaseState === 'gameover') {
-        fctx.fillStyle = '#2B231D'; fctx.font = '700 15px Fraunces, serif';
-        fctx.fillText('Game Over — Feluda hit a crate! Tap to try again.', 16, 30);
+        fctx.fillStyle = '#E8B85B'; fctx.font = '700 15px Fraunces, serif';
+        fctx.fillText('Game Over — Feluda hit a crate! Tap to try again.', 16, 28);
       } else if (chaseState === 'caught') {
-        fctx.fillStyle = '#C85A4B'; fctx.font = '700 15px Fraunces, serif';
-        fctx.fillText(CATCH_MESSAGE, 16, 30);
+        fctx.fillStyle = '#E9A6A2'; fctx.font = '700 15px Fraunces, serif';
+        fctx.fillText(CATCH_MESSAGE, 16, 28);
       }
       requestAnimationFrame(loopChase);
     }
