@@ -78,7 +78,6 @@
       z-index: 2;
     }
 
-    /* Frameless big digital clock counter */
     .days-clock {
       display: flex;
       flex-direction: column;
@@ -243,7 +242,6 @@
     .mini-btn.sage { background: var(--sage); color: #FFFBF2; }
     .mini-btn.sage:hover { background: #678763; }
 
-    /* Actual folded envelope + scalloped wax seal */
     .envelope-shell {
       background: var(--paper-dark);
       border: 2.5px solid var(--ink);
@@ -267,10 +265,7 @@
       transform-origin: top center;
     }
 
-    .envelope-shell.opened .envelope-flap-svg {
-      transform: rotateX(180deg);
-      opacity: 0.25;
-    }
+    .envelope-shell.opened .envelope-flap-svg { transform: rotateX(180deg); opacity: 0.25; }
 
     .floral-stamp {
       position: absolute;
@@ -320,13 +315,7 @@
     .seal-ring .ring-track { stroke: rgba(43, 35, 29, 0.16); }
     .seal-ring .ring-fill { stroke: var(--ink); stroke-dasharray: 258; stroke-dashoffset: 258; transition: stroke-dashoffset 0.05s linear; }
 
-    .wax-seal-svg {
-      width: 72px;
-      height: 72px;
-      filter: drop-shadow(0 3px 0 #2B231D);
-      transition: transform 0.15s ease;
-    }
-
+    .wax-seal-svg { width: 72px; height: 72px; filter: drop-shadow(0 3px 0 #2B231D); transition: transform 0.15s ease; }
     .seal-btn-wrap:active .wax-seal-svg { transform: translateY(2px); }
 
     .letter-body {
@@ -356,7 +345,6 @@
     .timeline-text h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.28rem; margin-bottom: 4px; }
     .timeline-text p { font-size: 0.96rem; color: var(--ink-muted); }
 
-    /* Non-game keepsake shelf for memories */
     .shelf-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -376,11 +364,7 @@
       transition: transform 0.14s ease, background 0.15s ease;
     }
 
-    .keepsake-item:hover, .keepsake-item.active {
-      background: #FFF3D6;
-      transform: translateY(-2px);
-    }
-
+    .keepsake-item:hover, .keepsake-item.active { background: #FFF3D6; transform: translateY(-2px); }
     .keepsake-icon { font-size: 20px; display: block; margin-bottom: 6px; }
     .keepsake-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.05rem; display: block; }
     .keepsake-sub { font-size: 11px; color: var(--ink-muted); }
@@ -447,7 +431,7 @@
       touch-action: manipulation;
       border: 2.5px solid var(--ink);
       border-radius: 16px;
-      background: linear-gradient(180deg, #E6DEC8 0%, #F7F0E2 74%, #E5D7BF 74%, #D7C5A8 100%);
+      background: linear-gradient(180deg, #E6DEC8 0%, #F7F0E2 78%, #E5D7BF 78%, #D7C5A8 100%);
     }
 
     .chase-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--ink-muted); }
@@ -564,13 +548,13 @@
 
           <h2 id="weather-title">Scoop, stack &amp; dress them up</h2>
           <p id="weather-desc" style="font-size: 0.95rem; color: var(--ink-muted);">
-            Drag irregular snowballs, stamp more snowmen, or tap a face to change its mood.
+            Live animated snowfalls inside the box—drag the slightly irregular snowballs, stamp more snowmen, or tap a face.
           </p>
 
           <div class="snow-box-wrap">
             <canvas id="snowman-canvas"></canvas>
             <div class="snow-controls">
-              <span id="weather-hint">Tap sky for snow &bull; Tap face for mood</span>
+              <span id="weather-hint">Snow always drifting &bull; Tap face for mood</span>
               <div class="btn-group" id="snowman-controls-group">
                 <button class="mini-btn" id="addSnowmanBtn" type="button">+ New Snowman</button>
                 <button class="mini-btn sage" id="moodCycleBtn" type="button">Mood: Cozy</button>
@@ -583,7 +567,7 @@
         </div>
       </section>
 
-      <!-- II. Actual Folded Envelope + Wax Seal -->
+      <!-- II. Envelope -->
       <section id="note" class="reveal">
         <div class="section-card">
           <span class="section-label berry">II. A Quiet Note</span>
@@ -630,7 +614,7 @@
         </div>
       </section>
 
-      <!-- III. Timeline + Keepsake Memory Shelf -->
+      <!-- III. Timeline + Keepsake Shelf -->
       <section id="moments" class="reveal">
         <div class="section-card">
           <span class="section-label butter">III. Small Moments</span>
@@ -830,7 +814,7 @@
     }
     drawBgWeather();
 
-    /* 2. Multi-Snowman Irregular Sandbox + PNG Export */
+    /* 2. Live-Animated Multi-Snowman Sandbox */
     const smCanvas = document.getElementById('snowman-canvas');
     const smCtx = smCanvas.getContext('2d');
     const hatModes = ['witch', 'beanie', 'top', 'none'];
@@ -838,9 +822,8 @@
     const moodModes = ['cozy', 'wink', 'sleepy'];
     const moodLabels = { cozy: 'Mood: Cozy', wink: 'Mood: Wink', sleepy: 'Mood: Sleepy' };
     let hatIndex = 0, moodIndex = 0;
-    let snowmen = [];
-    let extraBalls = [];
-    let dragging = null, didDrag = false, downPos = null;
+    let snowmen = [], extraBalls = [], boxSnow = [];
+    let dragging = null, didDrag = false, downPos = null, animTime = 0;
 
     const weatherTitle = document.getElementById('weather-title');
     const weatherDesc = document.getElementById('weather-desc');
@@ -851,9 +834,9 @@
     const weatherSummerBtn = document.getElementById('weatherSummerBtn');
 
     function makeWobble(seed) {
-      return Array.from({ length: 12 }, (_, i) => {
-        const a = i * 1.7 + seed;
-        return 0.9 + 0.14 * Math.sin(a * 2.1) + 0.06 * Math.cos(a * 3.7);
+      return Array.from({ length: 14 }, (_, i) => {
+        const a = i * 1.35 + seed;
+        return 0.95 + 0.06 * Math.sin(a * 2.0) + 0.03 * Math.cos(a * 3.1);
       });
     }
 
@@ -865,7 +848,7 @@
         const angle = (idx / steps) * Math.PI * 2;
         const rad = r * wobble[idx];
         const px = x + Math.cos(angle) * rad;
-        const py = y + Math.sin(angle) * rad * 0.95;
+        const py = y + Math.sin(angle) * rad * 0.97;
         if (i === 0) smCtx.moveTo(px, py);
         else smCtx.lineTo(px, py);
       }
@@ -885,13 +868,23 @@
       };
     }
 
+    function initBoxSnow() {
+      boxSnow = Array.from({ length: 34 }, () => ({
+        x: Math.random() * (smCanvas.width || 600),
+        y: Math.random() * (smCanvas.height || 325),
+        r: Math.random() * 2.2 + 1.1,
+        vy: Math.random() * 0.65 + 0.45,
+        sway: Math.random() * Math.PI * 2
+      }));
+    }
+
     function initSnowman() {
       const rect = smCanvas.getBoundingClientRect();
       smCanvas.width = rect.width;
       smCanvas.height = rect.height;
       extraBalls = [];
       snowmen = [createSnowman(smCanvas.width * 0.5, smCanvas.height - 24, 1)];
-      drawSnowmanScene();
+      initBoxSnow();
     }
 
     function setWeather(nextMode) {
@@ -902,23 +895,22 @@
       smCanvas.classList.remove('weather-rain', 'weather-summer');
       if (nextMode === 'winter') {
         weatherTitle.textContent = 'Scoop, stack & dress them up';
-        weatherDesc.textContent = 'Drag irregular snowballs, stamp more snowmen, or tap a face to change its mood.';
-        weatherHint.textContent = 'Tap sky for snow • Tap face for mood';
+        weatherDesc.textContent = 'Live animated snowfalls inside the box—drag the slightly irregular snowballs, stamp more snowmen, or tap a face.';
+        weatherHint.textContent = 'Snow always drifting • Tap face for mood';
         snowmanControlsGroup.style.display = 'flex';
       } else if (nextMode === 'rain') {
         smCanvas.classList.add('weather-rain');
         weatherTitle.textContent = 'Borsha-day jacket check';
-        weatherDesc.textContent = 'They put on cozy hooded raincoats so the monsoon does not wash them away.';
+        weatherDesc.textContent = 'They put on cozy hooded raincoats while snow still drifts through the clouds.';
         weatherHint.textContent = 'Switch back to Winter to roll snowballs';
         snowmanControlsGroup.style.display = 'none';
       } else {
         smCanvas.classList.add('weather-summer');
         weatherTitle.textContent = 'Heatwave alert';
-        weatherDesc.textContent = 'Too much sun for snowmen—toggle Winter or Rainy Day to save them.';
+        weatherDesc.textContent = 'Too much sun for snowmen, yet a few stray flurries still drift by.';
         weatherHint.textContent = 'Switch to Winter or Rainy Day';
         snowmanControlsGroup.style.display = 'none';
       }
-      drawSnowmanScene();
     }
 
     weatherWinterBtn.addEventListener('click', () => setWeather('winter'));
@@ -938,11 +930,19 @@
     }
 
     function drawSnowmanScene() {
+      animTime += 0.025;
       const w = smCanvas.width, h = smCanvas.height;
       smCtx.clearRect(0, 0, w, h);
+
+      const orbY = 52 + Math.sin(animTime * 0.8) * 4;
       smCtx.fillStyle = weatherMode === 'summer' ? '#F5A623' : '#FFF7DD';
       smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2;
-      smCtx.beginPath(); smCtx.arc(w - 58, 52, weatherMode === 'summer' ? 26 : 22, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
+      smCtx.beginPath(); smCtx.arc(w - 58, orbY, weatherMode === 'summer' ? 26 : 22, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
+
+      smCtx.fillStyle = 'rgba(255, 251, 242, 0.72)';
+      const cloudX = ((animTime * 14) % (w + 140)) - 70;
+      smCtx.beginPath(); smCtx.ellipse(cloudX, 42, 34, 11, 0, 0, Math.PI * 2); smCtx.fill();
+
       drawPineTree(w * 0.12, h - 24, 0.9); drawPineTree(w * 0.88, h - 22, 1.05);
       smCtx.fillStyle = weatherMode === 'summer' ? '#E9D6A7' : '#FFFDF9';
       smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.5;
@@ -959,10 +959,7 @@
         smCtx.fillStyle = '#FFFBF2'; smCtx.beginPath(); smCtx.roundRect(bx, by, bw, bh, 12); smCtx.fill(); smCtx.stroke();
         smCtx.fillStyle = '#2B231D'; smCtx.font = '700 12px Quicksand, sans-serif'; smCtx.textAlign = 'center';
         smCtx.fillText('pls change the weather im melting', cx, by + 23); smCtx.textAlign = 'left';
-        return;
-      }
-
-      if (weatherMode === 'rain') {
+      } else if (weatherMode === 'rain') {
         snowmen.forEach((sm) => {
           const base = sm.balls[0], mid = sm.balls[1], head = sm.balls[2];
           if (!base || !mid || !head) return;
@@ -977,59 +974,67 @@
           smCtx.fillStyle = '#2B231D';
           smCtx.beginPath(); smCtx.arc(head.x - 5, head.y, 2.3, 0, Math.PI * 2); smCtx.arc(head.x + 5, head.y, 2.3, 0, Math.PI * 2); smCtx.fill();
         });
-        return;
-      }
-
-      // Extra loose snowballs
-      extraBalls.forEach((b) => {
-        smCtx.fillStyle = '#FFFFFF'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.2;
-        drawIrregularBall(b.x, b.y, b.r, b.wobble);
-      });
-
-      const hatMode = hatModes[hatIndex], mood = moodModes[moodIndex];
-      snowmen.forEach((sm) => {
-        const base = sm.balls[0], mid = sm.balls[1], head = sm.balls[2];
-        // Stick arms on mid
-        if (mid) {
-          smCtx.strokeStyle = '#5C3D2E'; smCtx.lineWidth = 3.2; smCtx.lineCap = 'round';
-          smCtx.beginPath();
-          smCtx.moveTo(mid.x - mid.r + 3, mid.y); smCtx.lineTo(mid.x - mid.r - 22 * sm.scale, mid.y - 15 * sm.scale);
-          smCtx.moveTo(mid.x + mid.r - 3, mid.y); smCtx.lineTo(mid.x + mid.r + 22 * sm.scale, mid.y - 15 * sm.scale);
-          smCtx.stroke();
-        }
-        [base, mid, head].forEach((b) => {
-          if (!b) return;
-          smCtx.fillStyle = '#FFFFFF'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.4;
+      } else {
+        extraBalls.forEach((b) => {
+          smCtx.fillStyle = '#FFFFFF'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.2;
           drawIrregularBall(b.x, b.y, b.r, b.wobble);
         });
-        if (mid) {
-          smCtx.fillStyle = '#2B231D';
-          [-5, 5].forEach(dy => { smCtx.beginPath(); smCtx.arc(mid.x, mid.y + dy * sm.scale, 2.6 * sm.scale, 0, Math.PI * 2); smCtx.fill(); });
-        }
-        if (head) {
-          smCtx.fillStyle = '#2B231D'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2; smCtx.lineCap = 'round';
-          if (mood === 'cozy') {
-            smCtx.beginPath(); smCtx.arc(head.x - 5.5 * sm.scale, head.y - 3, 2.4, 0, Math.PI * 2); smCtx.arc(head.x + 5.5 * sm.scale, head.y - 3, 2.4, 0, Math.PI * 2); smCtx.fill();
-          } else if (mood === 'wink') {
-            smCtx.beginPath(); smCtx.arc(head.x - 5.5 * sm.scale, head.y - 3, 2.4, 0, Math.PI * 2); smCtx.fill();
-            smCtx.beginPath(); smCtx.arc(head.x + 5.5 * sm.scale, head.y - 2, 3, Math.PI * 1.1, Math.PI * 1.9); smCtx.stroke();
-          } else {
-            smCtx.beginPath(); smCtx.arc(head.x - 5.5 * sm.scale, head.y - 4, 3, 0.15 * Math.PI, 0.85 * Math.PI); smCtx.stroke();
-            smCtx.beginPath(); smCtx.arc(head.x + 5.5 * sm.scale, head.y - 4, 3, 0.15 * Math.PI, 0.85 * Math.PI); smCtx.stroke();
+        const hatMode = hatModes[hatIndex], mood = moodModes[moodIndex];
+        snowmen.forEach((sm) => {
+          const base = sm.balls[0], mid = sm.balls[1], head = sm.balls[2];
+          if (mid) {
+            smCtx.strokeStyle = '#5C3D2E'; smCtx.lineWidth = 3.2; smCtx.lineCap = 'round';
+            smCtx.beginPath();
+            smCtx.moveTo(mid.x - mid.r + 3, mid.y); smCtx.lineTo(mid.x - mid.r - 22 * sm.scale, mid.y - 15 * sm.scale);
+            smCtx.moveTo(mid.x + mid.r - 3, mid.y); smCtx.lineTo(mid.x + mid.r + 22 * sm.scale, mid.y - 15 * sm.scale);
+            smCtx.stroke();
           }
-          smCtx.fillStyle = '#DF7A38';
-          smCtx.beginPath(); smCtx.moveTo(head.x, head.y - 1); smCtx.lineTo(head.x + 13 * sm.scale, head.y + 2); smCtx.lineTo(head.x, head.y + 5); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
-          if (hatMode === 'witch') {
-            smCtx.fillStyle = '#3C3245';
-            smCtx.beginPath(); smCtx.ellipse(head.x, head.y - head.r + 3, 22 * sm.scale, 5.5, -0.05, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
-            smCtx.beginPath(); smCtx.moveTo(head.x - 13 * sm.scale, head.y - head.r + 2); smCtx.lineTo(head.x + 2, head.y - head.r - 32 * sm.scale); smCtx.lineTo(head.x + 14 * sm.scale, head.y - head.r + 2); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
-          } else if (hatMode === 'beanie') {
-            smCtx.fillStyle = '#C85A4B'; smCtx.beginPath(); smCtx.arc(head.x, head.y - head.r + 5, 16 * sm.scale, Math.PI, 0); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
-          } else if (hatMode === 'top') {
-            smCtx.fillStyle = '#2B231D'; smCtx.beginPath(); smCtx.roundRect(head.x - 12 * sm.scale, head.y - head.r - 19 * sm.scale, 24 * sm.scale, 20 * sm.scale, 3); smCtx.fill(); smCtx.stroke();
+          [base, mid, head].forEach((b) => {
+            if (!b) return;
+            smCtx.fillStyle = '#FFFFFF'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2.4;
+            drawIrregularBall(b.x, b.y, b.r, b.wobble);
+          });
+          if (mid) {
+            smCtx.fillStyle = '#2B231D';
+            [-5, 5].forEach(dy => { smCtx.beginPath(); smCtx.arc(mid.x, mid.y + dy * sm.scale, 2.6 * sm.scale, 0, Math.PI * 2); smCtx.fill(); });
           }
-        }
-      });
+          if (head) {
+            smCtx.fillStyle = '#2B231D'; smCtx.strokeStyle = '#2B231D'; smCtx.lineWidth = 2; smCtx.lineCap = 'round';
+            if (mood === 'cozy') {
+              smCtx.beginPath(); smCtx.arc(head.x - 5.5 * sm.scale, head.y - 3, 2.4, 0, Math.PI * 2); smCtx.arc(head.x + 5.5 * sm.scale, head.y - 3, 2.4, 0, Math.PI * 2); smCtx.fill();
+            } else if (mood === 'wink') {
+              smCtx.beginPath(); smCtx.arc(head.x - 5.5 * sm.scale, head.y - 3, 2.4, 0, Math.PI * 2); smCtx.fill();
+              smCtx.beginPath(); smCtx.arc(head.x + 5.5 * sm.scale, head.y - 2, 3, Math.PI * 1.1, Math.PI * 1.9); smCtx.stroke();
+            } else {
+              smCtx.beginPath(); smCtx.arc(head.x - 5.5 * sm.scale, head.y - 4, 3, 0.15 * Math.PI, 0.85 * Math.PI); smCtx.stroke();
+              smCtx.beginPath(); smCtx.arc(head.x + 5.5 * sm.scale, head.y - 4, 3, 0.15 * Math.PI, 0.85 * Math.PI); smCtx.stroke();
+            }
+            smCtx.fillStyle = '#DF7A38';
+            smCtx.beginPath(); smCtx.moveTo(head.x, head.y - 1); smCtx.lineTo(head.x + 13 * sm.scale, head.y + 2); smCtx.lineTo(head.x, head.y + 5); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
+            if (hatMode === 'witch') {
+              smCtx.fillStyle = '#3C3245';
+              smCtx.beginPath(); smCtx.ellipse(head.x, head.y - head.r + 3, 22 * sm.scale, 5.5, -0.05, 0, Math.PI * 2); smCtx.fill(); smCtx.stroke();
+              smCtx.beginPath(); smCtx.moveTo(head.x - 13 * sm.scale, head.y - head.r + 2); smCtx.lineTo(head.x + 2, head.y - head.r - 32 * sm.scale); smCtx.lineTo(head.x + 14 * sm.scale, head.y - head.r + 2); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
+            } else if (hatMode === 'beanie') {
+              smCtx.fillStyle = '#C85A4B'; smCtx.beginPath(); smCtx.arc(head.x, head.y - head.r + 5, 16 * sm.scale, Math.PI, 0); smCtx.closePath(); smCtx.fill(); smCtx.stroke();
+            } else if (hatMode === 'top') {
+              smCtx.fillStyle = '#2B231D'; smCtx.beginPath(); smCtx.roundRect(head.x - 12 * sm.scale, head.y - head.r - 19 * sm.scale, 24 * sm.scale, 20 * sm.scale, 3); smCtx.fill(); smCtx.stroke();
+            }
+          }
+        });
+      }
+
+      smCtx.fillStyle = weatherMode === 'rain' ? 'rgba(255,255,255,0.65)' : 'rgba(255,255,255,0.92)';
+      smCtx.beginPath();
+      for (const p of boxSnow) {
+        p.y += p.vy;
+        p.x += Math.sin(animTime * 1.4 + p.sway) * 0.45;
+        if (p.y > h - 14) { p.y = -4; p.x = Math.random() * w; }
+        smCtx.moveTo(p.x, p.y); smCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      }
+      smCtx.fill();
+
+      requestAnimationFrame(drawSnowmanScene);
     }
 
     function getSmPos(e) {
@@ -1040,7 +1045,7 @@
     }
     const moodCycleBtn = document.getElementById('moodCycleBtn');
     const hatCycleBtn = document.getElementById('hatCycleBtn');
-    function cycleMood() { moodIndex = (moodIndex + 1) % moodModes.length; moodCycleBtn.textContent = moodLabels[moodModes[moodIndex]]; drawSnowmanScene(); }
+    function cycleMood() { moodIndex = (moodIndex + 1) % moodModes.length; moodCycleBtn.textContent = moodLabels[moodModes[moodIndex]]; }
 
     function onSmStart(e) {
       if (weatherMode !== 'winter') return;
@@ -1062,7 +1067,6 @@
       }
       if (extraBalls.length < 10) {
         extraBalls.push({ x: pos.x, y: pos.y, r: Math.floor(Math.random() * 12) + 14, wobble: makeWobble(Math.random() * 20) });
-        drawSnowmanScene();
       }
     }
 
@@ -1073,7 +1077,6 @@
       const b = dragging.ball;
       b.x = Math.max(b.r, Math.min(smCanvas.width - b.r, pos.x));
       b.y = Math.max(b.r, Math.min(smCanvas.height - b.r, pos.y));
-      drawSnowmanScene();
     }
 
     function onSmEnd() {
@@ -1089,7 +1092,6 @@
       const slot = Math.random() * (smCanvas.width - 140) + 70;
       const sc = 0.78 + Math.random() * 0.24;
       snowmen.push(createSnowman(slot, smCanvas.height - 24, sc));
-      drawSnowmanScene();
     });
 
     document.getElementById('saveSnowBtn').addEventListener('click', () => {
@@ -1100,7 +1102,7 @@
     });
 
     moodCycleBtn.addEventListener('click', cycleMood);
-    hatCycleBtn.addEventListener('click', () => { hatIndex = (hatIndex + 1) % hatModes.length; hatCycleBtn.textContent = hatLabels[hatModes[hatIndex]]; drawSnowmanScene(); });
+    hatCycleBtn.addEventListener('click', () => { hatIndex = (hatIndex + 1) % hatModes.length; hatCycleBtn.textContent = hatLabels[hatModes[hatIndex]]; });
     document.getElementById('resetSnowBtn').addEventListener('click', () => { hatIndex = 0; moodIndex = 0; hatCycleBtn.textContent = hatLabels[hatModes[0]]; moodCycleBtn.textContent = moodLabels[moodModes[0]]; initSnowman(); });
 
     /* 3. Envelope */
@@ -1135,8 +1137,43 @@
 
     document.querySelectorAll('.flip-card').forEach(card => card.addEventListener('click', () => card.classList.toggle('flipped')));
 
-    /* 5. Feluda Single-Lane Dino-Style Chase (Hit crate = Game Over) */
+    /* 5. Feluda Single-Lane Dino-Style Chase (PNG Crop + Black-Key Hook) */
     const CATCH_MESSAGE = 'Case closed — replace this line with your own catch text.';
+    const feludaSprite = new Image();
+    feludaSprite.crossOrigin = 'anonymous';
+    feludaSprite.src = 'feluda.png';
+    let feludaSpriteReady = false;
+    let feludaCleanCanvas = null;
+
+    feludaSprite.onload = () => {
+      const srcX = 0;
+      const srcY = Math.floor(feludaSprite.naturalHeight * 0.18);
+      const srcW = feludaSprite.naturalWidth;
+      const srcH = Math.max(1, feludaSprite.naturalHeight - srcY);
+
+      const off = document.createElement('canvas');
+      off.width = srcW;
+      off.height = srcH;
+      const octx = off.getContext('2d');
+      octx.drawImage(feludaSprite, srcX, srcY, srcW, srcH, 0, 0, srcW, srcH);
+
+      try {
+        const imgData = octx.getImageData(0, 0, srcW, srcH);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i] < 24 && d[i + 1] < 24 && d[i + 2] < 24) {
+            d[i + 3] = 0;
+          }
+        }
+        octx.putImageData(imgData, 0, 0);
+      } catch {
+        // Fallback to raw cropped image if canvas pixel read is restricted
+      }
+
+      feludaCleanCanvas = off;
+      feludaSpriteReady = true;
+    };
+
     const fc = document.getElementById('feluda-canvas');
     const fctx = fc.getContext('2d');
     const chaseStatusEl = document.getElementById('chase-status');
@@ -1148,7 +1185,6 @@
     let chaseState = 'idle', gapMeters = 100, feludaY = 0, feludaVy = 0, onGround = true, runTick = 0;
     let crates = [], spawnTimer = 42, lastFrame = 0;
     let audioEnabled = true, audioCtx = null, bgmTimer = null, bgmStep = 0;
-    // Dorian/Raga-inspired Feluda chase tribute (not an external recording)
     const feludaMotif = [293.66, 440.00, 392.00, 349.23, 293.66, 466.16, 440.00, 392.00];
 
     function startFeludaBgm() {
@@ -1184,11 +1220,11 @@
     function resizeFeluda() {
       const rect = fc.getBoundingClientRect();
       fc.width = rect.width; fc.height = rect.height;
-      if (onGround) feludaY = fc.height * 0.74;
+      if (onGround) feludaY = fc.height * 0.78;
     }
 
     function resetChase(autoStart = false) {
-      resizeFeluda(); gapMeters = 100; feludaY = fc.height * 0.74; feludaVy = 0; onGround = true;
+      resizeFeluda(); gapMeters = 100; feludaY = fc.height * 0.78; feludaVy = 0; onGround = true;
       crates = []; spawnTimer = 42; bgmStep = 0;
       chaseState = autoStart ? 'playing' : 'idle';
       chaseStatusEl.textContent = autoStart ? 'Status: Chasing!' : 'Status: Ready';
@@ -1201,7 +1237,21 @@
       if (onGround) { feludaVy = -10.2; onGround = false; }
     }
 
-    function drawHumanDinoStride(x, y, isFeluda, frameFlag) {
+    function drawRunner(x, y, isFeluda, frameFlag) {
+      if (isFeluda && feludaSpriteReady && feludaCleanCanvas) {
+        const drawH = 74;
+        const ratio = feludaCleanCanvas.width / feludaCleanCanvas.height;
+        const drawW = drawH * ratio;
+        const bob = onGround ? (frameFlag ? -2.5 : 0) : -4;
+        fctx.save();
+        fctx.fillStyle = 'rgba(43, 35, 29, 0.16)';
+        fctx.beginPath();
+        fctx.ellipse(x, y + 2, drawW * 0.36, 4.5, 0, 0, Math.PI * 2);
+        fctx.fill();
+        fctx.drawImage(feludaCleanCanvas, x - drawW / 2, y - drawH + 3 + bob, drawW, drawH);
+        fctx.restore();
+        return;
+      }
       fctx.save(); fctx.translate(x, y); fctx.strokeStyle = '#2B231D'; fctx.lineWidth = 2.2; fctx.lineCap = 'round';
       const legA = !onGround ? -6 : (frameFlag ? -8 : 6);
       const legB = !onGround ? 6 : (frameFlag ? 6 : -8);
@@ -1220,7 +1270,7 @@
     function loopChase(ts) {
       const dt = lastFrame ? Math.min(2, (ts - lastFrame) / 16.67) : 1;
       lastFrame = ts;
-      const w = fc.width, h = fc.height, groundY = h * 0.74;
+      const w = fc.width, h = fc.height, groundY = h * 0.78;
       fctx.clearRect(0, 0, w, h);
       fctx.strokeStyle = '#2B231D'; fctx.lineWidth = 2.5;
       fctx.beginPath(); fctx.moveTo(0, groundY); fctx.lineTo(w, groundY); fctx.stroke();
@@ -1255,8 +1305,8 @@
       const frameFlag = Math.floor(runTick) % 2 === 0;
       const feludaX = chaseState === 'caught' ? w * 0.62 : Math.min(w * 0.56, 70 + (100 - gapMeters) * (w * 0.0036));
       const suspectX = chaseState === 'caught' ? w * 0.72 : Math.min(w - 44, feludaX + 46 + gapMeters * 1.15);
-      drawHumanDinoStride(suspectX, groundY, false, !frameFlag);
-      drawHumanDinoStride(feludaX, feludaY, true, frameFlag);
+      drawRunner(suspectX, groundY, false, !frameFlag);
+      drawRunner(feludaX, feludaY, true, frameFlag);
 
       if (chaseState === 'idle') {
         fctx.fillStyle = '#2B231D'; fctx.font = '700 13px Quicksand, sans-serif';
@@ -1341,7 +1391,7 @@
     const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    window.addEventListener('load', () => { initSnowman(); resetChase(false); requestAnimationFrame(loopChase); });
+    window.addEventListener('load', () => { initSnowman(); requestAnimationFrame(drawSnowmanScene); resetChase(false); requestAnimationFrame(loopChase); });
     window.addEventListener('resize', () => { initSnowman(); resizeFeluda(); });
   </script>
 
