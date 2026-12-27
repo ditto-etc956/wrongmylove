@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>For My Witch</title>
+  <title>For Wrong</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -381,7 +381,7 @@
     }
 
     .back-date { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; border: 1.5px solid var(--accent); border-radius: 999px; padding: 2px 10px; }
-    .back-note { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.08rem; line-height: 1.48; color: var(--ink); }
+    .back-note { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.02rem; line-height: 1.48; color: var(--ink); }
 
     .frame-img { aspect-ratio: 4 / 5; background: var(--paper-dark); border: 2px solid var(--ink); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--ink-muted); overflow: hidden; }
     .frame-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -478,7 +478,23 @@
 
     .photo-preview-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
-    .secret-note { display: none; background: var(--paper-card); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: var(--shadow-sm); padding: 14px 24px; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.32rem; color: var(--ink); max-width: 480px; animation: popIn 0.35s ease; }
+    .secret-note {
+      display: none;
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 18px 24px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.18rem;
+      color: var(--ink);
+      max-width: 540px;
+      text-align: left;
+      white-space: pre-line;
+      animation: popIn 0.35s ease;
+    }
 
     .dropped-flower { position: fixed; top: -24px; font-size: 26px; pointer-events: none; z-index: 998; animation: floatDown 3.2s ease-in forwards; }
     @keyframes floatDown { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(108vh) rotate(220deg); opacity: 0; } }
@@ -533,8 +549,8 @@
         <span class="days-label">Days together</span>
         <span class="days-live" id="live-counter">000d : 00h : 00m : 00s</span>
       </div>
-      <h1>For My Witch</h1>
-      <p class="subtitle">Almost two years of knowing you, flowers every time we meet, and one cozy corner of the internet you can play with.</p>
+      <h1>For Wrong</h1>
+      <p class="subtitle">You know I love you taina? Look what your love made me do. 🙁</p>
       <div class="hero-actions">
         <a
           class="song-link"
@@ -564,13 +580,13 @@
 
           <h2 id="weather-title">Scoop, stack &amp; dress them up</h2>
           <p id="weather-desc" style="font-size: 0.95rem; color: var(--ink-muted);">
-            Live animated snowfalls inside the box—drag the slightly irregular snowballs, stamp more snowmen, or tap a face.
+            I saw you actually loved claudes little tweaks, like the snowman and all. So I tried. Ik it's not perfect, Ik it's not even cool. But I knew I had to try this for my girl so that she can make cute snowmans like her 😋 (SEND ME THE IMAGE PLS).
           </p>
 
           <div class="snow-box-wrap">
             <canvas id="snowman-canvas"></canvas>
             <div class="snow-controls">
-              <span id="weather-hint">Snow always drifting &bull; Tap face for mood</span>
+              <span id="weather-hint">Tap face for mood</span>
               <div class="btn-group" id="snowman-controls-group">
                 <button class="mini-btn" id="addSnowmanBtn" type="button">+ New Snowman</button>
                 <button class="mini-btn sage" id="moodCycleBtn" type="button">Mood: Cozy</button>
@@ -586,7 +602,7 @@
       <!-- II. Envelope -->
       <section id="note" class="reveal">
         <div class="section-card">
-          <span class="section-label berry">II. A Quiet Note</span>
+          <span class="section-label berry">My little gift to you</span>
           <div class="envelope-shell" id="envelope">
             <svg class="envelope-flap-svg" viewBox="0 0 600 128" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0 0 L600 0 L300 116 Z" fill="#E3D4B7" stroke="#2B231D" stroke-width="5" stroke-linejoin="round" />
@@ -617,14 +633,17 @@
               Press &amp; hold the seal to open
             </p>
             <div class="letter-body" id="letter-body">
-              <h2>For Rong</h2>
+              <h2>For Wrong</h2>
               <p>
-                I wanted to make something that didn't disappear in a chat history. Something warm, a little goofy, and built by hand—just like a note tucked inside a favorite book.
+                Almost two years of knowing you pakhi, and somehow every single day with you still feels like a plot twist I never saw coming. You came into my life at 8:53 PM and turned my ordinary, noisy, chaotic world into something softer, brighter, and worth holding onto.
               </p>
               <p>
-                Almost two years of calling you Wrong, bringing you flowers whenever we meet, and still finding new reasons to make small things just for you.
+                I know I'm not always easy to handle. I overthink, I get stubborn, I mess up my words, and sometimes I make things heavier than they need to be. Still, thank you for staying, for calling me out, for laughing at my dumb jokes, and for letting me love you the way I do.
               </p>
-              <p class="signature">— Always yours, Dipta</p>
+              <p>
+                Whatever happens next—new years, new cities, new chapters—I'm right here in your corner. Always.
+              </p>
+              <p class="signature">BORO BORO LONGEST MUAHHH</p>
             </div>
           </div>
         </div>
@@ -633,26 +652,26 @@
       <!-- III. Timeline -->
       <section id="moments" class="reveal">
         <div class="section-card">
-          <span class="section-label butter">III. Small Moments</span>
+          <span class="section-label butter">III. My Timestamps</span>
           <div class="timeline-item">
-            <div class="timeline-date">May 31, 2025</div>
+            <div class="timeline-date">May 31, 2025 · 8:53 PM</div>
             <div class="timeline-text">
-              <h3>The First Chapter</h3>
-              <p>8:53 p.m. — where the live clock at the top started counting.</p>
+              <h3>8:53 PM</h3>
+              <p>Do you remember this time? That's when I gathered the courage to say hi to this beautiful girl, the only decision I'll never regret in my life. You'll always be my 8:53. Bhalobashi.</p>
             </div>
           </div>
           <div class="timeline-item">
-            <div class="timeline-date">Tradition</div>
+            <div class="timeline-date">Flowers</div>
             <div class="timeline-text">
-              <h3>Flowers Every Time</h3>
-              <p>A small rule I never want to break whenever I get to see you.</p>
+              <h3>Whatever my girl deserves</h3>
+              <p>I always knew you liked flowers, ejonnoi to niye ashi sobsomoy, tao boka dao keno ani tai 🙁. I forget sometimes but aar bhulbo na promishhh.</p>
             </div>
           </div>
           <div class="timeline-item">
-            <div class="timeline-date">Dec 2026</div>
+            <div class="timeline-date">DEC 2026</div>
             <div class="timeline-text">
               <h3>Right Here</h3>
-              <p>Almost two years in, and I still wanted to build you a little world of your own.</p>
+              <p>We're starting a second new year together, isn’t that unbelievable? Well, it is, at least for me. Never thought this beautiful goddess would be with me for this long 😭.</p>
             </div>
           </div>
         </div>
@@ -661,42 +680,42 @@
       <!-- IV. Gallery -->
       <section id="gallery" class="reveal">
         <div class="section-card">
-          <span class="section-label">IV. Flowers &amp; Frames</span>
+          <span class="section-label">IV. MY FAVORITE FRAMES</span>
           <p class="gallery-hint">Tap any photo card to flip it over ✨</p>
           <div class="gallery-grid">
             <div class="flip-card">
               <div class="flip-inner">
                 <figure class="frame-front">
-                  <div class="frame-img">photo1.jpg</div>
-                  <figcaption>Caption one</figcaption>
+                  <div class="frame-img"><img src="photo1.jpg" alt="My most favourite one yet" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'photo1.jpg'}))" /></div>
+                  <figcaption>My most favourite one yet</figcaption>
                 </figure>
                 <div class="frame-back">
-                  <span class="back-date">Memory I</span>
-                  <p class="back-note">Swap this with a tiny note or date for photo one.</p>
+                  <span class="back-date">Frame I</span>
+                  <p class="back-note">Pakhi, I don't want you to think that I only love you when you're doing something for me, I love you even when you're simply being yourself.</p>
                 </div>
               </div>
             </div>
             <div class="flip-card">
               <div class="flip-inner">
                 <figure class="frame-front">
-                  <div class="frame-img">photo2.jpg</div>
-                  <figcaption>Caption two</figcaption>
+                  <div class="frame-img"><img src="photo2.jpg" alt="Pls don't get exploded raag kore" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'photo2.jpg'}))" /></div>
+                  <figcaption>Pls don't get exploded raag kore</figcaption>
                 </figure>
                 <div class="frame-back">
-                  <span class="back-date">Memory II</span>
-                  <p class="back-note">Swap this with a tiny note or date for photo two.</p>
+                  <span class="back-date">Frame II</span>
+                  <p class="back-note">When you're laughing, when you're quiet, when you're excited, when you're tired and even when you're having a terrible day.</p>
                 </div>
               </div>
             </div>
             <div class="flip-card">
               <div class="flip-inner">
                 <figure class="frame-front">
-                  <div class="frame-img">photo3.jpg</div>
-                  <figcaption>Caption three</figcaption>
+                  <div class="frame-img"><img src="photo3.jpg" alt="Sorry, I'm hard again" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'photo3.jpg'}))" /></div>
+                  <figcaption>Sorry, I'm hard again</figcaption>
                 </figure>
                 <div class="frame-back">
-                  <span class="back-date">Memory III</span>
-                  <p class="back-note">Swap this with a tiny note or date for photo three.</p>
+                  <span class="back-date">Frame III</span>
+                  <p class="back-note">You don't have to constantly give me something to earn my love, you don't even have to earn it, all my love, my life, everything I am is for you. I'm grateful for you because you're you. And that's already enough. I love you, I'll always do..</p>
                 </div>
               </div>
             </div>
@@ -753,13 +772,15 @@
           </div>
         </div>
 
-        <p class="secret-note" id="secretNote">You're still my favorite Wrong.</p>
+        <p class="secret-note" id="secretNote">You know how when you're on the road and it's pouring down rain, you go under a bridge and everything stops, everything goes silent? And it's almost peaceful for a second?
+
+You're my that bridge. You're still my favourite wrong, you'll always be, my love.</p>
       </div>
     </div>
   </main>
 
   <footer>
-    <span>Made by hand &middot; 2026</span>
+    <span>MADE WITH LOVE &middot; 2026</span>
     <button class="mini-btn" id="copyLinkBtn" type="button">Keep this link</button>
   </footer>
 
@@ -905,19 +926,16 @@
       smCanvas.classList.remove('weather-rain', 'weather-summer');
       if (nextMode === 'winter') {
         weatherTitle.textContent = 'Scoop, stack & dress them up';
-        weatherDesc.textContent = 'Live animated snowfalls inside the box—drag the slightly irregular snowballs, stamp more snowmen, or tap a face.';
-        weatherHint.textContent = 'Snow always drifting • Tap face for mood';
+        weatherHint.textContent = 'Tap face for mood';
         snowmanControlsGroup.style.display = 'flex';
       } else if (nextMode === 'rain') {
         smCanvas.classList.add('weather-rain');
         weatherTitle.textContent = 'Borsha-day jacket check';
-        weatherDesc.textContent = 'They put on cozy hooded raincoats while snow still drifts through the clouds.';
         weatherHint.textContent = 'Switch back to Winter to roll snowballs';
         snowmanControlsGroup.style.display = 'none';
       } else {
         smCanvas.classList.add('weather-summer');
         weatherTitle.textContent = 'Heatwave alert';
-        weatherDesc.textContent = 'Too much sun for snowmen, yet a few stray flurries still drift by.';
         weatherHint.textContent = 'Switch to Winter or Rainy Day';
         snowmanControlsGroup.style.display = 'none';
       }
@@ -1138,13 +1156,14 @@
     /* 4. Polaroids */
     document.querySelectorAll('.flip-card').forEach(card => card.addEventListener('click', () => card.classList.toggle('flipped')));
 
-    /* 5. Feluda Single-Lane Dino-Style Chase (feluda.png, ditto.png, wrong.png) */
+    /* 5. Feluda Single-Lane Dino-Style Chase (feluda.png, ditto.png, wrong.png + guaranteed fallback sprites) */
     const CATCH_LINES = ['Case closed — Feluda caught', 'both Ditto & Wrong!'];
 
     function loadKeyedSprite(src, cropTopRatio = 0) {
       const sprite = { img: new Image(), cleanCanvas: null, ready: false };
       sprite.img.crossOrigin = 'anonymous';
       sprite.img.onload = () => {
+        if (!sprite.img.naturalWidth || !sprite.img.naturalHeight) return;
         const srcX = 0;
         const srcY = Math.floor(sprite.img.naturalHeight * cropTopRatio);
         const srcW = sprite.img.naturalWidth;
@@ -1172,6 +1191,9 @@
 
         sprite.cleanCanvas = off;
         sprite.ready = true;
+      };
+      sprite.img.onerror = () => {
+        sprite.ready = false;
       };
       sprite.img.src = src;
       return sprite;
@@ -1231,7 +1253,8 @@
 
     function resizeFeluda() {
       const rect = fc.getBoundingClientRect();
-      fc.width = rect.width; fc.height = rect.height;
+      fc.width = Math.max(280, rect.width);
+      fc.height = Math.max(180, rect.height);
       const g = fc.height * 0.78;
       if (feludaOnGround) feludaY = g;
       if (dittoOnGround) dittoY = g;
@@ -1273,13 +1296,59 @@
         fctx.restore();
         return;
       }
-      fctx.save(); fctx.translate(x, y); fctx.strokeStyle = '#FFFBF2'; fctx.lineWidth = 2.2; fctx.lineCap = 'round';
-      const legA = !isGrounded ? -6 : (frameFlag ? -8 : 6);
-      const legB = !isGrounded ? 6 : (frameFlag ? 6 : -8);
-      fctx.beginPath(); fctx.moveTo(-3, -13); fctx.lineTo(-3 + legA, 0); fctx.moveTo(3, -13); fctx.lineTo(3 + legB, 0); fctx.stroke();
-      fctx.fillStyle = role === 'feluda' ? '#E8B85B' : (role === 'ditto' ? '#7A9B76' : '#C85A4B');
-      fctx.beginPath(); fctx.roundRect(-10, -31, 20, 19, 5); fctx.fill(); fctx.stroke();
-      fctx.fillStyle = '#FFF3DC'; fctx.beginPath(); fctx.arc(1, -40, 8.5, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+
+      // Illustrated fallback characters so Feluda, Ditto, and Wrong are always visible
+      fctx.save();
+      fctx.translate(x, y);
+      const bob = isGrounded ? (frameFlag ? -2 : 0) : -4;
+      fctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+      fctx.beginPath();
+      fctx.ellipse(0, 3, 15, 4.5, 0, 0, Math.PI * 2);
+      fctx.fill();
+
+      fctx.strokeStyle = '#FFFBF2';
+      fctx.lineWidth = 2.2;
+      fctx.lineCap = 'round';
+      const legA = !isGrounded ? -6 : (frameFlag ? -7 : 6);
+      const legB = !isGrounded ? 6 : (frameFlag ? 6 : -7);
+      fctx.beginPath();
+      fctx.moveTo(-4, -12 + bob); fctx.lineTo(-4 + legA, 0);
+      fctx.moveTo(4, -12 + bob); fctx.lineTo(4 + legB, 0);
+      fctx.stroke();
+
+      if (role === 'ditto') {
+        fctx.fillStyle = '#C9A7EB';
+        fctx.beginPath();
+        fctx.roundRect(-14, -30 + bob, 28, 26, 10);
+        fctx.fill(); fctx.stroke();
+        fctx.fillStyle = '#2B231D';
+        fctx.fillRect(-6, -21 + bob, 3, 3);
+        fctx.fillRect(4, -21 + bob, 3, 3);
+      } else if (role === 'wrong') {
+        fctx.fillStyle = '#E39CA5';
+        fctx.beginPath();
+        fctx.roundRect(-11, -34 + bob, 22, 22, 6);
+        fctx.fill(); fctx.stroke();
+        fctx.fillStyle = '#F4CBB0';
+        fctx.beginPath();
+        fctx.arc(0, -44 + bob, 9.5, 0, Math.PI * 2);
+        fctx.fill(); fctx.stroke();
+        fctx.fillStyle = '#C85A4B';
+        fctx.beginPath();
+        fctx.arc(7, -50 + bob, 3.8, 0, Math.PI * 2);
+        fctx.fill();
+      } else {
+        fctx.fillStyle = '#E8B85B';
+        fctx.beginPath();
+        fctx.roundRect(-12, -36 + bob, 24, 24, 6);
+        fctx.fill(); fctx.stroke();
+        fctx.fillStyle = '#F2C6A0';
+        fctx.beginPath();
+        fctx.arc(0, -46 + bob, 10, 0, Math.PI * 2);
+        fctx.fill(); fctx.stroke();
+        fctx.fillStyle = '#2B231D';
+        fctx.fillRect(-10, -56 + bob, 20, 6);
+      }
       fctx.restore();
     }
 
